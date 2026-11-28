@@ -1,9 +1,11 @@
 import '../pool/worker_pool.dart';
 import '../worker/worker.dart';
-import 'target_platform.dart';
+import 'target_channels.dart';
 
 const localService = SquadronService.local();
-const vmService = SquadronService.vm();
+@Deprecated('Use inProcService instead')
+const vmService = SquadronService.inProc();
+const inProcService = SquadronService.inProc();
 const sharedService = SharedServiceParam._();
 
 class SharedServiceParam {
@@ -14,29 +16,40 @@ class SharedServiceParam {
 class SquadronService {
   const SquadronService({
     this.pool = true,
-    this.targetPlatform = TargetPlatform.all,
+    int targetChannels = TargetChannels.all,
     String? baseUrl,
     this.version,
     String? process,
   })  : baseUrl = baseUrl ?? '',
         process = process ?? '',
+        targetChannels = (process == null || process.length == 0)
+            ? targetChannels
+            : (targetChannels | TargetChannels.ipc),
         local = false;
 
-  const SquadronService.web({bool pool = true, String? baseUrl, int? version})
+  const SquadronService.web(
+      {bool pool = true, String? baseUrl, int? version, int? targetChannels})
       : this(
           pool: pool,
-          targetPlatform: TargetPlatform.web,
+          targetChannels: targetChannels ?? TargetChannels.web,
           baseUrl: baseUrl,
           version: version,
         );
 
-  const SquadronService.vm({bool pool = true, String? process})
-      : this(pool: pool, targetPlatform: TargetPlatform.vm, process: process);
+  @Deprecated('Use SquadronService.inProc() instead')
+  const SquadronService.vm({bool pool = true})
+      : this(pool: pool, targetChannels: TargetChannels.inProc);
+
+  const SquadronService.inProc({bool pool = true})
+      : this(pool: pool, targetChannels: TargetChannels.inProc);
+
+  const SquadronService.ipc({bool pool = true, required String process})
+      : this(pool: pool, targetChannels: TargetChannels.ipc, process: process);
 
   const SquadronService.local()
       : pool = false,
         local = true,
-        targetPlatform = TargetPlatform.none,
+        targetChannels = TargetChannels.none,
         baseUrl = '',
         process = '',
         version = null;
@@ -51,7 +64,7 @@ class SquadronService {
   final bool local;
 
   /// Controls code generation of a entry points for various platforms.
-  final int targetPlatform;
+  final int targetChannels;
 
   /// For Web-based workers, indicates the [baseUrl] where the Web Worker will
   /// be exposed in production.

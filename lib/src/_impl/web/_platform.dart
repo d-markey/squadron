@@ -9,6 +9,7 @@ import '../../converters/cast_converter.dart';
 import '../../converters/num_converter.dart';
 import '../../squadron_platform_type.dart';
 import '../../utils.dart';
+import '../../worker/worker_channel_type.dart';
 import '_patch.dart';
 
 final _rnd = Random.secure();
@@ -28,6 +29,9 @@ final numberOfProcessors = (() {
 const platformType = BuildOptions.isWasm
     ? SquadronPlatformType.wasm // Web Assembly
     : SquadronPlatformType.js; // JavaScript
+
+const channelType =
+    BuildOptions.isWasm ? WorkerChannelType.wasm : WorkerChannelType.js;
 
 const platformConverter = BuildOptions.isWasm
     ? NumConverter.instance // Web Assembly

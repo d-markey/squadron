@@ -6,7 +6,6 @@ import 'dart:typed_data';
 
 import 'package:squadron/squadron.dart';
 import 'package:squadron/src/_impl/web/_uri_checker.dart';
-import 'package:squadron/src/_impl/web/_web_entry_point_uri.dart';
 import 'package:web/web.dart' as web;
 
 import 'test_entry_points.dart';
@@ -51,20 +50,20 @@ extension TestEntryPointsExt on TestEntryPoints {
         throw UnsupportedError('Unsupported platform $platform');
     }
 
-    native = WebEntryPoint(mapUrl('$root/native_worker.js'));
+    native = WebEntryPoint('$root/native_worker.js');
 
-    notAWorker = WebEntryPoint(mapUrl('$root/not_a_worker.dart.$ext'));
-    echo = WebEntryPoint(mapUrl('$root/echo_worker.dart.$ext?v=1'));
-    cache = WebEntryPoint(mapUrl('$root/cache_worker.dart.$ext?v=1'));
-    installable = WebEntryPoint(mapUrl('$root/installable_worker.dart.$ext'));
-    issues = WebEntryPoint(mapUrl('$root/issues_worker.dart.$ext'));
-    local = WebEntryPoint(mapUrl('$root/local_client_worker.dart.$ext'));
-    prime = WebEntryPoint(mapUrl('$root/prime_worker.dart.$ext'));
-    log = WebEntryPoint(mapUrl('$root/log_worker.dart.$ext?v=1'));
-    streaming = WebEntryPoint(mapUrl('$root/streaming_worker.dart.$ext'));
-    test = WebEntryPoint(mapUrl('$root/test_worker.dart.$ext'));
-    person = WebEntryPoint(mapUrl('$root/person_worker.dart.$ext'));
-    errors = WebEntryPoint(mapUrl('$root/error_worker.dart.$ext'));
+    notAWorker = WebEntryPoint('$root/not_a_worker.dart.$ext');
+    echo = WebEntryPoint('$root/echo_worker.dart.$ext?v=1');
+    cache = WebEntryPoint('$root/cache_worker.dart.$ext?v=1');
+    installable = WebEntryPoint('$root/installable_worker.dart.$ext');
+    issues = WebEntryPoint('$root/issues_worker.dart.$ext');
+    local = WebEntryPoint('$root/local_client_worker.dart.$ext');
+    prime = WebEntryPoint('$root/prime_worker.dart.$ext');
+    log = WebEntryPoint('$root/log_worker.dart.$ext?v=1');
+    streaming = WebEntryPoint('$root/streaming_worker.dart.$ext');
+    test = WebEntryPoint('$root/test_worker.dart.$ext');
+    person = WebEntryPoint('$root/person_worker.dart.$ext');
+    errors = WebEntryPoint('$root/error_worker.dart.$ext');
 
     final js = 'onmessage = (e) => { postMessage(`ECHO "\${e.data}"`); };';
     inMemory = WebEntryPoint(
@@ -73,7 +72,7 @@ extension TestEntryPointsExt on TestEntryPoints {
 
     await _checkWebWorkers(defined.cast<WebEntryPoint>());
 
-    missingWorker = WebEntryPoint(mapUrl('$root/missing_worker.dart.$ext'));
+    missingWorker = WebEntryPoint('$root/missing_worker.dart.$ext');
   }
 }
 

@@ -23,9 +23,10 @@ class HelloWorld {
       await Future.delayed(Duration(seconds: delayInSec));
     }
     name = name?.trim() ?? '';
+    name = name.isEmpty ? 'World' : name;
     if (echo) {
       print('Saying hello to $name');
     }
-    return 'Hello, ${name.isEmpty ? 'World' : name} from process ${current_process.pid.hex} [${current_process.pid}] / thread $threadId!';
+    return 'Hello, $name from process ${current_process.pid.hex} [${current_process.pid}] / thread $threadId!';
   }
 }

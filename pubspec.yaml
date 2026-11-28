@@ -28,7 +28,7 @@ dev_dependencies:
 dependency_overrides:
   squadron_build_hook:
     git:
-        url: https://github.com/d-markey/squadron_build_hook
+       url: https://github.com/d-markey/squadron_build_hook
 
 topics:
   - concurrency

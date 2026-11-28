@@ -14,10 +14,11 @@ enum SquadronPlatformType {
   bool get isWeb => isJs || isWasm;
 
   static SquadronPlatformType? tryParse(String label) {
-    if (label == js.label) return js;
-    if (label == wasm.label) return wasm;
-    if (label == vm.label) return vm;
-    if (label == unknown.label) return unknown;
+    label = label.toLowerCase();
+    if (label == js.label.toLowerCase()) return js;
+    if (label == wasm.label.toLowerCase()) return wasm;
+    if (label == vm.label.toLowerCase()) return vm;
+    if (label == unknown.label.toLowerCase()) return unknown;
     return null;
   }
 

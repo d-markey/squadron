@@ -1,3 +1,11 @@
+## 8.0.0
+
+- VM can now have out-of-process workers (Squadron spawns a process and communicates over stdin/stdout; protocol supported by `StreamTransport` + `ChannelMultiplexer`).
+- New `WorkerChannelType` (`inProc`, `ipc`, `wasm`, `js`).
+- **BREAKING CHANGE**: Reworked `EntryPoint`: previously a per-platform typedef, now a regular class.
+- **BREAKING CHANGE**: `SquadronService` annotation now accepts a `targetChannels` parameter instead of `targetPlatform`.
+- **BREAKING CHANGE**: Renamed `run` to `runWorkerService`.
+
 ## 7.4.5
 
 - Update built-in package skill for cancellation (`squadron-cancelation`).

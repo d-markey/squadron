@@ -8,14 +8,14 @@ import '_patch.dart';
 import '_platform.dart';
 import 'entry_point.dart';
 
-String mapUrl(String url) {
+Uri _mapUri(String url) {
   if (url.startsWith('~')) {
     final root = getRootUrl();
     if (root != null) {
       url = '$root${url.substring(1)}';
     }
   }
-  return Uri.parse(url).normalizePath().toString();
+  return Uri.parse(url).normalizePath();
 }
 
 class WebEntryPointUri with Releasable {
@@ -34,11 +34,16 @@ class WebEntryPointUri with Releasable {
 
   factory WebEntryPointUri.from(WebEntryPoint workerEntrypoint,
       {required bool addRandomHash}) {
-    final uri = Uri.parse(workerEntrypoint.url);
+    final uri = _mapUri(workerEntrypoint.url);
+    if (uri.isScheme('data') || uri.isScheme('javascript')) {
+      // data/JavaScript URI, eg. inline JavaScript
+      return WebEntryPointUri._(uri.toString(), revoke: false);
+    }
+
     final fileName =
         uri.pathSegments.lastOrNull?.toString().toLowerCase() ?? '';
 
-    var url = workerEntrypoint.url;
+    var url = uri.toString();
     if (fileName.endsWith('.js')) {
       // a JavaScript worker
       if (addRandomHash) url = _addRandomHash(url);
@@ -51,9 +56,6 @@ class WebEntryPointUri with Releasable {
         web.BlobPropertyBag(type: 'application/javascript'),
       );
       return WebEntryPointUri._(web.URL.createObjectURL(blob), revoke: true);
-    } else if (uri.isScheme('data') || uri.isScheme('javascript')) {
-      // something else, eg. inline JavaScript
-      return WebEntryPointUri._(url, revoke: false);
     } else {
       throw SquadronErrorImpl.create('Invalid entry point URI');
     }

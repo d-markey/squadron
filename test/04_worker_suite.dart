@@ -22,7 +22,7 @@ const testScript = '04_worker_suite.dart';
 
 void execute(TestContext tc) {
   tc.launch(() {
-    tc.group('- SQUADRON PLATFORMS', () {
+    tc.group('- SQUADRON PLATFORM TYPES', () {
       tc.test('- VM', () {
         expect(Squadron.platformType.isVm, isTrue);
         expect(Squadron.platformType.isJs, isFalse);
@@ -50,61 +50,131 @@ void execute(TestContext tc) {
       }, skip: !tc.runnerPlatform.isWeb);
     });
 
-    tc.group('- TARGET PLATFORMS', () {
-      tc.test('- VM', () {
-        expect(TargetPlatform.all.hasVm, isTrue);
-        expect(TargetPlatform.vm.hasVm, isTrue);
-        expect(TargetPlatform.js.hasVm, isFalse);
-        expect(TargetPlatform.wasm.hasVm, isFalse);
-        expect(TargetPlatform.web.hasVm, isFalse);
+    tc.group('- SQUADRON CHANNEL TYPES', () {
+      tc.test('- INPROC', () {
+        expect(Squadron.channelType.isInProc, isTrue);
+        expect(Squadron.channelType.isIpc, isFalse);
+        expect(Squadron.channelType.isJs, isFalse);
+        expect(Squadron.channelType.isWasm, isFalse);
+
+        expect(Squadron.channelType.isVm, isTrue);
+        expect(Squadron.channelType.isJs, isFalse);
+        expect(Squadron.channelType.isWasm, isFalse);
+
+        expect(Squadron.channelType.platform.isVm, isTrue);
+        expect(Squadron.channelType.platform.isJs, isFalse);
+        expect(Squadron.channelType.platform.isWasm, isFalse);
+      }, skip: !tc.runnerPlatform.isVm);
+
+      tc.test('- JS', () {
+        expect(Squadron.channelType.isInProc, isFalse);
+        expect(Squadron.channelType.isIpc, isFalse);
+        expect(Squadron.channelType.isJs, isTrue);
+        expect(Squadron.channelType.isWasm, isFalse);
+
+        expect(Squadron.channelType.isVm, isFalse);
+        expect(Squadron.channelType.isJs, isTrue);
+        expect(Squadron.channelType.isWasm, isFalse);
+
+        expect(Squadron.channelType.platform.isVm, isFalse);
+        expect(Squadron.channelType.platform.isJs, isTrue);
+        expect(Squadron.channelType.platform.isWasm, isFalse);
+      }, skip: !tc.runnerPlatform.isJs);
+
+      tc.test('- WASM', () {
+        expect(Squadron.channelType.isInProc, isFalse);
+        expect(Squadron.channelType.isIpc, isFalse);
+        expect(Squadron.channelType.isJs, isFalse);
+        expect(Squadron.channelType.isWasm, isTrue);
+
+        expect(Squadron.channelType.isVm, isFalse);
+        expect(Squadron.channelType.isJs, isFalse);
+        expect(Squadron.channelType.isWasm, isTrue);
+
+        expect(Squadron.channelType.platform.isVm, isFalse);
+        expect(Squadron.channelType.platform.isJs, isFalse);
+        expect(Squadron.channelType.platform.isWasm, isTrue);
+      }, skip: !tc.runnerPlatform.isWasm);
+
+      tc.test('- Web', () {
+        expect(Squadron.channelType.isVm, isFalse);
+        expect(Squadron.channelType.isWeb, isTrue);
+
+        expect(Squadron.channelType.platform.isVm, isFalse);
+        expect(Squadron.channelType.platform.isWeb, isTrue);
+      }, skip: !tc.runnerPlatform.isWeb);
+    });
+
+    tc.group('- TARGET CHANNELS', () {
+      tc.test('- INPROC', () {
+        expect(TargetChannels.all.hasInProc, isTrue);
+        expect(TargetChannels.inProc.hasInProc, isTrue);
+        expect(TargetChannels.ipc.hasInProc, isFalse);
+        expect(TargetChannels.js.hasInProc, isFalse);
+        expect(TargetChannels.wasm.hasInProc, isFalse);
+        expect(TargetChannels.web.hasInProc, isFalse);
+      });
+
+      tc.test('- IPC', () {
+        expect(TargetChannels.all.hasIpc, isFalse);
+        expect(TargetChannels.inProc.hasIpc, isFalse);
+        expect(TargetChannels.ipc.hasIpc, isTrue);
+        expect(TargetChannels.js.hasIpc, isFalse);
+        expect(TargetChannels.wasm.hasIpc, isFalse);
+        expect(TargetChannels.web.hasIpc, isFalse);
       });
 
       tc.test('- JS', () {
-        expect(TargetPlatform.all.hasJs, isTrue);
-        expect(TargetPlatform.vm.hasJs, isFalse);
-        expect(TargetPlatform.js.hasJs, isTrue);
-        expect(TargetPlatform.wasm.hasJs, isFalse);
-        expect(TargetPlatform.web.hasJs, isTrue);
+        expect(TargetChannels.all.hasJs, isFalse);
+        expect(TargetChannels.inProc.hasJs, isFalse);
+        expect(TargetChannels.ipc.hasJs, isFalse);
+        expect(TargetChannels.js.hasJs, isTrue);
+        expect(TargetChannels.wasm.hasJs, isFalse);
+        expect(TargetChannels.web.hasJs, isTrue);
       });
 
       tc.test('- WASM', () {
-        expect(TargetPlatform.all.hasWasm, isTrue);
-        expect(TargetPlatform.vm.hasWasm, isFalse);
-        expect(TargetPlatform.js.hasWasm, isFalse);
-        expect(TargetPlatform.wasm.hasWasm, isTrue);
-        expect(TargetPlatform.web.hasWasm, isTrue);
+        expect(TargetChannels.all.hasWasm, isFalse);
+        expect(TargetChannels.inProc.hasWasm, isFalse);
+        expect(TargetChannels.ipc.hasWasm, isFalse);
+        expect(TargetChannels.js.hasWasm, isFalse);
+        expect(TargetChannels.wasm.hasWasm, isTrue);
+        expect(TargetChannels.web.hasWasm, isTrue);
       });
     });
 
     tc.group('- ANNOTATIONS', () {
-      tc.test('- VM', () {
+      tc.test('- INPROC', () {
         expect(vmService.local, isFalse);
         expect(vmService.pool, isTrue);
-        expect(vmService.targetPlatform.hasVm, isTrue);
-        expect(vmService.targetPlatform.hasJs, isFalse);
-        expect(vmService.targetPlatform.hasWasm, isFalse);
+        expect(vmService.targetChannels.hasInProc, isTrue);
+        expect(vmService.targetChannels.hasIpc, isFalse);
+        expect(vmService.targetChannels.hasJs, isFalse);
+        expect(vmService.targetChannels.hasWasm, isFalse);
       });
 
       tc.test('- JS', () {
         final jsService = SquadronService(
-            baseUrl: '~/', pool: true, targetPlatform: TargetPlatform.js);
+            baseUrl: '~/', pool: true, targetChannels: TargetChannels.js);
         expect(jsService.baseUrl, '~/');
         expect(jsService.local, isFalse);
         expect(jsService.pool, isTrue);
-        expect(jsService.targetPlatform.hasVm, isFalse);
-        expect(jsService.targetPlatform.hasJs, isTrue);
-        expect(jsService.targetPlatform.hasWasm, isFalse);
+        expect(jsService.targetChannels.hasInProc, isFalse);
+        expect(jsService.targetChannels.hasIpc, isFalse);
+        expect(jsService.targetChannels.hasJs, isTrue);
+        expect(jsService.targetChannels.hasWasm, isFalse);
       });
 
       tc.test('- WASM', () {
         final wasmService = SquadronService(
-            baseUrl: '~/', pool: true, targetPlatform: TargetPlatform.wasm);
+            baseUrl: '~/', pool: true, targetChannels: TargetChannels.wasm);
         expect(wasmService.baseUrl, '~/');
         expect(wasmService.local, isFalse);
         expect(wasmService.pool, isTrue);
-        expect(wasmService.targetPlatform.hasVm, isFalse);
-        expect(wasmService.targetPlatform.hasJs, isFalse);
-        expect(wasmService.targetPlatform.hasWasm, isTrue);
+        expect(wasmService.targetChannels.hasInProc, isFalse);
+        expect(wasmService.targetChannels.hasIpc, isFalse);
+        expect(wasmService.targetChannels.hasJs, isFalse);
+        expect(wasmService.targetChannels.hasWasm, isTrue);
       });
 
       tc.test('- WEB', () {
@@ -112,9 +182,10 @@ void execute(TestContext tc) {
         expect(wasmService.baseUrl, '~/');
         expect(wasmService.local, isFalse);
         expect(wasmService.pool, isTrue);
-        expect(wasmService.targetPlatform.hasVm, isFalse);
-        expect(wasmService.targetPlatform.hasJs, isTrue);
-        expect(wasmService.targetPlatform.hasWasm, isTrue);
+        expect(wasmService.targetChannels.hasInProc, isFalse);
+        expect(wasmService.targetChannels.hasIpc, isFalse);
+        expect(wasmService.targetChannels.hasJs, isTrue);
+        expect(wasmService.targetChannels.hasWasm, isTrue);
       });
 
       tc.test('- ALL', () {
@@ -122,9 +193,10 @@ void execute(TestContext tc) {
         expect(wasmService.baseUrl, '~/');
         expect(wasmService.local, isFalse);
         expect(wasmService.pool, isTrue);
-        expect(wasmService.targetPlatform.hasVm, isTrue);
-        expect(wasmService.targetPlatform.hasJs, isTrue);
-        expect(wasmService.targetPlatform.hasWasm, isTrue);
+        expect(wasmService.targetChannels.hasInProc, isTrue);
+        expect(wasmService.targetChannels.hasIpc, isFalse);
+        expect(wasmService.targetChannels.hasJs, isTrue);
+        expect(wasmService.targetChannels.hasWasm, isTrue);
       });
 
       tc.test('- ALL - no pool', () {
@@ -132,9 +204,10 @@ void execute(TestContext tc) {
         expect(wasmService.baseUrl, '~/');
         expect(wasmService.local, isFalse);
         expect(wasmService.pool, isFalse);
-        expect(wasmService.targetPlatform.hasVm, isTrue);
-        expect(wasmService.targetPlatform.hasJs, isTrue);
-        expect(wasmService.targetPlatform.hasWasm, isTrue);
+        expect(wasmService.targetChannels.hasInProc, isTrue);
+        expect(wasmService.targetChannels.hasIpc, isFalse);
+        expect(wasmService.targetChannels.hasJs, isTrue);
+        expect(wasmService.targetChannels.hasWasm, isTrue);
       });
     });
 

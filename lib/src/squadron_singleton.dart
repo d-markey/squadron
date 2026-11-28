@@ -13,6 +13,7 @@ class Squadron {
 
   /// Gets the current platform information.
   static const platformType = impl.platformType;
+  static const channelType = impl.channelType;
   static final osType = impl.osType;
 
   static bool disableBrowserCache = false;
