@@ -7,7 +7,7 @@ environment:
   sdk: ^3.4.0
 
 dependencies:
-  squadron_build_hook: ^0.1.0
+  squadron_build_hook: ^0.2.0
   cancelation_token: ^1.1.0
   logger: ^2.1.0
   web: ^1.1.0

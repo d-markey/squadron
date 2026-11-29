@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:logger/web.dart';
-import 'package:meta/meta.dart';
 
 import '../../channel.dart';
 import '../../exceptions/exception_manager.dart';
@@ -10,7 +9,6 @@ import '../../tokens/_squadron_cancelation_token.dart';
 import '../../typedefs.dart';
 import '../../worker/worker_message.dart';
 
-@internal
 final class DisconnectedChannel implements Channel {
   DisconnectedChannel([ExceptionManager? exceptionManager, this.logger])
       : exceptionManager = exceptionManager ?? ExceptionManager();
@@ -21,7 +19,7 @@ final class DisconnectedChannel implements Channel {
   @override
   final Logger? logger;
 
-  Never _disconnectedError() =>
+  static Never _disconnectedError() =>
       throw SquadronErrorImpl.create('Channel is not connected');
 
   @override

@@ -6,11 +6,9 @@ library;
 import 'dart:async';
 import 'dart:js_interop';
 
-import 'package:squadron/src/_impl/web/_web_entry_point_uri.dart';
-import 'package:squadron/src/_impl/web/entry_point.dart';
-import 'package:squadron/src/_impl/xplat/_disconnected_channel.dart';
+import 'package:squadron/squadron.dart';
+import 'package:squadron/squadron_web.dart';
 import 'package:squadron/src/exceptions/squadron_error.dart';
-import 'package:squadron/src/worker/worker_response.dart';
 import 'package:test/test.dart';
 import 'package:web/web.dart' as web show Worker;
 import 'package:web/web.dart' hide Worker;

@@ -1,6 +1,7 @@
 export 'src/_impl/native/inproc/entry_point.dart' show InProcEntryPoint;
 export 'src/_impl/native/ipc/entry_point.dart' show IpcEntryPoint;
 export 'src/_impl/web/entry_point.dart' show WebEntryPoint;
+export 'src/_impl/xplat/disconnected_channel.dart';
 export 'src/annotations/squadron_method.dart';
 export 'src/annotations/squadron_service.dart';
 export 'src/annotations/target_channels.dart';

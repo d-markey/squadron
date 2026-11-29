@@ -20,14 +20,14 @@ import '../../worker/worker_channel.dart';
 import '../../worker/worker_message.dart';
 import '../../worker/worker_request.dart';
 import '../../worker/worker_response.dart';
-import '../xplat/_disconnected_channel.dart';
 import '../xplat/_result_stream.dart';
+import '../xplat/disconnected_channel.dart';
 import '_event_buffer.dart';
 import '_patch.dart';
 import '_typedefs.dart';
 import '_uri_checker.dart';
-import '_web_entry_point_uri.dart';
 import 'entry_point.dart';
+import 'web_entry_point_uri.dart';
 
 part '_channel_forward.dart';
 part '_channel_impl.dart';

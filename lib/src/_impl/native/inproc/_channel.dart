@@ -17,7 +17,7 @@ import '../../../utils.dart';
 import '../../../worker/worker_message.dart';
 import '../../../worker/worker_request.dart';
 import '../../../worker/worker_response.dart';
-import '../../xplat/_disconnected_channel.dart';
+import '../../xplat/disconnected_channel.dart';
 import '../../xplat/_forward_stream_controller.dart';
 import '../../xplat/_result_stream.dart';
 import '_typedefs.dart';

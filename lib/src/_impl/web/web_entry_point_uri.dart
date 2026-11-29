@@ -33,7 +33,7 @@ class WebEntryPointUri with Releasable {
   }
 
   factory WebEntryPointUri.from(WebEntryPoint workerEntrypoint,
-      {required bool addRandomHash}) {
+      {bool addRandomHash = false}) {
     final uri = _mapUri(workerEntrypoint.url);
     if (uri.isScheme('data') || uri.isScheme('javascript')) {
       // data/JavaScript URI, eg. inline JavaScript

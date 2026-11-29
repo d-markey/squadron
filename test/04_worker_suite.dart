@@ -125,7 +125,7 @@ void execute(TestContext tc) {
       });
 
       tc.test('- JS', () {
-        expect(TargetChannels.all.hasJs, isFalse);
+        expect(TargetChannels.all.hasJs, isTrue);
         expect(TargetChannels.inProc.hasJs, isFalse);
         expect(TargetChannels.ipc.hasJs, isFalse);
         expect(TargetChannels.js.hasJs, isTrue);
@@ -134,7 +134,7 @@ void execute(TestContext tc) {
       });
 
       tc.test('- WASM', () {
-        expect(TargetChannels.all.hasWasm, isFalse);
+        expect(TargetChannels.all.hasWasm, isTrue);
         expect(TargetChannels.inProc.hasWasm, isFalse);
         expect(TargetChannels.ipc.hasWasm, isFalse);
         expect(TargetChannels.js.hasWasm, isFalse);

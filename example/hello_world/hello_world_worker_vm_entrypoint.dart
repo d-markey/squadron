@@ -1,5 +1,5 @@
 import 'package:squadron/squadron.dart';
-import 'package:squadron/squadron_process_runner.dart';
+import 'package:squadron/squadron_ipc.dart';
 
 import 'hello_world_worker_service.dart';
 

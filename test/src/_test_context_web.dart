@@ -5,6 +5,7 @@ import 'dart:js_interop_unsafe';
 import 'dart:typed_data';
 
 import 'package:squadron/squadron.dart';
+import 'package:squadron/squadron_web.dart';
 import 'package:squadron/src/_impl/web/_uri_checker.dart';
 import 'package:web/web.dart' as web;
 
@@ -80,7 +81,8 @@ Future _checkWebWorkers(Iterable<WebEntryPoint> workerUrls) async {
   final messages = <String>[];
 
   for (var workerUrl in workerUrls
-      .map((e) => Uri.parse(e.url))
+      .map(WebEntryPointUri.from)
+      .map((e) => Uri.parse(e.uri))
       .where((u) => u.scheme != 'data')) {
     if (!await UriChecker.exists(workerUrl)) {
       web.console.error('Worker $workerUrl not found'.toJS);
