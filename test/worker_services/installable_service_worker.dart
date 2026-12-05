@@ -12,11 +12,12 @@ base class InstallableWorkerPool extends WorkerPool<InstallableWorker>
       bool throwOnUninstall = false,
       ConcurrencySettings? concurrencySettings})
       : super(
-            (ExceptionManager exceptionManager) => InstallableWorker._(
+            (exceptionManager, cancelationTokenManager) => InstallableWorker._(
                   context,
                   throwOnInstall: throwOnInstall,
                   throwOnUninstall: throwOnUninstall,
                   exceptionManager: exceptionManager,
+                  cancelationTokenManager: cancelationTokenManager,
                 ),
             concurrencySettings:
                 concurrencySettings ?? ConcurrencySettings.threeCpuThreads);
@@ -46,6 +47,7 @@ base class InstallableWorker extends Worker
     bool throwOnInstall = false,
     bool throwOnUninstall = false,
     super.exceptionManager,
+    super.cancelationTokenManager,
   })  : args = [
           throwOnInstall,
           throwOnUninstall,

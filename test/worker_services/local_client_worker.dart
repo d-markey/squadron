@@ -74,8 +74,12 @@ base class LocalClientWorkerPool extends WorkerPool<LocalClientWorker>
     ConcurrencySettings? concurrencySettings, {
     ExceptionManager? exceptionManager,
   }) : super(
-            (ExceptionManager exceptionManager) =>
-                LocalClientWorker(context, localService),
+            (exceptionManager, cancelationTokenManager) => LocalClientWorker(
+                  context,
+                  localService,
+                  exceptionManager: exceptionManager,
+                  cancelationTokenManager: cancelationTokenManager,
+                ),
             concurrencySettings:
                 concurrencySettings ?? ConcurrencySettings.threeCpuThreads,
             exceptionManager:
@@ -95,9 +99,12 @@ base class LocalClientWorkerPool extends WorkerPool<LocalClientWorker>
 base class LocalClientWorker extends Worker
     with WorkerVersion
     implements LocalClientService {
-  LocalClientWorker(TestContext context, this.localService,
-      {ExceptionManager? exceptionManager})
-      : super(
+  LocalClientWorker(
+    TestContext context,
+    this.localService, {
+    ExceptionManager? exceptionManager,
+    super.cancelationTokenManager,
+  }) : super(
           context.entryPoints.local!,
           exceptionManager: exceptionManager ?? localService.exceptionManager,
         );

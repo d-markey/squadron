@@ -44,13 +44,14 @@ extension type WorkerRequest._(List data) implements WorkerMessage {
       ]);
 
   /// Creates a new start request.
-  factory WorkerRequest.start(PlatformChannel? channelInfo, List args) =>
+  factory WorkerRequest.start(PlatformChannel? channelInfo, List args,
+          [Object? sharedMemoryHandle]) =>
       WorkerRequest._([
         BuildOptions.withTravelTime ? Timestamp.now() : null, // 0 - travel time
         channelInfo, // 1 - channel
         _connectCommand, // 2 - command
         args, // 3 - args
-        null, // 4 - cancelation token
+        sharedMemoryHandle, // 4 - shared memory handle
         null, // 5 - stream id
         true, // 6 - inspect response
       ]);
@@ -100,7 +101,12 @@ extension type WorkerRequest._(List data) implements WorkerMessage {
   PlatformChannel? get channelInfo => data[_$channel];
 
   /// Cancelation token.
-  SquadronCancelationToken? get cancelToken => data[_$token];
+  SquadronCancelationToken? get cancelToken =>
+      isConnection ? null : data[_$token];
+
+  /// Shared memory handle for start requests.
+  PlatformSharedMem? get sharedMemoryHandle =>
+      isConnection ? data[_$token] : null;
 
   /// Stream id.
   StreamId? get streamId => StreamId.from(data[_$streamId]);
@@ -132,7 +138,9 @@ extension type WorkerRequest._(List data) implements WorkerMessage {
     unwrapTravelTime();
     data[_$command] = (data[_$command] as num).toInt();
     data[_$channel] = WorkerChannel.deserialize(data[_$channel], logger);
-    data[_$token] = SquadronCancelationToken.deserialize(data[_$token]);
+    if (!isConnection) {
+      data[_$token] = SquadronCancelationToken.deserialize(data[_$token]);
+    }
     data[_$inspectResponse] ??= false;
     data[_$args] ??= const [];
   }

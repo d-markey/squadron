@@ -5,6 +5,18 @@
 - **BREAKING CHANGE**: Reworked `EntryPoint`: previously a per-platform typedef, now a regular class.
 - **BREAKING CHANGE**: `SquadronService` annotation now accepts a `targetChannels` parameter instead of `targetPlatform`.
 - **BREAKING CHANGE**: Renamed `run` to `runWorkerService`.
+- **Worker-Level Concurrency & Shared Memory Foundation (Phases 1 & 2)**:
+  - Added worker-level `maxParallel` concurrency settings and client-side task queueing/semaphores across base workers and worker pools.
+  - Introduced channel capabilities contract (`supportsSharedMemory`) to prepare for shared memory transport.
+  - Unified internal cancellation tokens via `SquadronCancelationToken` and `CancelationTokenManager` for robust token identity deduplication, reference counting, and request serialization.
+- **Shared Memory Cancellation Infrastructure (Phase 3 Foundation)**:
+  - Implemented cross-platform `SharedMemorySlots` abstraction (`ReadWriteSharedMemorySlots` and `ReadOnlySharedMemorySlots`) backed by `dart:ffi` `Pointer<Int32>` on Native VM (`_InProcChannel`) and `SharedArrayBuffer` + `Atomics` on Web (`_WebChannel`).
+  - Split `CancelationTokenManager` into `CallerCancelationTokenManager` (main thread) and `WorkerCancelationTokenManager` (worker thread).
+  - Established one-time initialization handshake transferring serialized shared memory handles via `WorkerRequest.start` and channel startup (`openChannel`).
+- **Streaming Task Cancellation & Lifecycle Strengthening**:
+  - Strengthened stream cancellation and `streamId` lifecycle coordination across cross-platform channels (VM Isolates and Web Workers).
+  - Ensured correct deferral of channel/port closure (`ResultStream.done`) until pending cancellation signals (`cancelStream`) are fully transmitted.
+  - Handled early/immediate cancellation state transitions during worker startup and semaphore acquisition.
 
 ## 7.4.5
 
@@ -314,8 +326,7 @@
 - Added `WorkerPool.execute()` (will eventually replace `WorkerPool.compute()`).
 - Added `WorkerPool.scheduleTask()` to schedule a `ValueTask`. Result will be accessible from future `ValueTask.value`.
 - Added `WorkerPool.scheduleStream()` to schedule a `StreamTask`. Results will be accessible from stream `StreamTask.stream`.
-- `ValueTask` and `StreamTask` provide information on task execution (eg. status, wait time, execution time...).
-- Added `WorkerPool.cancel()` to support worker task cancellation.
+- `WorkerPool.cancel()` to support worker task cancellation.
 - Updated `README.md`.
 - Added unit tests.
 

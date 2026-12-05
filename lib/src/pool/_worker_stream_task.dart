@@ -25,8 +25,7 @@ final class WorkerStreamTask<T, W extends Worker> extends WorkerTask<T, W>
           // otherwise, forward data from the worker
           _controller.attachSubscription(_producer(worker).listen(
             _controller.safeAdd,
-            onError: (ex, st) =>
-                _controller.safeAddError(SquadronException.from(ex, st)),
+            onError: (ex, st) => _controller.safeAddError(ex, st),
             onDone: _controller.close,
             cancelOnError: false,
           ));

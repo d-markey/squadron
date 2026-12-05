@@ -19,6 +19,9 @@ final class DisconnectedChannel implements Channel {
   @override
   final Logger? logger;
 
+  @override
+  bool get supportsSharedMemory => false;
+
   static Never _disconnectedError() =>
       throw SquadronErrorImpl.create('Channel is not connected');
 

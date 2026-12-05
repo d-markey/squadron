@@ -6,7 +6,12 @@ import 'job.dart';
 import 'job_service.dart';
 
 class JobWorker extends Worker implements Job {
-  JobWorker(super.entryPoint, {super.threadHook, super.exceptionManager});
+  JobWorker(
+    super.entryPoint, {
+    super.threadHook,
+    super.exceptionManager,
+    super.cancelationTokenManager,
+  });
 
   @override
   List? getStartArgs() => null;

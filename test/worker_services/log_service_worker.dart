@@ -10,7 +10,11 @@ base class LogWorkerPool extends WorkerPool<LogWorker>
     with PoolVersion<LogWorker>
     implements LogService {
   LogWorkerPool(TestContext context)
-      : super((ExceptionManager exceptionManager) => LogWorker(context));
+      : super((exceptionManager, cancelationTokenManager) => LogWorker(
+              context,
+              exceptionManager: exceptionManager,
+              cancelationTokenManager: cancelationTokenManager,
+            ));
 
   @override
   Future<void> setLevel(int level) => execute((w) => w.setLevel(level));
@@ -20,7 +24,11 @@ base class LogWorkerPool extends WorkerPool<LogWorker>
 }
 
 base class LogWorker extends Worker with WorkerVersion implements LogService {
-  LogWorker(TestContext context) : super(context.entryPoints.log!);
+  LogWorker(
+    TestContext context, {
+    super.exceptionManager,
+    super.cancelationTokenManager,
+  }) : super(context.entryPoints.log!);
 
   @override
   List? getStartArgs() => null;

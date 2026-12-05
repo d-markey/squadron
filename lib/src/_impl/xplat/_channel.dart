@@ -15,8 +15,9 @@ Future<Channel> openChannel(
   ExceptionManager exceptionManager,
   Logger? logger,
   List startArguments,
-  PlatformThreadHook? hook,
-) =>
+  PlatformThreadHook? hook, [
+  Object? sharedMemoryHandle,
+]) =>
     throw SquadronErrorImpl.create('Platform not supported');
 
 @internal

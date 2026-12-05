@@ -11,6 +11,7 @@ import 'worker_service.dart';
 typedef PlatformChannel = impl.PlatformChannel;
 typedef PlatformThread = impl.PlatformThread;
 typedef PlatformThreadHook = impl.PlatformThreadHook;
+typedef PlatformSharedMem = impl.PlatformSharedMem;
 
 typedef WorkerInitializer = FutureOr<WorkerService> Function(
     WorkerRequest startRequest);

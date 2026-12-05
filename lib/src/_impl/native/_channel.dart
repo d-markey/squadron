@@ -20,8 +20,9 @@ Future<Channel> openChannel(
   ExceptionManager exceptionManager,
   Logger? logger,
   List startArguments,
-  impl.PlatformThreadHook? hook,
-) {
+  impl.PlatformThreadHook? hook, [
+  Object? sharedMemoryHandle,
+]) {
   switch (entryPoint) {
     case IpcEntryPoint():
       return ipc.openChannel(
@@ -30,6 +31,7 @@ Future<Channel> openChannel(
         logger,
         startArguments,
         hook as IpcPlatformThreadHook?,
+        sharedMemoryHandle,
       );
     case InProcEntryPoint():
       return inproc.openChannel(
@@ -38,6 +40,7 @@ Future<Channel> openChannel(
         logger,
         startArguments,
         hook as InProcPlatformThreadHook?,
+        sharedMemoryHandle,
       );
     default:
       throw UnsupportedError(

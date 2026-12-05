@@ -31,8 +31,9 @@ Future<Channel> openChannel(
   ExceptionManager exceptionManager,
   Logger? logger,
   List startArguments,
-  IpcPlatformThreadHook? hook,
-) async {
+  IpcPlatformThreadHook? hook, [
+  Object? sharedMemoryHandle,
+]) async {
   if (!BuildOptions.withInternalLogging) {
     logger = null;
   }
@@ -59,7 +60,8 @@ Future<Channel> openChannel(
 
     final startCompleter = Completer<WorkerResponse>();
     channel._pendingRequests[0] = startCompleter;
-    channel._postRequest(0, WorkerRequest.start(null, startArguments));
+    channel._postRequest(
+        0, WorkerRequest.start(null, startArguments, sharedMemoryHandle));
 
     final startResponse = await startCompleter.future;
     if (startResponse.error != null) {

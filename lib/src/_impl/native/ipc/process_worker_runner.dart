@@ -36,7 +36,7 @@ class IpcWorkerChannel implements WorkerChannel {
   @override
   void log(LogEvent message) {
     _multiplexer.send(_channelId, MessageType.controlSignal,
-        controlSignal: ControlSignal.log, payload: message);
+        controlSignal: ControlSignal.log, payload: message.serialize());
   }
 
   @override
@@ -92,7 +92,11 @@ void runWorkerProcess(WorkerInitializer initializer) async {
         }
       } else if (msg.type == MessageType.controlSignal &&
           msg.controlSignal == ControlSignal.cancellation) {
-        // Handle cancellation
+        if (msg.channelId == 0 && msg.payload is String) {
+          runner?.cancelToken(msg.payload as String);
+        } else if (msg.channelId > 0) {
+          runner?.cancelStream(msg.channelId);
+        }
       }
     } catch (ex, st) {
       final workerChannel = IpcWorkerChannel(multiplexer, msg.channelId);

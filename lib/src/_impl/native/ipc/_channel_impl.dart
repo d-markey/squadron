@@ -24,6 +24,9 @@ class IpcChannel implements Channel {
   @override
   final Logger? logger;
 
+  @override
+  bool get supportsSharedMemory => false;
+
   final _closed = Completer<void>();
 
   @override
@@ -71,6 +74,12 @@ class IpcChannel implements Channel {
         final streamController = _activeStreams.remove(msg.channelId);
         streamController?.addError(err);
         streamController?.close();
+      } else if (msg.controlSignal == ControlSignal.log) {
+        final log = LogEventSerializationExt.deserialize(msg.payload as List?);
+        if (log != null) {
+          logger?.log(log.level, log.message,
+              time: log.time, error: log.error, stackTrace: log.stackTrace);
+        }
       }
     }
   }

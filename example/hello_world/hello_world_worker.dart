@@ -12,8 +12,12 @@ import 'hello_world_worker_service.dart';
 ///
 /// The service worker.
 class HelloWorldWorker extends Worker implements HelloWorld {
-  HelloWorldWorker(super.entryPoint,
-      {super.threadHook, super.exceptionManager});
+  HelloWorldWorker(
+    super.entryPoint, {
+    super.threadHook,
+    super.exceptionManager,
+    super.cancelationTokenManager,
+  });
 
   @override
   List? getStartArgs() => null;

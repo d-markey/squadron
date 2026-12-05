@@ -82,39 +82,14 @@ class ResultStream {
       _controller.close();
     }
 
-    Future<StreamId?> $getStreamId(StreamSubscription sub) {
-      streamIdCompleter as Completer<StreamId?>;
-      var count = 0;
-      if (sub.isPaused && !streamIdCompleter.isCompleted) {
-        // if the subscription was paused and the streamId is not available,
-        // resume to have the streamId eventually come through.
-        while (sub.isPaused) {
-          count++;
-          sub.resume();
-        }
-      }
-      // wait for the streamId...
-      return streamIdCompleter.future.then((streamId) {
-        while (count > 0) {
-          count--;
-          sub.pause();
-        }
-        return streamId;
-      });
-      // restore subscription pause
-    }
-
     Future<void> $onCancel() async {
-      final sub = _controller.subscription;
-      if (streamIdCompleter != null && sub != null) {
-        // this is a streaming operation and the subscription is active, so
-        // we need to inform the worker that the stream has been canceled
-        final streamId = await $getStreamId(sub);
+      if (streamIdCompleter != null) {
+        final streamId = await streamIdCompleter.future;
         if (streamId != null) {
           channel.cancelStream(streamId);
         }
       }
-      await sub?.cancel();
+      await _controller.subscription?.cancel();
     }
 
     void $closeWithError(Object error, [StackTrace? st]) {
@@ -140,13 +115,16 @@ class ResultStream {
 
     _controller = ForwardStreamController<dynamic>(
       onListen: $onListen,
-      onCancel: $onCancel,
+      onCancel: () => _cancelFuture = $onCancel(),
     );
   }
 
   late final ForwardStreamController<dynamic> _controller;
+  Future<void>? _cancelFuture;
 
   Stream<dynamic> get stream => _controller.stream;
 
-  Future<void> get done => _controller.done;
+  Future<void> get done => _controller.done.whenComplete(() async {
+        await _cancelFuture;
+      });
 }

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:cancelation_token/cancelation_token.dart';
 import 'package:logger/web.dart';
+import 'package:synchronize/synchronize.dart';
 import 'package:using/using.dart';
 
 import '../_impl/xplat/_forward_completer.dart';
@@ -14,7 +15,8 @@ import '../exceptions/worker_exception.dart';
 import '../invoker.dart';
 import '../iworker.dart';
 import '../stats/worker_stat.dart';
-import '../tokens/_squadron_cancelation_token.dart';
+import '../tokens/_squadron_cancelation_token_manager.dart';
+import '../tokens/cancelation_token_manager.dart';
 import '../typedefs.dart';
 import '../worker/worker_request.dart';
 import '../worker_service.dart';
@@ -31,10 +33,21 @@ abstract class Worker
     with Releasable
     implements WorkerService, IWorker, Invoker {
   /// Creates a [Worker] with the specified entrypoint.
-  Worker(this._entryPoint,
-      {PlatformThreadHook? threadHook, ExceptionManager? exceptionManager})
-      : _threadHook = threadHook,
-        exceptionManager = exceptionManager ?? ExceptionManager() {
+  Worker(
+    this._entryPoint, {
+    PlatformThreadHook? threadHook,
+    ExceptionManager? exceptionManager,
+    int? maxParallel,
+    CancelationTokenManager? cancelationTokenManager,
+  })  : _threadHook = threadHook,
+        exceptionManager = exceptionManager ?? ExceptionManager(),
+        _cancelationTokenManager =
+            (cancelationTokenManager as SquadronCancelationTokenManager?) ??
+                SquadronCancelationTokenManager(
+                    maxParallel: (maxParallel != null && maxParallel >= 1)
+                        ? maxParallel
+                        : 50) {
+    _semaphore = Semaphore(this.maxParallel, maxCount: maxParallel);
     _stats = _Stats(this);
   }
 
@@ -55,6 +68,14 @@ abstract class Worker
   final ExceptionManager exceptionManager;
 
   final PlatformThreadHook? _threadHook;
+
+  late final Semaphore _semaphore;
+
+  /// Maximum parallel tasks on this worker.
+  int get maxParallel => _cancelationTokenManager.maxParallel;
+
+  /// Token manager for this worker (readonly).
+  final SquadronCancelationTokenManager _cancelationTokenManager;
 
   /// The [Worker]'s start arguments.
   List? getStartArgs();
@@ -116,16 +137,23 @@ abstract class Worker
           inspectResponse: inspectResponse);
     }
 
-    final completer = ForwardCompleter();
+    // the semaphore will be released via the completer
+    final semaphore = await _semaphore.enter();
 
-    final squadronToken = token.wrap();
-    squadronToken.onCanceled.then((ex) {
+    final completer = ForwardCompleter();
+    final squadronToken = _cancelationTokenManager.getOrCreate(token);
+
+    squadronToken?.onCanceled.then((ex) {
       channel.cancelToken(squadronToken);
       completer.failure(SquadronException.from(ex, null, command));
     });
 
     _stats.beginWork();
-    completer.future.whenComplete(_stats.endWork).ignore();
+    completer.future.whenComplete(() {
+      _stats.endWork();
+      _cancelationTokenManager.release(squadronToken);
+      semaphore.leave();
+    }).ignore();
 
     try {
       final res = await channel.sendRequest(
@@ -152,23 +180,29 @@ abstract class Worker
     bool inspectResponse = false,
   }) {
     _stats.beginWork();
-    try {
-      return channel
-          .sendRequest(
-        command,
-        args,
-        inspectRequest: inspectRequest,
-        inspectResponse: inspectResponse,
-      )
-          .catchError((ex, st) {
+    return _semaphore.enter().asFuture().then((semaphore) {
+      try {
+        return channel
+            .sendRequest(
+          command,
+          args,
+          inspectRequest: inspectRequest,
+          inspectResponse: inspectResponse,
+        )
+            .catchError((ex, st) {
+          _stats.failed();
+          throw SquadronException.from(ex, st, command);
+        }).whenComplete(() {
+          _stats.endWork();
+          semaphore.leave();
+        });
+      } catch (ex, st) {
         _stats.failed();
+        _stats.endWork();
+        semaphore.leave();
         throw SquadronException.from(ex, st, command);
-      }).whenComplete(_stats.endWork);
-    } catch (ex, st) {
-      _stats.failed();
-      _stats.endWork();
-      throw SquadronException.from(ex, st, command);
-    }
+      }
+    });
   }
 
   /// Sends a streaming workload to the worker.
@@ -180,51 +214,76 @@ abstract class Worker
     bool inspectRequest = false,
     bool inspectResponse = false,
   }) {
-    final squadronToken = token?.wrap();
+    token?.throwIfCanceled();
+
+    final squadronToken = _cancelationTokenManager.getOrCreate(token);
 
     late final ForwardStreamController controller;
 
     squadronToken?.onCanceled.then((ex) {
       if (!controller.isClosed) {
         controller.subscription?.cancel();
-        controller.safeAddError(SquadronException.from(ex, null, command));
+        controller.safeAddError(ex, null, command);
         controller.close();
       }
       _channel?.cancelToken(squadronToken);
     });
 
-    controller = ForwardStreamController(onListen: () async {
-      try {
-        if (controller.isClosed) return;
-        squadronToken?.throwIfCanceled();
-        final channel = _channel ?? await start();
-        if (controller.isClosed) return;
+    controller = ForwardStreamController(
+      onListen: () async {
+        ReleasableToken? semaphore;
+        try {
+          if (controller.isClosed) {
+            _cancelationTokenManager.release(squadronToken);
+            return;
+          }
+          squadronToken?.throwIfCanceled();
+          final channel = _channel ?? await start();
+          if (controller.isClosed) {
+            _cancelationTokenManager.release(squadronToken);
+            return;
+          }
 
-        _stats.beginWork();
-        controller.done.whenComplete(_stats.endWork).ignore();
+          // the semaphore will be released via the controller's done event
+          semaphore = await _semaphore.enter();
 
-        controller.attachSubscription(channel
-            .sendStreamingRequest(
-              command,
-              args,
-              token: squadronToken,
-              inspectRequest: inspectRequest,
-              inspectResponse: inspectResponse,
-            )
-            .listen(
-              controller.safeAdd,
-              onError: (ex, st) => controller
-                  .safeAddError(SquadronException.from(ex, st, command)),
-              onDone: controller.close,
-              cancelOnError: false,
-            ));
-      } catch (ex, st) {
-        _stats.failed();
-        controller.subscription?.cancel();
-        controller.safeAddError(SquadronException.from(ex, st, command));
+          if (controller.isClosed) {
+            _cancelationTokenManager.release(squadronToken);
+            semaphore.leave();
+            return;
+          }
+
+          _stats.beginWork();
+          controller.done.whenComplete(() {
+            _stats.endWork();
+            _cancelationTokenManager.release(squadronToken);
+            semaphore!.leave();
+          }).ignore();
+
+          controller.attachSubscription(
+            channel
+                .sendStreamingRequest(command, args,
+                    token: squadronToken,
+                    inspectRequest: inspectRequest,
+                    inspectResponse: inspectResponse)
+                .listen(controller.safeAdd,
+                    onError: (ex, st) =>
+                        controller.safeAddError(ex, st, command),
+                    onDone: controller.close,
+                    cancelOnError: false),
+          );
+        } catch (ex, st) {
+          _stats.failed();
+          _cancelationTokenManager.release(squadronToken);
+          controller.subscription?.cancel();
+          controller.safeAddError(ex, st, command);
+          controller.close();
+        }
+      },
+      onCancel: () {
         controller.close();
-      }
-    });
+      },
+    );
 
     return controller.stream;
   }
@@ -246,6 +305,7 @@ abstract class Worker
       _entryPoint,
       getStartArgs() ?? const [],
       _threadHook,
+      _cancelationTokenManager.serializeSlots(),
     ).then((channel) {
       _channel = channel;
       _stats.start();
@@ -277,4 +337,15 @@ abstract class Worker
   /// Workers do not need an [operations] map.
   @override
   OperationsMap get operations => WorkerService.noOperations;
+}
+
+extension on ReleasableToken {
+  void leave() => !isReleased ? release() : null;
+}
+
+extension<T> on FutureOr<T> {
+  Future<T> asFuture() => switch (this) {
+        Future<T> future => future,
+        T value => Future.value(value),
+      };
 }

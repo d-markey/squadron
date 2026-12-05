@@ -13,11 +13,11 @@ base class IssuesWorkerPool extends WorkerPool<IssuesWorker>
   IssuesWorkerPool(TestContext context,
       [ConcurrencySettings? concurrencySettings])
       : super(
-            (ExceptionManager exceptionManager, [Logger? logger]) =>
-                IssuesWorker(
-                  context,
-                  exceptionManager: exceptionManager,
-                )..channelLogger = logger,
+            (exceptionManager, cancelationTokenManager, [Logger? logger]) =>
+                IssuesWorker(context,
+                    exceptionManager: exceptionManager,
+                    cancelationTokenManager: cancelationTokenManager)
+                  ..channelLogger = logger,
             concurrencySettings:
                 concurrencySettings ?? ConcurrencySettings.threeCpuThreads);
 
@@ -51,8 +51,11 @@ base class IssuesWorkerPool extends WorkerPool<IssuesWorker>
 base class IssuesWorker extends Worker
     with WorkerVersion
     implements IssuesService {
-  IssuesWorker(TestContext context, {super.exceptionManager})
-      : super(context.entryPoints.issues!);
+  IssuesWorker(
+    TestContext context, {
+    super.exceptionManager,
+    super.cancelationTokenManager,
+  }) : super(context.entryPoints.issues!);
 
   @override
   List? getStartArgs() => null;

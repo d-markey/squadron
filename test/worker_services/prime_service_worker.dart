@@ -17,8 +17,12 @@ base class PrimeWorkerPool extends WorkerPool<PrimeWorker>
         ConcurrencySettings.threeCpuThreads,
     ExceptionManager? exceptionManager,
   ]) : super(
-          (ExceptionManager exceptionManager) =>
-              PrimeWorker(context, cache, exceptionManager),
+          (exceptionManager, cancelationTokenManager) => PrimeWorker(
+            context,
+            cache,
+            exceptionManager,
+            cancelationTokenManager,
+          ),
           concurrencySettings: concurrencySettings,
           exceptionManager: exceptionManager,
         );
@@ -35,11 +39,15 @@ base class PrimeWorkerPool extends WorkerPool<PrimeWorker>
 base class PrimeWorker extends Worker
     with WorkerVersion
     implements PrimeService {
-  PrimeWorker(TestContext context, this.cache,
-      [ExceptionManager? exceptionManager])
-      : super(
+  PrimeWorker(
+    TestContext context,
+    this.cache, [
+    ExceptionManager? exceptionManager,
+    CancelationTokenManager? cancelationTokenManager,
+  ]) : super(
           context.entryPoints.prime!,
           exceptionManager: exceptionManager,
+          cancelationTokenManager: cancelationTokenManager,
         );
 
   final CacheWorker? cache;

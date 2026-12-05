@@ -9,13 +9,14 @@ environment:
 dependencies:
   squadron_build_hook: ^0.2.0
   cancelation_token: ^1.1.0
+  synchronize: ^1.1.1
   logger: ^2.1.0
   web: ^1.1.0
   meta: ^1.11.0
   using: ^1.0.0
+  ffi: ^2.1.2
 
 dev_dependencies:
-  synchronize: any
   hooks_runner: any
   build_runner: ^2.11.1
   build_web_compilers: ^4.4.14

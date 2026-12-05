@@ -13,8 +13,11 @@ class StreamingServiceWorkerPool extends WorkerPool<StreamingServiceWorker>
       TestContext context, ConcurrencySettings? concurrencySettings,
       [ExceptionManager? exceptionManager])
       : super(
-          (ExceptionManager exceptionManager) => StreamingServiceWorker(context,
-              exceptionManager: exceptionManager),
+          (exceptionManager, cancelationTokenManager) => StreamingServiceWorker(
+            context,
+            exceptionManager: exceptionManager,
+            cancelationTokenManager: cancelationTokenManager,
+          ),
           concurrencySettings:
               concurrencySettings ?? ConcurrencySettings.fourIoThreads,
           exceptionManager: exceptionManager,
@@ -30,11 +33,12 @@ class StreamingServiceWorkerPool extends WorkerPool<StreamingServiceWorker>
 class StreamingServiceWorker extends Worker
     with WorkerVersion
     implements StreamingService {
-  StreamingServiceWorker(TestContext context,
-      {super.threadHook, super.exceptionManager})
-      : super(
-          context.entryPoints.streaming!,
-        );
+  StreamingServiceWorker(
+    TestContext context, {
+    super.threadHook,
+    super.exceptionManager,
+    super.cancelationTokenManager,
+  }) : super(context.entryPoints.streaming!);
 
   @override
   List? getStartArgs() => null;

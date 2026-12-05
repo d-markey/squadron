@@ -8,16 +8,17 @@ import 'sample_service.dart';
 base class SampleWorkerPool extends WorkerPool<SampleWorker>
     implements SampleService {
   SampleWorkerPool(
-      EntryPoint entryPoint,
-      LocalWorker<LoggingService> loggingServer,
-      PlatformThreadHook? threadHook,
-      ConcurrencySettings concurrencySettings)
-      : super(
-            (ExceptionManager exceptionManager) => SampleWorker(
+    EntryPoint entryPoint,
+    LocalWorker<LoggingService> loggingServer,
+    PlatformThreadHook? threadHook,
+    ConcurrencySettings concurrencySettings,
+  ) : super(
+            (exceptionManager, cancelationTokenManager) => SampleWorker(
                   entryPoint,
                   loggingServer,
                   threadHook: threadHook,
                   exceptionManager: exceptionManager,
+                  cancelationTokenManager: cancelationTokenManager,
                 ),
             concurrencySettings: concurrencySettings);
 
@@ -32,7 +33,7 @@ base class SampleWorkerPool extends WorkerPool<SampleWorker>
 
 base class SampleWorker extends Worker implements SampleService {
   SampleWorker(super.entryPoint, LocalWorker<LoggingService> loggingServer,
-      {super.threadHook, super.exceptionManager})
+      {super.threadHook, super.exceptionManager, super.cancelationTokenManager})
       : _channel = loggingServer.channel?.share();
 
   final Channel? _channel;

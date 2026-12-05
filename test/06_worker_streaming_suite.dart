@@ -226,11 +226,17 @@ void execute(TestContext tc) {
                 expect(numbers, isEmpty);
                 expect(errors, isEmpty);
 
-                await TestDelay.pause(ticks: 2);
+                await Future.delayed(TestDelay.tick * 2);
                 expect(numbers, isEmpty);
                 expect(errors, isEmpty);
 
-                pending = await w.getPendingInfiniteWithErrors();
+                var attempts = 5;
+                while (--attempts >= 0) {
+                  await Future.delayed(TestDelay.tick * 10);
+                  pending = await w.getPendingInfiniteWithErrors();
+                  if (pending == 0) attempts = 0;
+                }
+
                 expect(pending, isZero);
               }));
 

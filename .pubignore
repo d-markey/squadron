@@ -15,7 +15,7 @@ tool/
 doc/test-console/
 doc/coverage/
 doc/workers/
-doc/*.png
+doc/specs/
 
 # Code coverage tool.
 tool/jgenhtml/

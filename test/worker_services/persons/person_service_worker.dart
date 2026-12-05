@@ -21,8 +21,11 @@ base class PersonWorkerPool extends WorkerPool<PersonWorker>
       [ConcurrencySettings? concurrencySettings,
       ExceptionManager? exceptionManager])
       : this._(
-          (ExceptionManager exceptionManager) =>
-              PersonWorker(context, exceptionManager: exceptionManager),
+          (exceptionManager, cancelationTokenManager) => PersonWorker(
+            context,
+            exceptionManager: exceptionManager,
+            cancelationTokenManager: cancelationTokenManager,
+          ),
           concurrencySettings ?? ConcurrencySettings.fourIoThreads,
           exceptionManager,
         );
@@ -35,19 +38,26 @@ base class PersonWorkerPool extends WorkerPool<PersonWorker>
 base class PersonWorker extends Worker
     with WorkerVersion
     implements PersonService {
-  PersonWorker._(super.entryPoint, PlatformThreadHook? hook,
-      ExceptionManager? exceptionManager)
-      : super(
+  PersonWorker._(
+    super.entryPoint,
+    PlatformThreadHook? hook,
+    ExceptionManager? exceptionManager,
+    CancelationTokenManager? cancelationTokenManager,
+  ) : super(
           threadHook: hook,
           exceptionManager: exceptionManager,
         );
 
-  PersonWorker(TestContext context,
-      {PlatformThreadHook? hook, ExceptionManager? exceptionManager})
-      : this._(
+  PersonWorker(
+    TestContext context, {
+    PlatformThreadHook? hook,
+    ExceptionManager? exceptionManager,
+    CancelationTokenManager? cancelationTokenManager,
+  }) : this._(
           context.entryPoints.person!,
           hook,
           exceptionManager,
+          cancelationTokenManager,
         );
 
   @override

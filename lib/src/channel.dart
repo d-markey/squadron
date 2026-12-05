@@ -26,6 +26,9 @@ abstract interface class Channel {
   /// The [Logger] attached to this channel.
   Logger? get logger;
 
+  /// Whether this channel supports shared memory cancellation flags.
+  bool get supportsSharedMemory;
+
   /// [Channel] serialization. Returns an opaque object that can be transfered
   /// from the client to the worker.
   PlatformChannel serialize();
@@ -72,10 +75,11 @@ abstract interface class Channel {
     Logger? logger,
     EntryPoint entryPoint,
     List startArguments,
-    PlatformThreadHook? hook,
-  ) =>
-      impl.openChannel(
-          entryPoint, exceptionManager, logger, startArguments, hook);
+    PlatformThreadHook? hook, [
+    Object? sharedMemoryHandle,
+  ]) =>
+      impl.openChannel(entryPoint, exceptionManager, logger, startArguments,
+          hook, sharedMemoryHandle);
 
   /// Deserializes a [Channel] from an opaque [channelInfo].
   static Channel? deserialize(

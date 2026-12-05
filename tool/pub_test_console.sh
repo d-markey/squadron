@@ -13,7 +13,7 @@ publish() { # arguments: folder
 }
 
 dart run ./tool/clean_tests.dart
-dart run ./tool/compile_tests.dart
+dart run squadron_build_hook:standalone_build --slug console
 
 git checkout gh-pages
 

@@ -463,3 +463,40 @@ final _$kData = 'data'.toJS;
 final _$kNext = 'next'.toJS;
 final _$kDone = 'done'.toJS;
 final _$kValue = 'value'.toJS;
+
+// SharedArrayBuffer & Atomics Interop
+@JS('SharedArrayBuffer')
+extension type JSSharedArrayBuffer._(JSObject _) implements JSObject {
+  external JSSharedArrayBuffer(int byteLength);
+  external int get byteLength;
+}
+
+@JS('Int32Array')
+extension type JSInt32Array._(JSObject _) implements JSObject {
+  external JSInt32Array(JSObject buffer);
+  external int get length;
+  external int operator [](int index);
+  external void operator []=(int index, int value);
+}
+
+@JS('Atomics')
+extension type JSAtomics._(JSObject _) implements JSObject {
+  external static int load(JSInt32Array typedArray, int index);
+  external static int store(JSInt32Array typedArray, int index, int value);
+  external static int exchange(JSInt32Array typedArray, int index, int value);
+  external static int compareExchange(JSInt32Array typedArray, int index,
+      int expectedValue, int replacementValue);
+}
+
+@JS('crossOriginIsolated')
+external bool get $isCrossOriginIsolated;
+
+bool $checkSharedMemorySupport() {
+  try {
+    return $isCrossOriginIsolated &&
+        web.window.has('SharedArrayBuffer') &&
+        web.window.has('Atomics');
+  } catch (_) {
+    return false;
+  }
+}

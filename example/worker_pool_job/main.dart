@@ -6,7 +6,8 @@ import 'vm.dart' as vm;
 
 void main() async {
   final pool = JobWorkerPool(
-    (mk) => JobWorker(vm.entryPoint),
+    (em, ctm) => JobWorker(vm.entryPoint,
+        exceptionManager: em, cancelationTokenManager: ctm),
     concurrencySettings: ConcurrencySettings(
       minWorkers: 2,
       maxWorkers: 2,

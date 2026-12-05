@@ -17,9 +17,9 @@ import '../../../utils.dart';
 import '../../../worker/worker_message.dart';
 import '../../../worker/worker_request.dart';
 import '../../../worker/worker_response.dart';
-import '../../xplat/disconnected_channel.dart';
 import '../../xplat/_forward_stream_controller.dart';
 import '../../xplat/_result_stream.dart';
+import '../../xplat/disconnected_channel.dart';
 import '_typedefs.dart';
 import 'entry_point.dart';
 
@@ -37,8 +37,9 @@ Future<Channel> openChannel(
   ExceptionManager exceptionManager,
   Logger? logger,
   List startArguments,
-  InProcPlatformThreadHook? hook,
-) async {
+  InProcPlatformThreadHook? hook, [
+  Object? sharedMemoryHandle,
+]) async {
   if (!BuildOptions.withInternalLogging) {
     logger = null;
   }
@@ -117,7 +118,8 @@ Future<Channel> openChannel(
     }
   });
 
-  final startRequest = WorkerRequest.start(receiver.sendPort, startArguments);
+  final startRequest = WorkerRequest.start(
+      receiver.sendPort, startArguments, sharedMemoryHandle);
   startRequest.wrapInPlace();
   final isolate = await Isolate.spawn(
     entryPoint.run,

@@ -17,6 +17,9 @@ final class _WebChannel implements Channel {
   @override
   final Logger? logger;
 
+  @override
+  bool get supportsSharedMemory => false;
+
   final _closed = Completer<void>();
 
   @override

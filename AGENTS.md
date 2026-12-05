@@ -33,14 +33,17 @@ Squadron is a multi-threading library for Dart and Flutter. It provides a unifie
 - **Stat Synchronicity**: Update statistics (like `beginWork`/`endWork`) synchronously relative to the request lifecycle to ensure state consistency for callers.
 
 ## Testing & Verification (CRITICAL)
-- **Recompilation**: Any change to code that is **imported by the worker binaries** requires recompilation of the test artifacts in `test/workers/`. 
-    - **Triggers**: Changes to (but not limited to) `WorkerService`, `Channel`, `WorkerRequest`, `WorkerResponse`, and **any logic in `_impl/`** that is used by workers (including platform-specific Web implementations).
-    - **No Recompile Needed**: Changes to client-side orchestration like the `Worker` class proxy, `WorkerPool`, or startup logic. Compilation is required on Web platforms only; native platforms do not require recompilation.
-- **Canonical Test Command**: **ALWAYS** use `.\tool\run_tests.bat` (Windows) or `./tool/run_tests.sh` (Linux).
-    - Use the `/b` (or `-b`) flag to trigger `tool/compile_tests.dart`, which generates the `.js` and `.wasm` files required for web tests.
-    - Additional arguments (e.g., `--name "some test"`) are passed directly to `dart test`.
-    - **NEVER** run `dart test` directly after modifying core library code, as it will run web tests against stale worker binaries.
-    - **Sequential Execution**: Tests are run with `-j 1` by the scripts to avoid race conditions and resource exhaustion during worker process spawning.
+- **Automatic Web Worker Compilation**: Web worker compilation is fully automated via build hooks in this repository when running tests. Agents do not need to manually force recompilation (legacy `/b` / `-b` flags are no longer required).
+- **Patience with Test Startup**: Because changes in core Squadron libraries usually impact workers, the build hook must run prior to executing tests. This initial compilation process can take **2–3 minutes**. **DO NOT** cancel or abort test execution prematurely (e.g., after 30–40 seconds), as tests may not have even started yet. Be patient when running tests, including well-scoped tests (e.g. using `--plain-name`).
+- **Canonical Test Command**: **ALWAYS** use `.\tool\run_tests.bat` (Windows) or `./tool/run_tests.sh` (Linux/macOS).
+    - Both scripts fully support argument forwarding for regular `dart test` arguments.
+    - **Flexible Test Execution**: You can target specific test suites, filter tests, or control test lifecycle and platforms using standard `dart test` flags. Examples:
+        - Specific test suite: `run_tests.bat test\some_test.dart` or `./tool/run_tests.sh test/some_test.dart`
+        - Test name filtering: `--plain-name "<test name>"` or `--name "<pattern>"`
+        - Lifecycle control: `--fail-fast`
+        - Platform selection: `-p vm` or `-p chrome`
+    - **Sequential Execution**: `-j 1` is automatically forced by `run_tests` scripts to prevent race conditions and resource exhaustion during worker process spawning, as Squadron is a concurrency/multithreading library.
+    - **NEVER** run `dart test` directly without the wrapper scripts.
 
 ## Cancellation Logic
 - **CancellationToken**: Based on the `cancelation_token` package.

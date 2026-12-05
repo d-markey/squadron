@@ -13,13 +13,17 @@ import 'hello_world_worker.dart';
 ////// The service worker pool.
 class HelloWorldWorkerPool extends WorkerPool<HelloWorldWorker>
     implements HelloWorld {
-  HelloWorldWorkerPool(EntryPoint entryPoint,
-      {PlatformThreadHook? threadHook, super.concurrencySettings})
-      : super(
-          (ExceptionManager exceptionManager) => HelloWorldWorker(
+  HelloWorldWorkerPool(
+    EntryPoint entryPoint, {
+    PlatformThreadHook? threadHook,
+    super.concurrencySettings,
+    super.exceptionManager,
+  }) : super(
+          (exceptionManager, cancelationTokenManager) => HelloWorldWorker(
             entryPoint,
             threadHook: threadHook,
             exceptionManager: exceptionManager,
+            cancelationTokenManager: cancelationTokenManager,
           ),
         );
 

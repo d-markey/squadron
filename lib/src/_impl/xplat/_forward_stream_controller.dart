@@ -29,7 +29,10 @@ class ForwardStreamController<T> {
 
   void safeAdd(T data) => _controller.safeAdd(data);
 
-  void safeAddError(SquadronException ex) => _controller.safeAddError(ex);
+  void safeAddError(Object error, [StackTrace? stackTrace, int? command]) =>
+      _controller.safeAddError(
+        SquadronException.from(error, stackTrace, command),
+      );
 
   void close() {
     _controller.close();
@@ -67,6 +70,10 @@ class ForwardStreamController<T> {
           'Invalid state: a subscription is already attached');
     }
     _sub = sub;
+    if (_controller.isClosed) {
+      sub.cancel();
+      return;
+    }
     // pass pending pause events on to the subscription
     while (_pauses > 0) {
       _pauses--;

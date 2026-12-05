@@ -6,7 +6,10 @@ import 'job.dart';
 import 'job_worker.dart';
 
 class JobWorkerPool extends WorkerPool<JobWorker> implements Job {
-  JobWorkerPool(super.workerFactory, {super.concurrencySettings});
+  JobWorkerPool(
+    super.workerFactory, {
+    super.concurrencySettings,
+  });
 
   @override
   Future<String> step1(int id) => execute((w) => w.step1(id));

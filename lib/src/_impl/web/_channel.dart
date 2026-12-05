@@ -43,8 +43,9 @@ Future<Channel> openChannel(
   ExceptionManager exceptionManager,
   Logger? logger,
   List startArguments,
-  WebPlatformThreadHook? hook,
-) async {
+  WebPlatformThreadHook? hook, [
+  Object? sharedMemoryHandle,
+]) async {
   if (entryPoint is! WebEntryPoint) {
     throw UnsupportedError(
         'Unsupported Web entry point: ${entryPoint.runtimeType}');
@@ -133,7 +134,8 @@ Future<Channel> openChannel(
       throw SquadronErrorImpl.create('Web Worker is not ready');
     }
 
-    final startRequest = WorkerRequest.start(com.port2, startArguments);
+    final startRequest =
+        WorkerRequest.start(com.port2, startArguments, sharedMemoryHandle);
 
     com.port1.onmessage = (web.MessageEvent e) {
       final response = WorkerResponse.from(e.$dartData!);

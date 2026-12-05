@@ -1,9 +1,10 @@
 import 'dart:async';
 
 import 'package:logger/web.dart';
+import 'package:meta/meta.dart';
 
-import '../build_options.dart';
 import '../_impl/xplat/_time_stamp.dart';
+import '../build_options.dart';
 import '../channel.dart';
 import '../exceptions/squadron_error.dart';
 import '../exceptions/squadron_exception.dart';
@@ -97,7 +98,7 @@ extension type WorkerResponse._(List data) implements WorkerMessage {
   bool unwrapInPlace(Channel channel) {
     unwrapTravelTime();
     final log = BuildOptions.withCrossWorkerLogging
-        ? _LogEventSerializationExt.deserialize(data[_$log])
+        ? LogEventSerializationExt.deserialize(data[_$log])
         : null;
     if (log != null) {
       channel.logger?.log(log.level, log.message,
@@ -126,7 +127,8 @@ const _$error = 2;
 const _$endOfStream = 3;
 const _$log = 4;
 
-extension _LogEventSerializationExt on LogEvent {
+@internal
+extension LogEventSerializationExt on LogEvent {
   List serialize() => [
         level.value,
         _stringify(message),

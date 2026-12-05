@@ -84,7 +84,7 @@ class TestService with SquadronVersion implements WorkerService {
           controller.add(i);
         }
         i++;
-        await TestDelay.pause(ticks: 1);
+        await Future.delayed(TestDelay.tick);
       }
     }
 
@@ -97,9 +97,9 @@ class TestService with SquadronVersion implements WorkerService {
       resumeSignal = null;
     }
 
-    void onCancel() {
-      controller.close();
+    Future<void> onCancel() {
       _pendingInfiniteWithErrors--;
+      return controller.close();
     }
 
     controller = StreamController(

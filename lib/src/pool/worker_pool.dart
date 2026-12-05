@@ -13,6 +13,8 @@ import '../exceptions/worker_exception.dart';
 import '../iworker.dart';
 import '../stats/perf_counter.dart';
 import '../stats/worker_stat.dart';
+import '../tokens/_squadron_cancelation_token_manager.dart';
+import '../tokens/cancelation_token_manager.dart';
 import '../typedefs.dart';
 import '../worker/worker.dart';
 import '../worker_service.dart';
@@ -24,7 +26,8 @@ import 'stream_task.dart';
 import 'task.dart';
 import 'value_task.dart';
 
-typedef WorkerFactory<W> = W Function(ExceptionManager);
+typedef WorkerFactory<W> = W Function(ExceptionManager exceptionManager,
+    CancelationTokenManager cancelationTokenManager);
 
 /// Worker pool responsible for instantiating, starting and stopping workers running in parallel.
 /// A [WorkerPool] is also responsible for creating and assigning [WorkerTask]s to [Worker]s.
@@ -38,12 +41,15 @@ abstract class WorkerPool<W extends Worker>
   /// The [ConcurrencySettings.minWorkers] and [ConcurrencySettings.maxWorkers] settings control
   /// how many workers will live in the pool. The [ConcurrencySettings.maxParallel] setting
   /// controls how many tasks can be posted to each individual worker in the pool.
-  WorkerPool(this._workerFactory,
-      {ConcurrencySettings? concurrencySettings,
-      ExceptionManager? exceptionManager})
-      : concurrencySettings =
+  WorkerPool(
+    this._workerFactory, {
+    ConcurrencySettings? concurrencySettings,
+    ExceptionManager? exceptionManager,
+  })  : concurrencySettings =
             concurrencySettings ?? const ConcurrencySettings(),
-        exceptionManager = exceptionManager ?? ExceptionManager();
+        exceptionManager = exceptionManager ?? ExceptionManager(),
+        _cancelationTokenManager = SquadronCancelationTokenManager(
+            maxParallel: concurrencySettings?.maxParallel ?? 50);
 
   @override
   void release() {
@@ -58,6 +64,8 @@ abstract class WorkerPool<W extends Worker>
 
   @override
   final ExceptionManager exceptionManager;
+
+  final SquadronCancelationTokenManager _cancelationTokenManager;
 
   /// Concurrency settings.
   final ConcurrencySettings concurrencySettings;
@@ -118,7 +126,10 @@ abstract class WorkerPool<W extends Worker>
     final maxParallel = concurrencySettings.maxParallel;
     for (var i = 0; i < workload; i++) {
       try {
-        final worker = _workerFactory(exceptionManager);
+        final worker = _workerFactory(
+          exceptionManager,
+          _cancelationTokenManager,
+        );
         worker.channelLogger = channelLogger;
 
         final poolWorker = PoolWorker(worker, maxParallel);

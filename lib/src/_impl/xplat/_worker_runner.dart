@@ -7,8 +7,8 @@ import '../../exceptions/squadron_error.dart';
 import '../../exceptions/squadron_exception.dart';
 import '../../local_worker/local_worker.dart';
 import '../../service_installer.dart';
-import '../../tokens/_cancelation_token_ref.dart';
 import '../../tokens/_squadron_cancelation_token.dart';
+import '../../tokens/_worker_cancelation_token_manager.dart';
 import '../../typedefs.dart';
 import '../../worker/worker_channel.dart';
 import '../../worker/worker_message.dart';
@@ -28,7 +28,7 @@ class WorkerRunner {
   WorkerService? _service;
   OperationsMap? _operations;
 
-  final _cancelTokens = <String, CancelationTokenReference>{};
+  WorkerCancelationTokenManager? _cancelationTokenManager;
 
   bool _terminationRequested = false;
   int _executing = 0;
@@ -98,6 +98,9 @@ class WorkerRunner {
       _service = service;
       _operations = service.operations;
 
+      _cancelationTokenManager =
+          WorkerCancelationTokenManager(startRequest.sharedMemoryHandle);
+
       channel.connect(channelInfo);
 
       if (service is ServiceInstaller) {
@@ -154,7 +157,7 @@ class WorkerRunner {
       if (request.isTokenCancelation) {
         // cancel a token
         final token = request.cancelToken!;
-        return _getTokenRef(token).update(token);
+        return _cancelationTokenManager?.updateToken(token);
       } else if (request.isStreamCancelation) {
         // cancel a stream
         final canceler = _streamCancelers[request.streamId];
@@ -232,29 +235,28 @@ class WorkerRunner {
     }
   }
 
-  CancelationTokenReference _getTokenRef(SquadronCancelationToken? token) =>
-      (token == null)
-          ? CancelationTokenReference.noToken
-          : _cancelTokens.putIfAbsent(
-              token.id, () => CancelationTokenReference(token.id));
+  void cancelStream(int streamId) {
+    final canceler = _streamCancelers[StreamId.from(streamId)];
+    canceler?.call();
+  }
+
+  void cancelToken(String tokenId) {
+    _cancelationTokenManager?.cancelById(tokenId);
+  }
 
   /// Starts monitoring execution of this [request]. If the request contains a
   /// cancelation token, it is overridden with a [CancelationTokenReference]
   /// and this reference is returned to the sender. Otherwise, returns
   /// [CancelationTokenReference.noToken].
-  CancelationTokenReference _begin(WorkerRequest request) {
+  SquadronCancelationToken _begin(WorkerRequest request) {
     _executing++;
-    final token = _getTokenRef(request.cancelToken);
-    token.usedBy(request);
-    return token;
+    return _cancelationTokenManager?.beginTask(request) ??
+        SquadronCancelationToken.noToken;
   }
 
   /// Stops monitoring execution and releases the [tokenRef].
-  void _done(CancelationTokenReference tokenRef) {
-    tokenRef.release();
-    if (tokenRef.refCount == 0) {
-      _cancelTokens.remove(tokenRef.id);
-    }
+  void _done(SquadronCancelationToken tokenRef) {
+    _cancelationTokenManager?.endTask(tokenRef);
     _executing--;
     if (_terminationRequested && _executing == 0) {
       _unmount();

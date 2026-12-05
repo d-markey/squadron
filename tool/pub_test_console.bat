@@ -27,7 +27,7 @@ GOTO parse
 
 IF "%__REBUILD__%" == "1" (
     CALL .\tool\clean_tests.bat runners js wasm
-    CALL .\tool\compile_tests.bat runners js wasm
+    CALL dart run squadron_build_hook:standalone_build --slug console
 )
 
 RMDIR /S /Q .\doc\test-console
