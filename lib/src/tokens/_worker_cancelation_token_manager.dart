@@ -34,7 +34,9 @@ class WorkerCancelationTokenManager implements CancelationTokenManager {
   /// Obtains or creates a worker-side token reference for [token].
   SquadronCancelationToken getTokenRef(SquadronCancelationToken? token) {
     if (token == null) return SquadronCancelationToken.noToken;
-    return _workerTokens.putIfAbsent(token.id, () => token);
+    final res = _workerTokens.putIfAbsent(token.id, () => token);
+    res.bindSlots(_slots);
+    return res;
   }
 
   /// Called on worker side when task starts execution.

@@ -18,7 +18,7 @@ final class _VmChannel implements Channel {
   final Logger? logger;
 
   @override
-  bool get supportsSharedMemory => false;
+  bool get supportsSharedMemory => true;
 
   final _closed = Completer<void>();
 

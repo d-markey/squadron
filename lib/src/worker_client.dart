@@ -41,11 +41,15 @@ class WorkerClient with Releasable implements WorkerService, Invoker {
       CancelationToken? token,
       bool inspectRequest = false,
       bool inspectResponse = false}) async {
-    final squadronToken = _cancelationTokenManager.getOrCreate(token);
-    return await channel.sendRequest(command, args,
-        token: squadronToken,
-        inspectRequest: inspectRequest,
-        inspectResponse: inspectResponse);
+    final squadronToken = _cancelationTokenManager.getOrCreate(token, channel);
+    try {
+      return await channel.sendRequest(command, args,
+          token: squadronToken,
+          inspectRequest: inspectRequest,
+          inspectResponse: inspectResponse);
+    } finally {
+      _cancelationTokenManager.release(squadronToken);
+    }
   }
 
   /// Sends a streaming command to the [Worker].
@@ -55,7 +59,7 @@ class WorkerClient with Releasable implements WorkerService, Invoker {
       CancelationToken? token,
       bool inspectRequest = false,
       bool inspectResponse = false}) {
-    final squadronToken = _cancelationTokenManager.getOrCreate(token);
+    final squadronToken = _cancelationTokenManager.getOrCreate(token, channel);
     final controller = StreamController<dynamic>();
     late final StreamSubscription sub;
     sub = channel

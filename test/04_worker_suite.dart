@@ -683,15 +683,15 @@ void execute(TestContext tc) {
                 expect(stats.maxWorkload, 4);
                 expect(stats.totalWorkload, 5);
 
-                await TestDelay.pause(ticks: 3);
-                // +3 --> ~10 ticks: all tasks have completed
+                await TestDelay.pause(ticks: 4);
+                // +4 --> ~11 ticks: all tasks have completed
                 expect(completedTasks, unorderedEquals([4, 5, 6, 7, 8]));
                 stats = w.getStats();
                 expect(stats.workload, isZero);
                 expect(stats.maxWorkload, 4);
                 expect(stats.totalWorkload, 8);
 
-                // ~15 ticks in total (including the 5 ticks from the first batch)
+                // ~16 ticks in total (including the 5 ticks from the first batch)
 
                 w.stop();
 
@@ -700,7 +700,7 @@ void execute(TestContext tc) {
                 expect(stats.maxWorkload, 4);
                 expect(stats.totalWorkload, 8);
                 expect(
-                    stats.upTime, greaterThanOrEqualTo(TestDelay.tick * 14.5));
+                    stats.upTime, greaterThanOrEqualTo(TestDelay.tick * 15.5));
               }));
     });
   });

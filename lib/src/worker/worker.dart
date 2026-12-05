@@ -141,7 +141,7 @@ abstract class Worker
     final semaphore = await _semaphore.enter();
 
     final completer = ForwardCompleter();
-    final squadronToken = _cancelationTokenManager.getOrCreate(token);
+    final squadronToken = _cancelationTokenManager.getOrCreate(token, channel);
 
     squadronToken?.onCanceled.then((ex) {
       channel.cancelToken(squadronToken);
@@ -216,7 +216,7 @@ abstract class Worker
   }) {
     token?.throwIfCanceled();
 
-    final squadronToken = _cancelationTokenManager.getOrCreate(token);
+    final squadronToken = _cancelationTokenManager.getOrCreate(token, _channel);
 
     late final ForwardStreamController controller;
 

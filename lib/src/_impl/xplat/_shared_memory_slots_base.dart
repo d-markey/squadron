@@ -1,12 +1,5 @@
 import '_typedefs.dart';
 
-SharedMemorySlots? createSharedMemorySlotsFromHandle(
-        PlatformSharedMem? handle) =>
-    throw UnsupportedError('Shared memory is not available on this platforme');
-
-ReadWriteSharedMemorySlots createSharedMemorySlots({required int capacity}) =>
-    throw UnsupportedError('Shared memory is not available on this platforme');
-
 /// Read-Only view of shared memory cancellation slots (used by worker threads).
 abstract interface class SharedMemorySlots {
   /// Whether shared memory cancellation is supported by the runtime platform.

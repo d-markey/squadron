@@ -18,7 +18,7 @@ final class _WebChannel implements Channel {
   final Logger? logger;
 
   @override
-  bool get supportsSharedMemory => false;
+  bool get supportsSharedMemory => $checkSharedMemorySupport();
 
   final _closed = Completer<void>();
 

@@ -1,23 +1,24 @@
 import 'dart:js_interop';
 
-import '../xplat/_shared_memory_slots_base.dart'
-    hide createSharedMemorySlotsFromHandle, createSharedMemorySlots;
+import '../xplat/_shared_memory_slots_base.dart';
 import '_patch.dart';
 import '_typedefs.dart';
 
 part '_shared_memory_slots_rw.dart';
 
-SharedMemorySlots? createSharedMemorySlotsFromHandle(
-        PlatformSharedMem? handle) =>
+SharedMemorySlots? createSharedMemorySlotsFromHandle(Object? handle) =>
     ReadOnlySharedMemorySlotsImpl.fromHandle(handle);
 
 /// Worker-side Read-Only implementation of [SharedMemorySlots] backed by JS [SharedArrayBuffer] & [Atomics].
 class ReadOnlySharedMemorySlotsImpl implements SharedMemorySlots {
   /// Reconstructs a worker-side read-only [SharedMemorySlots] view from JS [SharedArrayBuffer] handle.
-  static ReadOnlySharedMemorySlotsImpl? fromHandle(PlatformSharedMem? handle) {
-    if (!_supported) return null;
-    final sab =
-        handle.isA<PlatformSharedMem>() ? (handle as PlatformSharedMem) : null;
+  static ReadOnlySharedMemorySlotsImpl? fromHandle(Object? handle) {
+    if (!_supported || handle == null) return null;
+    final sab = (handle is JSSharedArrayBuffer)
+        ? handle
+        : (handle.isA<JSSharedArrayBuffer>()
+            ? (handle as JSSharedArrayBuffer)
+            : null);
     return (sab != null) ? ReadOnlySharedMemorySlotsImpl._(sab) : null;
   }
 

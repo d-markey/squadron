@@ -2,21 +2,19 @@ import 'dart:ffi';
 
 import 'package:ffi/ffi.dart';
 
-import '../xplat/_shared_memory_slots_base.dart'
-    hide createSharedMemorySlotsFromHandle, createSharedMemorySlots;
+import '../xplat/_shared_memory_slots_base.dart';
 import '_typedefs.dart';
 
 part '_shared_memory_slots_rw.dart';
 
-SharedMemorySlots? createSharedMemorySlotsFromHandle(
-        PlatformSharedMem? handle) =>
+SharedMemorySlots? createSharedMemorySlotsFromHandle(Object? handle) =>
     ReadOnlySharedMemorySlotsImpl.fromHandle(handle);
 
 /// Worker-side Read-Only implementation of [SharedMemorySlots] backed by `dart:ffi` [Pointer<Int32>].
 class ReadOnlySharedMemorySlotsImpl implements SharedMemorySlots {
   /// Reconstructs a worker-side read-only [SharedMemorySlots] view from a native memory pointer address.
-  static ReadOnlySharedMemorySlotsImpl? fromHandle(PlatformSharedMem? handle) {
-    if (handle is! PlatformSharedMem || handle == 0) return null;
+  static ReadOnlySharedMemorySlotsImpl? fromHandle(Object? handle) {
+    if (handle is! int || handle == 0) return null;
     return ReadOnlySharedMemorySlotsImpl._(
         Pointer<Int32>.fromAddress(handle), 0x7FFFFFFF);
   }

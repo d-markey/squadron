@@ -29,7 +29,8 @@ class SquadronCancelationTokenManager implements CancelationTokenManager {
   Object? serializeSlots() => _slots.serialize();
 
   /// Obtains or creates a caller-side [SquadronCancelationToken] wrapping [userToken].
-  SquadronCancelationToken? getOrCreate(CancelationToken? userToken) {
+  SquadronCancelationToken? getOrCreate(CancelationToken? userToken,
+      [Channel? channel]) {
     if (userToken == null) return null;
     if (userToken is SquadronCancelationToken) return userToken;
 
@@ -39,7 +40,25 @@ class SquadronCancelationTokenManager implements CancelationTokenManager {
       return squadronToken;
     }
 
-    squadronToken = wrapToken(userToken);
+    int slot = -1;
+    int generation = 0;
+    if ((channel == null || channel.supportsSharedMemory) &&
+        _slots.isSupported) {
+      slot = _slots.allocateSlot();
+      if (slot >= 0) {
+        generation = _slots.getValue(slot);
+      }
+    }
+
+    squadronToken = wrapToken(userToken, slot: slot, generation: generation);
+    if (slot >= 0) {
+      if (userToken.isCanceled) {
+        _slots.setCanceled(slot, generation);
+      }
+      userToken.onCanceled.then((_) {
+        _slots.setCanceled(slot, generation);
+      });
+    }
     _callerTokens[userToken] = squadronToken;
     return squadronToken;
   }
@@ -48,15 +67,20 @@ class SquadronCancelationTokenManager implements CancelationTokenManager {
   void release(SquadronCancelationToken? squadronToken) {
     if (squadronToken == null) return;
     squadronToken.release();
-    if (squadronToken.refCount <= 0 && squadronToken.token != null) {
-      _callerTokens.remove(squadronToken.token);
+    if (squadronToken.refCount <= 0) {
+      if (squadronToken.slot >= 0) {
+        _slots.releaseSlot(squadronToken.slot);
+      }
+      if (squadronToken.token != null) {
+        _callerTokens.remove(squadronToken.token);
+      }
     }
   }
 
   /// Serializes [token] according to platform & [channel] capabilities.
   List? serialize(CancelationToken? token, Channel? channel) {
     if (token == null) return null;
-    final squadronToken = getOrCreate(token)!;
+    final squadronToken = getOrCreate(token, channel)!;
     return squadronToken.serialize();
   }
 

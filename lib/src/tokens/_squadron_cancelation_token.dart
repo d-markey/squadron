@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:cancelation_token/cancelation_token.dart';
 
+import '../_impl/xplat/_shared_memory_slots_ro.dart';
 import '../_impl/xplat/_token_id.dart';
 import '../exceptions/squadron_canceled_exception.dart';
 import '../exceptions/squadron_error.dart';
@@ -15,7 +16,9 @@ class SquadronCancelationToken extends CancelationToken {
     this.slot = 0,
     this.generation = 1,
     int refCount = 0,
-  }) : _refCount = refCount {
+    SharedMemorySlots? slots,
+  })  : _refCount = refCount,
+        _slots = slots {
     _checkToken();
     token?.onCanceled.then(_checkToken);
   }
@@ -40,6 +43,14 @@ class SquadronCancelationToken extends CancelationToken {
   /// Assigned slot generation counter.
   final int generation;
 
+  /// Worker-side read-only shared memory slots view.
+  SharedMemorySlots? _slots;
+
+  /// Binds worker-side shared memory slots to this token.
+  void bindSlots(SharedMemorySlots? slots) {
+    _slots = slots;
+  }
+
   /// In-flight reference counter.
   int get refCount => _refCount;
   int _refCount;
@@ -54,7 +65,17 @@ class SquadronCancelationToken extends CancelationToken {
   SquadronCanceledException? _exception;
 
   @override
-  bool get isCanceled => (_exception != null);
+  bool get isCanceled {
+    if (_exception != null) return true;
+    if (_slots != null && slot >= 0 && _slots!.isCanceled(slot, generation)) {
+      _exception ??= SquadronCanceledException.from(
+        id,
+        CanceledException('Canceled via shared memory'),
+      );
+      return true;
+    }
+    return false;
+  }
 
   @override
   Future<CanceledException> get onCanceled => _completer.future;
@@ -68,7 +89,11 @@ class SquadronCancelationToken extends CancelationToken {
   @override
   void throwIfCanceled() {
     _checkToken();
-    if (_exception != null) {
+    if (isCanceled) {
+      _exception ??= SquadronCanceledException.from(
+        id,
+        CanceledException('Canceled via shared memory'),
+      );
       throw _exception!;
     }
   }
@@ -80,6 +105,15 @@ class SquadronCancelationToken extends CancelationToken {
     final ex = token?.exception;
     if (ex != null) {
       _exception ??= SquadronCanceledException.from(id, ex);
+      if (!_completer.isCompleted) {
+        _completer.complete(_exception!);
+      }
+    }
+    if (_slots != null && slot >= 0 && _slots!.isCanceled(slot, generation)) {
+      _exception ??= SquadronCanceledException.from(
+        id,
+        CanceledException('Canceled via shared memory'),
+      );
       if (!_completer.isCompleted) {
         _completer.complete(_exception!);
       }

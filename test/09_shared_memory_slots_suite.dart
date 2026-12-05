@@ -1,6 +1,8 @@
 // ignore_for_file: file_names
 
 import 'package:squadron/src/_impl/xplat/_shared_memory_slots_base.dart';
+import 'package:squadron/src/_impl/xplat/_shared_memory_slots_ro.dart';
+import 'package:squadron/src/_impl/xplat/_shared_memory_slots_rw.dart';
 import 'package:test/test.dart';
 
 import 'src/test_context.dart';
@@ -127,7 +129,7 @@ void execute(TestContext tc) {
       });
 
       tc.test('- Fallback implementation behavior', () async {
-        final fallback = SharedMemorySlotsFallback();
+        final fallback = const SharedMemorySlotsFallback();
         expect(fallback.isSupported, isFalse);
         expect(fallback.allocateSlot(), equals(-1));
         expect(fallback.isCanceled(0, 1), isFalse);
