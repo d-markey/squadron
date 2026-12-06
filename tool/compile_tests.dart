@@ -85,18 +85,7 @@ void main(List<String> args) async {
           '${t.$1}/${targets.length}',
           sw,
         )));
-    final date = DateTime.now().toUtc();
-    await Future.wait([
-      if (compileRunners)
-        _updateCompilationDate('runners', 'Test Console', date),
-      if (platformLabels.contains(js.label))
-        _updateCompilationDate('js', '${js.label} Workers', date),
-      if (platformLabels.contains(wasm.label))
-        _updateCompilationDate('wasm', '${wasm.label} Workers', date),
-    ]);
-
     final exitCode = results.where((e) => e != 0).firstOrNull ?? 0;
-    print('[${sw.elapsed}] Date/time: ${date.toIso8601String()}');
     print((exitCode == 0)
         ? '[${sw.elapsed}] Done.'
         : '[${sw.elapsed}] Unknown error $exitCode.');
@@ -154,18 +143,6 @@ Future<int> _compile(
     t.release();
   }
 }
-
-Future<void> _updateCompilationDate(
-    String target, String label, DateTime date) async {
-  final htmlFile = path.join(projectRoot, 'test', 'test-console', 'includes',
-      'compilation_date_$target.inc.html');
-  await File(htmlFile).writeAsString(
-      '<span><b>$label</b> compiled on <b>${datePart(date)} ${timePart(date)} GMT</b></span>');
-}
-
-String datePart(DateTime d) => '${d.year}-${nn(d.month)}-${nn(d.day)}';
-String timePart(DateTime d) => '${nn(d.hour)}:${nn(d.minute)}:${nn(d.second)}';
-String nn(int n) => n.toString().padLeft(2, '0');
 
 sealed class Optimizations {
   static const none = 0;

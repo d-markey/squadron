@@ -82,7 +82,9 @@ void checkOutcome<X, Y>(String process, X a, X b, Y Function(X) test,
       } catch (_) {
         print(
             '$process failed with inconsistent errors:\n  - error "$exa" for $a\n  - error "$exb" for $b');
-        if (platform.isWasm && process == 'subList (invalid range)') {
+        if (platform.isWasm &&
+            const ['subList (invalid range)', 'subList (invalid end)']
+                .contains(process)) {
           // ignored because of https://github.com/dart-lang/sdk/issues/61045
         } else {
           print('Stacktrace (a): $sta');
