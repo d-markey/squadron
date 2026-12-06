@@ -15,21 +15,21 @@ class TestService with SquadronVersion implements WorkerService {
 
   TestService({bool invalid = false}) : _invalid = invalid;
 
-  Future<void> io({required int ms}) async =>
+  Future<void> io({required int ms, CancelationToken? token}) async =>
       await Future.delayed(Duration(milliseconds: ms));
 
-  void cpu({required int ms}) {
+  void cpu({required int ms, CancelationToken? token}) {
     final sw = Stopwatch()..start();
     while (sw.elapsedMilliseconds < ms) {/* cpu */}
   }
 
   // Returns [n] after 20 [TestDelay.tick]s.
-  Future<int> delayedLong(int n) async {
+  Future<int> delayedLong(int n, [CancelationToken? token]) async {
     await Future.delayed(TestDelay.tick * 20);
     return n;
   }
 
-  FutureOr<bool> ping() => true;
+  FutureOr<bool> ping([CancelationToken? token]) => true;
 
   // Stream one number 0, 1, 2... (up to [count]) every [TestDelay.tick].
   Stream<int> finite(int count) async* {
@@ -49,7 +49,7 @@ class TestService with SquadronVersion implements WorkerService {
   }
 
   Future<void> cancelableInfiniteCpu(CancelationToken token) async {
-    bool stop = false;
+    var stop = false;
     token.onCanceled.then((_) => stop = true);
     while (!stop) {
       // necessary for the cancelation notification to come through

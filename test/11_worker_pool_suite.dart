@@ -4,6 +4,7 @@ import 'dart:async';
 
 import 'package:cancelation_token/cancelation_token.dart';
 import 'package:squadron/squadron.dart';
+import 'package:squadron/src/stats/perf_counter.dart' show PerfCounterImpl;
 import 'package:test/test.dart';
 
 import 'src/test_context.dart';
@@ -238,6 +239,40 @@ void execute(TestContext tc) {
       });
 
       tc.group('- Performance', () {
+        tc.test('- PerfCounter stats and update branches', () {
+          final counter = PerfCounter('test-counter');
+          counter.update(200, true);
+          counter.update(100, true);
+          counter.update(50, false);
+
+          expect(counter.maxTimeInMicroseconds, 200);
+          expect(counter.totalTimeInMicroseconds, 350);
+          expect(counter.totalCount, 2);
+          expect(counter.totalErrors, 1);
+
+          final snapshot = counter.snapshot;
+          expect(snapshot.name, 'test-counter');
+          expect(snapshot.totalCount, 2);
+          expect(snapshot.totalErrors, 1);
+          expect(snapshot.maxTimeInMicroseconds, 200);
+          expect(snapshot.totalTimeInMicroseconds, 350);
+        });
+
+        tc.test(
+            '- WorkerStatsExt extensions',
+            () => PrimeWorkerPool(tc).runTest((p) async {
+                  final count = p.maxConcurrency;
+                  final tasks = <Future>[];
+                  for (var i = 0; i < count; i++) {
+                    tasks.add(p.isPrime(largePrimes.last));
+                  }
+                  expect(p.stats.workload, isNonNegative);
+                  expect(p.stats.totalWorkload, isNonNegative);
+                  expect(p.stats.totalErrors, isZero);
+                  await Future.wait(tasks);
+                  expect(p.stats.totalWorkload, greaterThanOrEqualTo(count));
+                }));
+
         tc.test(
             '- Non-streaming (prime worker)',
             () => PrimeWorkerPool(tc).runTest((p) async {

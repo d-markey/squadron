@@ -78,6 +78,15 @@ void execute(TestContext tc) {
                 })));
       });
 
+      tc.group('- Creation', () {
+        tc.test(
+            '- Local Worker create without operations on non-WorkerService throws ArgumentError',
+            () {
+          expect(() => LocalWorker.create('not a worker service'),
+              throwsArgumentError);
+        });
+      });
+
       tc.group('- Error handling', () {
         tc.test('- Local Worker', () async {
           try {

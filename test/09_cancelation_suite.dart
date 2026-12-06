@@ -4,6 +4,8 @@ import 'dart:async';
 
 import 'package:cancelation_token/cancelation_token.dart';
 import 'package:squadron/squadron.dart';
+import 'package:squadron/src/_impl/xplat/_shared_memory_slots_base.dart';
+import 'package:squadron/src/tokens/_squadron_cancelation_token.dart';
 import 'package:test/test.dart';
 
 import 'src/test_context.dart';
@@ -20,6 +22,51 @@ const testScript = '09_cancelation_suite.dart';
 void execute(TestContext tc) {
   tc.launch(() {
     tc.group('- CANCELATION', () {
+      tc.test('- SquadronCancelationToken edge cases and coverage', () async {
+        // Deserialize null
+        expect(
+            SquadronCancelationToken.deserialize(
+                null, SharedMemorySlots.fallback),
+            isNull);
+
+        // Cancelation token throwIfCanceled & refreshAndThrowIfCanceled
+        final userToken = CancelableToken();
+        final token = SquadronCancelationToken.wrapToken(userToken,
+            SharedMemorySlots.fallback as ReadWriteSharedMemorySlots);
+        expect(token.isCanceled, isFalse);
+
+        userToken.cancel();
+        expect(token.isCanceled, isTrue);
+
+        expect(
+            () => token.throwIfCanceled(),
+            throwsA(anyOf(
+                isA<SquadronCanceledException>(), isA<CanceledException>())));
+        await expectLater(
+            token.refreshAndThrowIfCanceled(),
+            throwsA(anyOf(
+                isA<SquadronCanceledException>(), isA<CanceledException>())));
+
+        // Multiple cancel calls
+        token.cancel(token.exception!);
+
+        // Update with another token
+        final otherToken = SquadronCancelationToken.wrapToken(
+            CancelableToken()..cancel(),
+            SharedMemorySlots.fallback as ReadWriteSharedMemorySlots);
+        token.update(otherToken);
+
+        // Token mismatch in usedBy
+        final token1 = SquadronCancelationToken.wrapToken(CancelableToken(),
+            SharedMemorySlots.fallback as ReadWriteSharedMemorySlots);
+        final token2 = SquadronCancelationToken.wrapToken(CancelableToken(),
+            SharedMemorySlots.fallback as ReadWriteSharedMemorySlots);
+        final req1 = WorkerRequest.userCommand(null, 1, [], token1, false);
+        token1.usedBy(req1);
+        final req2 = WorkerRequest.userCommand(null, 2, [], token2, false);
+        expect(() => token1.usedBy(req2), throwsA(isA<SquadronError>()));
+      });
+
       tc.group('- ValueTask', () {
         tc.test(
             '- Immediate with pool.cancel()',
@@ -443,6 +490,22 @@ void execute(TestContext tc) {
                   expect(res.exception, isA<CanceledException>());
                   expect(res.digits, isNotEmpty);
                   expect(res.digits, Iterable.generate(res.digits.length));
+                }));
+
+        tc.test(
+            '- ping() worker with token',
+            () => TestWorker(tc).startAndRunTest((w) async {
+                  final cancelation = CancelableToken();
+                  final res = await w.ping(cancelation);
+                  expect(res, isTrue);
+                }));
+
+        tc.test(
+            '- delayedLong() worker with token',
+            () => TestWorker(tc).startAndRunTest((w) async {
+                  final cancelation = CancelableToken();
+                  final res = await w.delayedLong(42, cancelation);
+                  expect(res, 42);
                 }));
 
         tc.test(

@@ -1,2 +1,2 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
-const version = '7.4.5';
+const version = '8.0.0-wip';

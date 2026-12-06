@@ -71,6 +71,57 @@ void execute(TestContext tc) {
           expect(identical(r, l), isFalse);
           expect(identical(r[0], r[1]), isFalse);
         });
+
+        tc.test('- MarshalingContext extensions (nlist, set, nset, map, nmap)',
+            () {
+          final context = MarshalingContext();
+
+          // nlist
+          final unmarshalNList = context.nlist<Person>();
+          final a = Person('X', 'y', dob(), cityAFr, null, null);
+          final nl = [a, null, a];
+          final rnl = unmarshalNList(nl);
+          expect(rnl, isA<List<Person?>>());
+          expect(rnl[1], isNull);
+
+          // set
+          final unmarshalSet = context.set<Person>();
+          final s = {a};
+          final rs = unmarshalSet(s);
+          expect(rs, isA<Set<Person>>());
+          expect(rs.contains(a), isTrue);
+
+          // nset
+          final unmarshalNSet = context.nset<Person>();
+          final ns = <Person?>{a, null};
+          final rns = unmarshalNSet(ns);
+          expect(rns, isA<Set<Person?>>());
+          expect(rns.contains(null), isTrue);
+
+          // map
+          final unmarshalMap =
+              context.map<String, Person>(vcast: context.value<Person>());
+          final m = {'key': a};
+          final rm = unmarshalMap(m);
+          expect(rm, isA<Map<String, Person>>());
+          expect(rm['key'], a);
+
+          // nmap
+          final unmarshalNMap = context.nmap<String, Person>();
+          final nm = {'key': a, 'nullKey': null};
+          final rnm = unmarshalNMap(nm);
+          expect(rnm, isA<Map<String, Person?>>());
+          expect(rnm['nullKey'], isNull);
+
+          // MarshalingContext.none extensions
+          const MarshalingContext? ctx = MarshalingContext.none;
+          expect(ctx.nlist<int>()([1, null, 2]), [1, null, 2]);
+          expect(ctx.set<int>()({1, 2}), {1, 2});
+          expect(ctx.nset<int>()({1, null, 2}), {1, null, 2});
+          expect(ctx.map<String, int>()({'a': 1}), {'a': 1});
+          expect(ctx.nmap<String, int>()({'a': 1, 'b': null}),
+              {'a': 1, 'b': null});
+        });
       });
 
       tc.test(

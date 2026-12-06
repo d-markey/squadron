@@ -80,16 +80,19 @@ base class TestWorkerPool extends WorkerPool<TestWorker>
         );
 
   @override
-  Future<void> io({required int ms}) => execute((w) => w.io(ms: ms));
+  Future<void> io({required int ms, CancelationToken? token}) =>
+      execute((w) => w.io(ms: ms, token: token));
 
   @override
-  Future<void> cpu({required int ms}) => execute((w) => w.cpu(ms: ms));
+  Future<void> cpu({required int ms, CancelationToken? token}) =>
+      execute((w) => w.cpu(ms: ms, token: token));
 
   @override
-  Future<int> delayedLong(int n) => execute((w) => w.delayedLong(n));
+  Future<int> delayedLong(int n, [CancelationToken? token]) =>
+      execute((w) => w.delayedLong(n, token));
 
   @override
-  Future<bool> ping() => execute((w) => w.ping());
+  Future<bool> ping([CancelationToken? token]) => execute((w) => w.ping(token));
 
   @override
   Stream<int> finite(int count, [CancelationToken? token]) =>
@@ -100,7 +103,7 @@ base class TestWorkerPool extends WorkerPool<TestWorker>
       stream((w) => w.infinite(token));
 
   @override
-  Future<int> cancelableInfiniteCpu(CancelationToken token) =>
+  Future<void> cancelableInfiniteCpu(CancelationToken token) =>
       execute((w) => w.cancelableInfiniteCpu(token));
 
   @override
@@ -219,19 +222,22 @@ base class TestWorker extends Worker with WorkerVersion implements TestService {
   List? getStartArgs() => args;
 
   @override
-  Future<void> io({required int ms}) => send(TestService.ioCommand, args: [ms]);
+  Future<void> io({required int ms, CancelationToken? token}) =>
+      send(TestService.ioCommand, args: [ms], token: token);
 
   @override
-  Future<void> cpu({required int ms}) =>
-      send(TestService.cpuCommand, args: [ms]);
+  Future<void> cpu({required int ms, CancelationToken? token}) =>
+      send(TestService.cpuCommand, args: [ms], token: token);
 
   @override
-  Future<int> delayedLong(int n) => send(TestService.delayedCommand, args: [n])
-      .then(Squadron.converter.value<int>());
+  Future<int> delayedLong(int n, [CancelationToken? token]) =>
+      send(TestService.delayedCommand, args: [n], token: token)
+          .then(Squadron.converter.value<int>());
 
   @override
-  Future<bool> ping() =>
-      send(TestService.pingCommand).then(Squadron.converter.value<bool>());
+  Future<bool> ping([CancelationToken? token]) =>
+      send(TestService.pingCommand, token: token)
+          .then(Squadron.converter.value<bool>());
 
   @override
   Stream<int> finite(int count, [CancelationToken? token]) =>
@@ -244,9 +250,8 @@ base class TestWorker extends Worker with WorkerVersion implements TestService {
           .map(Squadron.converter.value<int>());
 
   @override
-  Future<int> cancelableInfiniteCpu(CancelationToken token) =>
-      send(TestService.cancelableInfiniteCpuCommand, token: token)
-          .then(Squadron.converter.value<int>());
+  Future<void> cancelableInfiniteCpu(CancelationToken token) =>
+      send(TestService.cancelableInfiniteCpuCommand, token: token).then((_) {});
 
   @override
   Future<int> getPendingInfiniteWithErrors() =>

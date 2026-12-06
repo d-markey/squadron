@@ -70,7 +70,7 @@ class WorkerRunner {
       WorkerInitializer initializer) async {
     late final WorkerChannel? channel;
     try {
-      startRequest?.unwrapInPlace(internalLogger);
+      startRequest?.unwrapInPlace(internalLogger, null);
       channel = startRequest?.channel;
 
       if (startRequest == null) {
@@ -132,7 +132,7 @@ class WorkerRunner {
   void processRequest(WorkerRequest request) async {
     WorkerChannel? channel;
     try {
-      request.unwrapInPlace(internalLogger);
+      request.unwrapInPlace(internalLogger, _cancelationTokenManager);
       channel = request.channel;
 
       if (request.isTermination) {

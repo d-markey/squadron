@@ -18,4 +18,5 @@ extension TargetChannelsExt on int {
   bool get hasVm => (this & (TargetChannels.inProc | TargetChannels.ipc)) != 0;
   bool get hasJs => (this & TargetChannels.js) != 0;
   bool get hasWasm => (this & TargetChannels.wasm) != 0;
+  bool get hasWeb => (this & (TargetChannels.js | TargetChannels.wasm)) != 0;
 }

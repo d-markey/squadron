@@ -17,9 +17,6 @@ doc/coverage/
 doc/workers/
 doc/specs/
 
-# Code coverage tool.
-tool/jgenhtml/
-
 # Wiki.
 wiki/
 

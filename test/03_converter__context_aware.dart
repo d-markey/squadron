@@ -58,6 +58,14 @@ void testContextAwareConverter(TestContext tc) {
         expect(res, _listOfNullableInts);
       });
 
+      tc.test('- Nullable integers (identity cast)', () async {
+        final data = <dynamic>[1, null, 2];
+        final converter = ContextAwareConverter(numConverter);
+        final res = converter.nlist<int>()(data);
+        expect(res, isA<List<int?>>());
+        expect(res, [1, null, 2]);
+      });
+
       tc.test('- Integers + integral double (cast conversion)', () async {
         final data = <dynamic>[];
         data.addAll(_listOfIntsWithIntegralDouble);
@@ -134,6 +142,22 @@ void testContextAwareConverter(TestContext tc) {
 
         expect(res, isA<Set<int>>());
         expect(res, _listOfInts.toSet());
+      });
+
+      tc.test('- Integers (identity set cast)', () async {
+        final data = <dynamic>{1, 2};
+        final converter = ContextAwareConverter(numConverter);
+        final res = converter.set<int>()(data);
+        expect(res, isA<Set<int>>());
+        expect(res, {1, 2});
+      });
+
+      tc.test('- Nullable integers (identity set cast)', () async {
+        final data = <dynamic>{1, null, 2};
+        final converter = ContextAwareConverter(numConverter);
+        final res = converter.nset<int>()(data);
+        expect(res, isA<Set<int?>>());
+        expect(res, {1, null, 2});
       });
 
       tc.test('- Integers (custom conversion)', () async {
@@ -234,6 +258,30 @@ void testContextAwareConverter(TestContext tc) {
     });
 
     tc.group('- Maps', () {
+      tc.test('- Non-identity key map conversion', () async {
+        final data = <dynamic, dynamic>{1: 2};
+        final converter = ContextAwareConverter(numConverter);
+        final res = converter.map<int, int>(kcast: _asInt, vcast: _asInt)(data);
+        expect(res, isA<Map<int, int>>());
+        expect(res, {1: 2});
+      });
+
+      tc.test('- Identity key/value nmap conversion', () async {
+        final data = <dynamic, dynamic>{'a': 1, 'b': null};
+        final converter = ContextAwareConverter(numConverter);
+        final res = converter.nmap<String, int>()(data);
+        expect(res, isA<Map<String, int?>>());
+        expect(res, {'a': 1, 'b': null});
+      });
+
+      tc.test('- Non-identity key nmap conversion', () async {
+        final data = <dynamic, dynamic>{1: null};
+        final converter = ContextAwareConverter(numConverter);
+        final res = converter.nmap<int, int>(kcast: _asInt)(data);
+        expect(res, isA<Map<int, int?>>());
+        expect(res, {1: null});
+      });
+
       tc.test('- String / integer (cast conversion)', () async {
         final data = <dynamic, dynamic>{};
         data.addAll(_mapOfInts);

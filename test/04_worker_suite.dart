@@ -106,40 +106,58 @@ void execute(TestContext tc) {
     });
 
     tc.group('- TARGET CHANNELS', () {
-      tc.test('- INPROC', () {
+      tc.test('- All', () {
         expect(TargetChannels.all.hasInProc, isTrue);
+        expect(TargetChannels.all.hasIpc, isFalse);
+        expect(TargetChannels.all.hasVm, isTrue);
+        expect(TargetChannels.all.hasJs, isTrue);
+        expect(TargetChannels.all.hasWasm, isTrue);
+        expect(TargetChannels.all.hasWeb, isTrue);
+      });
+
+      tc.test('- InProc', () {
         expect(TargetChannels.inProc.hasInProc, isTrue);
-        expect(TargetChannels.ipc.hasInProc, isFalse);
-        expect(TargetChannels.js.hasInProc, isFalse);
-        expect(TargetChannels.wasm.hasInProc, isFalse);
-        expect(TargetChannels.web.hasInProc, isFalse);
+        expect(TargetChannels.inProc.hasIpc, isFalse);
+        expect(TargetChannels.inProc.hasVm, isTrue);
+        expect(TargetChannels.inProc.hasJs, isFalse);
+        expect(TargetChannels.inProc.hasWasm, isFalse);
+        expect(TargetChannels.inProc.hasWeb, isFalse);
       });
 
       tc.test('- IPC', () {
-        expect(TargetChannels.all.hasIpc, isFalse);
-        expect(TargetChannels.inProc.hasIpc, isFalse);
+        expect(TargetChannels.ipc.hasInProc, isFalse);
         expect(TargetChannels.ipc.hasIpc, isTrue);
-        expect(TargetChannels.js.hasIpc, isFalse);
-        expect(TargetChannels.wasm.hasIpc, isFalse);
-        expect(TargetChannels.web.hasIpc, isFalse);
+        expect(TargetChannels.ipc.hasVm, isTrue);
+        expect(TargetChannels.ipc.hasJs, isFalse);
+        expect(TargetChannels.ipc.hasWasm, isFalse);
+        expect(TargetChannels.ipc.hasWeb, isFalse);
       });
 
       tc.test('- JS', () {
-        expect(TargetChannels.all.hasJs, isTrue);
-        expect(TargetChannels.inProc.hasJs, isFalse);
-        expect(TargetChannels.ipc.hasJs, isFalse);
+        expect(TargetChannels.js.hasInProc, isFalse);
+        expect(TargetChannels.js.hasIpc, isFalse);
+        expect(TargetChannels.js.hasVm, isFalse);
         expect(TargetChannels.js.hasJs, isTrue);
-        expect(TargetChannels.wasm.hasJs, isFalse);
-        expect(TargetChannels.web.hasJs, isTrue);
+        expect(TargetChannels.js.hasWasm, isFalse);
+        expect(TargetChannels.js.hasWeb, isTrue);
       });
 
       tc.test('- WASM', () {
-        expect(TargetChannels.all.hasWasm, isTrue);
-        expect(TargetChannels.inProc.hasWasm, isFalse);
-        expect(TargetChannels.ipc.hasWasm, isFalse);
-        expect(TargetChannels.js.hasWasm, isFalse);
+        expect(TargetChannels.wasm.hasInProc, isFalse);
+        expect(TargetChannels.wasm.hasIpc, isFalse);
+        expect(TargetChannels.wasm.hasVm, isFalse);
+        expect(TargetChannels.wasm.hasJs, isFalse);
         expect(TargetChannels.wasm.hasWasm, isTrue);
+        expect(TargetChannels.wasm.hasWeb, isTrue);
+      });
+
+      tc.test('- Web', () {
+        expect(TargetChannels.web.hasInProc, isFalse);
+        expect(TargetChannels.web.hasIpc, isFalse);
+        expect(TargetChannels.web.hasVm, isFalse);
+        expect(TargetChannels.web.hasJs, isTrue);
         expect(TargetChannels.web.hasWasm, isTrue);
+        expect(TargetChannels.web.hasWeb, isTrue);
       });
     });
 

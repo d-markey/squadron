@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:cancelation_token/cancelation_token.dart';
 
-import '../_impl/xplat/_shared_memory_slots_ro.dart';
+import '../_impl/xplat/_shared_memory_slots_base.dart';
 import '../_impl/xplat/_token_id.dart';
 import '../exceptions/squadron_canceled_exception.dart';
 import '../exceptions/squadron_error.dart';
@@ -16,20 +16,40 @@ class SquadronCancelationToken extends CancelationToken {
     this.slot = 0,
     this.generation = 1,
     int refCount = 0,
-    SharedMemorySlots? slots,
+    required SharedMemorySlots slots,
   })  : _refCount = refCount,
         _slots = slots {
     _checkToken();
     token?.onCanceled.then(_checkToken);
   }
 
+  /// Creates a new [SquadronCancelationToken] wrapping [userToken].
+  factory SquadronCancelationToken.wrapToken(
+    CancelationToken userToken,
+    ReadWriteSharedMemorySlots slots, {
+    int slot = 0,
+    int generation = 1,
+  }) {
+    final token = (userToken is SquadronCancelationToken)
+        ? userToken
+        : SquadronCancelationToken._(
+            id: TokenId.next(),
+            token: userToken,
+            slot: slot,
+            generation: generation,
+            refCount: 1,
+            slots: slots,
+          );
+    if (slot >= 0) {
+      void $cancelTokenSlot([_]) => slots.setCanceled(slot, generation);
+      if (userToken.isCanceled) $cancelTokenSlot();
+      userToken.onCanceled.then($cancelTokenSlot);
+    }
+    return token;
+  }
+
   /// Special token instance representing requests without a cancellation token.
-  static final SquadronCancelationToken noToken = SquadronCancelationToken._(
-    id: '',
-    slot: 0,
-    generation: 0,
-    refCount: 1,
-  );
+  static final SquadronCancelationToken noToken = _NonCancelableToken._();
 
   /// Unique cancellation token ID across threads/workers.
   final String id;
@@ -44,12 +64,7 @@ class SquadronCancelationToken extends CancelationToken {
   final int generation;
 
   /// Worker-side read-only shared memory slots view.
-  SharedMemorySlots? _slots;
-
-  /// Binds worker-side shared memory slots to this token.
-  void bindSlots(SharedMemorySlots? slots) {
-    _slots = slots;
-  }
+  final SharedMemorySlots _slots;
 
   /// In-flight reference counter.
   int get refCount => _refCount;
@@ -66,8 +81,9 @@ class SquadronCancelationToken extends CancelationToken {
 
   @override
   bool get isCanceled {
-    if (_exception != null) return true;
-    if (_slots != null && slot >= 0 && _slots!.isCanceled(slot, generation)) {
+    final ex = token?.exception ?? _exception;
+    if (ex != null) return true;
+    if (_slots.isCanceled(slot, generation)) {
       _exception ??= SquadronCanceledException.from(
         id,
         CanceledException('Canceled via shared memory'),
@@ -89,12 +105,9 @@ class SquadronCancelationToken extends CancelationToken {
   @override
   void throwIfCanceled() {
     _checkToken();
-    if (isCanceled) {
-      _exception ??= SquadronCanceledException.from(
-        id,
-        CanceledException('Canceled via shared memory'),
-      );
-      throw _exception!;
+    final ex = token?.exception ?? _exception;
+    if (ex != null) {
+      throw ex;
     }
   }
 
@@ -102,18 +115,9 @@ class SquadronCancelationToken extends CancelationToken {
   Future<void> refreshAndThrowIfCanceled() => Future(throwIfCanceled);
 
   void _checkToken([dynamic _]) {
-    final ex = token?.exception;
+    final ex = isCanceled ? (token?.exception ?? _exception) : null;
     if (ex != null) {
       _exception ??= SquadronCanceledException.from(id, ex);
-      if (!_completer.isCompleted) {
-        _completer.complete(_exception!);
-      }
-    }
-    if (_slots != null && slot >= 0 && _slots!.isCanceled(slot, generation)) {
-      _exception ??= SquadronCanceledException.from(
-        id,
-        CanceledException('Canceled via shared memory'),
-      );
       if (!_completer.isCompleted) {
         _completer.complete(_exception!);
       }
@@ -125,7 +129,8 @@ class SquadronCancelationToken extends CancelationToken {
     if (id.isNotEmpty) {
       _refCount++;
       request.overrideCancelToken(this);
-    } else if (request.cancelToken != null) {
+    } else if (request.cancelToken != null &&
+        request.cancelToken!.id.isNotEmpty) {
       throw SquadronErrorImpl.create('Cancelation token mismatch');
     }
   }
@@ -165,21 +170,20 @@ class SquadronCancelationToken extends CancelationToken {
   }
 
   /// Deserializes token from list representation.
-  static SquadronCancelationToken? deserialize(List? props) {
+  static SquadronCancelationToken? deserialize(
+      List? props, SharedMemorySlots slots) {
     if (props == null) return null;
     final id = props[_$id] as String;
+    if (id.isEmpty) return SquadronCancelationToken.noToken;
     final ex = SquadronCanceledExceptionExt.deserialize(props[_$ex]);
-    final slot = (props.length > _$slot && props[_$slot] != null)
-        ? (props[_$slot] as num).toInt()
-        : 0;
-    final generation = (props.length > _$gen && props[_$gen] != null)
-        ? (props[_$gen] as num).toInt()
-        : 1;
+    final slot = (props[_$slot] as num).toInt();
+    final generation = (props[_$gen] as num).toInt();
 
     final token = SquadronCancelationToken._(
       id: id,
       slot: slot,
       generation: generation,
+      slots: slots,
     );
     if (ex != null) {
       token.cancel(ex);
@@ -193,16 +197,88 @@ const _$ex = 1;
 const _$slot = 2;
 const _$gen = 3;
 
-/// Creates a new [SquadronCancelationToken] wrapping [userToken].
-SquadronCancelationToken wrapToken(CancelationToken userToken,
-    {int slot = 0, int generation = 1}) {
-  if (userToken is SquadronCancelationToken) return userToken;
-  final squadronToken = SquadronCancelationToken._(
-    id: TokenId.next(),
-    token: userToken,
-    slot: slot,
-    generation: generation,
-    refCount: 1,
-  );
-  return squadronToken;
+class _NonCancelableToken implements SquadronCancelationToken {
+  _NonCancelableToken._();
+
+  @override
+  final String id = '';
+
+  @override
+  final CancelationToken? token = null;
+
+  @override
+  final int slot = 0;
+
+  @override
+  final int generation = 1;
+
+  @override
+  final SharedMemorySlots _slots = SharedMemorySlots.fallback;
+
+  @override
+  int get refCount => _refCount;
+
+  @override
+  int get _refCount => 0;
+
+  @override
+  set _refCount(int _) {}
+
+  @override
+  void retain() {}
+
+  @override
+  SquadronCanceledException? get exception => _exception;
+
+  @override
+  SquadronCanceledException? get _exception => null;
+
+  @override
+  set _exception(SquadronCanceledException? _) {}
+
+  @override
+  bool get isCanceled => false;
+
+  // will never complete
+  @override
+  Future<CanceledException> get onCanceled => _completer.future;
+
+  @override
+  final _completer = Completer<SquadronCanceledException>();
+
+  @override
+  void ensureStarted() {}
+
+  @override
+  void throwIfCanceled() {}
+
+  @override
+  Future<void> refreshAndThrowIfCanceled() => Future(throwIfCanceled);
+
+  @override
+  void _checkToken([dynamic _]) {}
+
+  /// Uses this cancellation token for [request]. Increments reference count and attaches token to request.
+  @override
+  void usedBy(WorkerRequest request) {
+    request.overrideCancelToken(this);
+  }
+
+  /// Decrements the reference counter.
+  @override
+  void release() {}
+
+  /// Updates token status from incoming cancelation message [other].
+  @override
+  void update(SquadronCancelationToken other) {}
+
+  /// Cancels this token with the given [ex].
+  @override
+  void cancel(SquadronCanceledException ex) {}
+
+  /// Serializes token to list representation.
+  @override
+  List serialize() {
+    return const ['', null, 0, 1];
+  }
 }

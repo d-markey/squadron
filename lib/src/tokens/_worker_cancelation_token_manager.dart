@@ -3,7 +3,6 @@ import 'package:meta/meta.dart';
 
 import '../_impl/xplat/_shared_memory_slots_ro.dart';
 import '../exceptions/squadron_canceled_exception.dart';
-import '../typedefs.dart';
 import '../worker/worker_request.dart';
 import '_squadron_cancelation_token.dart';
 import 'cancelation_token_manager.dart';
@@ -11,14 +10,12 @@ import 'cancelation_token_manager.dart';
 /// Worker-side cancellation token manager (runs on worker thread).
 @internal
 class WorkerCancelationTokenManager implements CancelationTokenManager {
-  WorkerCancelationTokenManager(PlatformSharedMem? handle)
-      : _slots = createSharedMemorySlotsFromHandle(handle);
-
-  @override
-  int get maxParallel => 0;
+  WorkerCancelationTokenManager(Object? handle)
+      : _slots = createSharedMemorySlotsFromHandle(handle) ??
+            SharedMemorySlots.fallback;
 
   /// Worker-side read-only shared memory slots view.
-  final SharedMemorySlots? _slots;
+  final SharedMemorySlots _slots;
 
   /// Worker-side token registry mapping token ID -> [SquadronCancelationToken].
   final _workerTokens = <String, SquadronCancelationToken>{};
@@ -26,7 +23,7 @@ class WorkerCancelationTokenManager implements CancelationTokenManager {
   /// Deserializes a token payload received from channel.
   SquadronCancelationToken? deserialize(List? props) {
     if (props == null) return null;
-    final token = SquadronCancelationToken.deserialize(props);
+    final token = SquadronCancelationToken.deserialize(props, _slots);
     if (token == null) return null;
     return getTokenRef(token);
   }
@@ -34,9 +31,7 @@ class WorkerCancelationTokenManager implements CancelationTokenManager {
   /// Obtains or creates a worker-side token reference for [token].
   SquadronCancelationToken getTokenRef(SquadronCancelationToken? token) {
     if (token == null) return SquadronCancelationToken.noToken;
-    final res = _workerTokens.putIfAbsent(token.id, () => token);
-    res.bindSlots(_slots);
-    return res;
+    return _workerTokens.putIfAbsent(token.id, () => token);
   }
 
   /// Called on worker side when task starts execution.
@@ -67,11 +62,5 @@ class WorkerCancelationTokenManager implements CancelationTokenManager {
         SquadronCanceledException.from(id, CanceledException('Canceled')),
       );
     }
-  }
-
-  @override
-  void dispose() {
-    _workerTokens.clear();
-    _slots?.dispose();
   }
 }

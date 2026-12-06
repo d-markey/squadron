@@ -1,6 +1,5 @@
 // ignore_for_file: file_names
 
-import 'package:squadron/src/_impl/xplat/_shared_memory_slots_base.dart';
 import 'package:squadron/src/_impl/xplat/_shared_memory_slots_ro.dart';
 import 'package:squadron/src/_impl/xplat/_shared_memory_slots_rw.dart';
 import 'package:test/test.dart';
@@ -17,6 +16,7 @@ void execute(TestContext tc) {
       tc.test('- Slot allocation and release (RW main thread)', () async {
         final slots = createSharedMemorySlots(capacity: 5);
         if (!slots.isSupported) {
+          print('Shared Memory not supported');
           expect(slots.allocateSlot(), equals(-1));
           return;
         }
@@ -48,7 +48,10 @@ void execute(TestContext tc) {
 
       tc.test('- Set active, set canceled, and isCanceled check', () async {
         final slots = createSharedMemorySlots(capacity: 10);
-        if (!slots.isSupported) return;
+        if (!slots.isSupported) {
+          print('Shared Memory not supported');
+          return;
+        }
 
         final slot = slots.allocateSlot();
         expect(slot, greaterThanOrEqualTo(0));
@@ -74,7 +77,10 @@ void execute(TestContext tc) {
 
       tc.test('- Stale generation cancellation protection', () async {
         final slots = createSharedMemorySlots(capacity: 10);
-        if (!slots.isSupported) return;
+        if (!slots.isSupported) {
+          print('Shared Memory not supported');
+          return;
+        }
 
         final slot = slots.allocateSlot();
         expect(slots.getValue(slot), equals(1));
@@ -101,7 +107,10 @@ void execute(TestContext tc) {
 
       tc.test('- Serialization and worker-side Read-Only view', () async {
         final mainSlots = createSharedMemorySlots(capacity: 10);
-        if (!mainSlots.isSupported) return;
+        if (!mainSlots.isSupported) {
+          print('Shared Memory not supported');
+          return;
+        }
 
         final slot = mainSlots.allocateSlot();
         final gen = mainSlots.getValue(slot);
@@ -123,13 +132,11 @@ void execute(TestContext tc) {
         expect(workerSlots.getValue(slot), equals(-1));
         expect(workerSlots.isCanceled(slot, 1), isTrue);
 
-        workerSlots.dispose();
-
         mainSlots.dispose();
       });
 
       tc.test('- Fallback implementation behavior', () async {
-        final fallback = const SharedMemorySlotsFallback();
+        final fallback = SharedMemorySlots.fallback;
         expect(fallback.isSupported, isFalse);
         expect(fallback.allocateSlot(), equals(-1));
         expect(fallback.isCanceled(0, 1), isFalse);

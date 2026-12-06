@@ -16,7 +16,6 @@ class SquadronCancelationTokenManager implements CancelationTokenManager {
         );
 
   /// Maximum concurrency setting governing token capacity.
-  @override
   final int maxParallel;
 
   /// Caller-side shared memory slots allocation manager.
@@ -29,8 +28,8 @@ class SquadronCancelationTokenManager implements CancelationTokenManager {
   Object? serializeSlots() => _slots.serialize();
 
   /// Obtains or creates a caller-side [SquadronCancelationToken] wrapping [userToken].
-  SquadronCancelationToken? getOrCreate(CancelationToken? userToken,
-      [Channel? channel]) {
+  SquadronCancelationToken? getOrCreate(
+      CancelationToken? userToken, Channel? channel) {
     if (userToken == null) return null;
     if (userToken is SquadronCancelationToken) return userToken;
 
@@ -40,8 +39,7 @@ class SquadronCancelationTokenManager implements CancelationTokenManager {
       return squadronToken;
     }
 
-    int slot = -1;
-    int generation = 0;
+    var slot = -1, generation = 0;
     if ((channel == null || channel.supportsSharedMemory) &&
         _slots.isSupported) {
       slot = _slots.allocateSlot();
@@ -50,15 +48,12 @@ class SquadronCancelationTokenManager implements CancelationTokenManager {
       }
     }
 
-    squadronToken = wrapToken(userToken, slot: slot, generation: generation);
-    if (slot >= 0) {
-      if (userToken.isCanceled) {
-        _slots.setCanceled(slot, generation);
-      }
-      userToken.onCanceled.then((_) {
-        _slots.setCanceled(slot, generation);
-      });
-    }
+    squadronToken = SquadronCancelationToken.wrapToken(
+      userToken,
+      _slots,
+      slot: slot,
+      generation: generation,
+    );
     _callerTokens[userToken] = squadronToken;
     return squadronToken;
   }
@@ -77,14 +72,6 @@ class SquadronCancelationTokenManager implements CancelationTokenManager {
     }
   }
 
-  /// Serializes [token] according to platform & [channel] capabilities.
-  List? serialize(CancelationToken? token, Channel? channel) {
-    if (token == null) return null;
-    final squadronToken = getOrCreate(token, channel)!;
-    return squadronToken.serialize();
-  }
-
-  @override
   void dispose() {
     _callerTokens.clear();
     _slots.dispose();
