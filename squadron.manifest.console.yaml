@@ -51,12 +51,6 @@ workers:
     targets:
       - compiler: js
       - compiler: wasm
-  - source: test/worker_services/not_a_worker_service.dart
-    optimization-level: aggressive
-    outputs: test
-    targets:
-      - compiler: js
-      - compiler: wasm
   - source: test/worker_services/persons/person_service.dart
     optimization-level: safe
     outputs: test
