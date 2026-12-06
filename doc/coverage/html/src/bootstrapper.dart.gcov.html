@@ -18,7 +18,7 @@
                     <dt>Test</dt>
                     <dd>lcov.info</dd>
                     <dt>Date</dt>
-                    <dd>2026-11-07</dd>
+                    <dd>2026-12-06</dd>
                     <dt class="legend">Legend</dt>
                     <dd class="legend">
                         <dl class="legend">
@@ -46,7 +46,7 @@
                             <th scope="row">Functions</th><td>0</td><td>0</td><td class="high">-</td>
                         </tr>
                         <tr>
-                            <th scope="row">Branches</th><td>0</td><td>0</td><td class="high">-</td>
+                            <th scope="row">Branches</th><td>1</td><td>1</td><td class="high">100.0%</td>
                         </tr>
                     </tbody>
                 </table>
@@ -64,7 +64,7 @@
                     <td>1</td><td></td><td></td><td><code>import '_impl/xplat/_bootstrapper.dart'</code></td>
                 </tr>
                 <tr class="noop" title="Line 2" id="line2">
-                    <td>2</td><td></td><td></td><td><code>    if (dart.library.io) '_impl/native/_bootstrapper.dart'</code></td>
+                    <td>2</td><td></td><td></td><td><code>    if (dart.library.io) '_impl/native/inproc/_bootstrapper.dart'</code></td>
                 </tr>
                 <tr class="noop" title="Line 3" id="line3">
                     <td>3</td><td></td><td></td><td><code>    if (dart.library.html) '_impl/web/_bootstrapper.dart'</code></td>
@@ -97,10 +97,19 @@
                     <td>12</td><td></td><td></td><td><code>/// be** set to the [Isolate]'s startup parameter.</code></td>
                 </tr>
                 <tr class="lineCov" title="Line 13" id="line13">
-                    <td>13</td><td></td><td>1</td><td><code>void run(WorkerInitializer initializer, [WorkerRequest? command]) =&gt;</code></td>
+                    <td>13</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td>1</td><td><code>void runWorkerService(</code></td>
                 </tr>
-                <tr class="lineCov" title="Line 14" id="line14">
-                    <td>14</td><td></td><td>1</td><td><code>    impl.bootstrap(initializer, command);</code></td>
+                <tr class="noop" title="Line 14" id="line14">
+                    <td>14</td><td></td><td></td><td><code>  WorkerInitializer initializer, [</code></td>
+                </tr>
+                <tr class="noop" title="Line 15" id="line15">
+                    <td>15</td><td></td><td></td><td><code>  WorkerRequest? command,</code></td>
+                </tr>
+                <tr class="noop" title="Line 16" id="line16">
+                    <td>16</td><td></td><td></td><td><code>]) =&gt;</code></td>
+                </tr>
+                <tr class="lineCov" title="Line 17" id="line17">
+                    <td>17</td><td></td><td>1</td><td><code>    impl.bootstrap(initializer, command);</code></td>
                 </tr>
             </tbody>
         </table>

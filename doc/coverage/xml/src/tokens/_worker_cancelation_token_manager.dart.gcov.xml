@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<?xml-stylesheet type="text/xsl" href="../../jgenhtml.xsl"?><coverage branch-rate="0.7692308" branches-covered="10" branches-valid="13" complexity="0" date="2026-12-06" filename="_worker_cancelation_token_manager.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="0.8095238" lines-covered="17" lines-valid="21" package="src/tokens" testname="lcov.info" version="1.6">
+    <lines>
+        <line number="1">
+            <code>import 'package:cancelation_token/cancelation_token.dart';</code>
+        </line>
+        <line number="2">
+            <code>import 'package:meta/meta.dart';</code>
+        </line>
+        <line number="3">
+            <code/>
+        </line>
+        <line number="4">
+            <code>import '../_impl/xplat/_shared_memory_slots_ro.dart';</code>
+        </line>
+        <line number="5">
+            <code>import '../exceptions/squadron_canceled_exception.dart';</code>
+        </line>
+        <line number="6">
+            <code>import '../worker/worker_request.dart';</code>
+        </line>
+        <line number="7">
+            <code>import '_squadron_cancelation_token.dart';</code>
+        </line>
+        <line number="8">
+            <code>import 'cancelation_token_manager.dart';</code>
+        </line>
+        <line number="9">
+            <code/>
+        </line>
+        <line number="10">
+            <code>/// Worker-side cancellation token manager (runs on worker thread).</code>
+        </line>
+        <line number="11">
+            <code>@internal</code>
+        </line>
+        <line number="12">
+            <code>class WorkerCancelationTokenManager implements CancelationTokenManager {</code>
+        </line>
+        <line hits="1" number="13">
+            <code>  WorkerCancelationTokenManager(Object? handle)</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="1" number="14">
+            <code>      : _slots = createSharedMemorySlotsFromHandle(handle) ??</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="15">
+            <code>            SharedMemorySlots.fallback;</code>
+        </line>
+        <line number="16">
+            <code/>
+        </line>
+        <line number="17">
+            <code>  /// Worker-side read-only shared memory slots view.</code>
+        </line>
+        <line number="18">
+            <code>  final SharedMemorySlots _slots;</code>
+        </line>
+        <line number="19">
+            <code/>
+        </line>
+        <line number="20">
+            <code>  /// Worker-side token registry mapping token ID -&gt; [SquadronCancelationToken].</code>
+        </line>
+        <line number="21">
+            <code>  final _workerTokens = &lt;String, SquadronCancelationToken&gt;{};</code>
+        </line>
+        <line number="22">
+            <code/>
+        </line>
+        <line number="23">
+            <code>  /// Deserializes a token payload received from channel.</code>
+        </line>
+        <line hits="1" number="24">
+            <code>  SquadronCancelationToken? deserialize(List? props) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="25">
+            <code>    if (props == null) return null;</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="26">
+            <code>    final token = SquadronCancelationToken.deserialize(props, _slots);</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="27">
+            <code>    if (token == null) return null;</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="1" number="28">
+            <code>    return getTokenRef(token);</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="29">
+            <code>  }</code>
+        </line>
+        <line number="30">
+            <code/>
+        </line>
+        <line number="31">
+            <code>  /// Obtains or creates a worker-side token reference for [token].</code>
+        </line>
+        <line hits="1" number="32">
+            <code>  SquadronCancelationToken getTokenRef(SquadronCancelationToken? token) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="1" number="33">
+            <code>    if (token == null) return SquadronCancelationToken.noToken;</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="4" number="34">
+            <code>    return _workerTokens.putIfAbsent(token.id, () =&gt; token);</code>
+            <hit count="4" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="35">
+            <code>  }</code>
+        </line>
+        <line number="36">
+            <code/>
+        </line>
+        <line number="37">
+            <code>  /// Called on worker side when task starts execution.</code>
+        </line>
+        <line hits="1" number="38">
+            <code>  SquadronCancelationToken beginTask(WorkerRequest request) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="39">
+            <code>    final token = getTokenRef(request.cancelToken);</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="40">
+            <code>    token.usedBy(request);</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="41">
+            <code>    return token;</code>
+        </line>
+        <line number="42">
+            <code>  }</code>
+        </line>
+        <line number="43">
+            <code/>
+        </line>
+        <line number="44">
+            <code>  /// Called on worker side when task completes execution.</code>
+        </line>
+        <line hits="1" number="45">
+            <code>  void endTask(SquadronCancelationToken tokenRef) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="1" number="46">
+            <code>    tokenRef.release();</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="4" number="47">
+            <code>    if (tokenRef.refCount &lt;= 0 &amp;&amp; tokenRef.id.isNotEmpty) {</code>
+            <hit count="4" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="3" number="48">
+            <code>      _workerTokens.remove(tokenRef.id);</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="49">
+            <code>    }</code>
+        </line>
+        <line number="50">
+            <code>  }</code>
+        </line>
+        <line number="51">
+            <code/>
+        </line>
+        <line number="52">
+            <code>  /// Updates token status from cancellation message.</code>
+        </line>
+        <line hits="1" number="53">
+            <code>  void updateToken(SquadronCancelationToken token) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="54">
+            <code>    getTokenRef(token).update(token);</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="55">
+            <code>  }</code>
+        </line>
+        <line number="56">
+            <code/>
+        </line>
+        <line number="57">
+            <code>  /// Cancels a worker-side token by its ID.</code>
+        </line>
+        <line hits="0" number="58">
+            <code>  void cancelById(String id) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="59">
+            <code>    final token = _workerTokens[id];</code>
+        </line>
+        <line number="60">
+            <code>    if (token != null) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="61">
+            <code>      token.cancel(</code>
+        </line>
+        <line hits="0" number="62">
+            <code>        SquadronCanceledException.from(id, CanceledException('Canceled')),</code>
+        </line>
+        <line number="63">
+            <code>      );</code>
+        </line>
+        <line number="64">
+            <code>    }</code>
+        </line>
+        <line number="65">
+            <code>  }</code>
+        </line>
+        <line number="66">
+            <code>}</code>
+        </line>
+    </lines>
+    <config branch-coverage="true" description-file="false" function-coverage="true" genhtml_hi_limit="90" genhtml_med_limit="75" legend="false" no-sort="false" no-source="false" show-details="false"/>
+    <base href="../../"/>
+    <base href="../../"/>
+</coverage>

@@ -18,7 +18,7 @@
                     <dt>Test</dt>
                     <dd>lcov.info</dd>
                     <dt>Date</dt>
-                    <dd>2026-11-07</dd>
+                    <dd>2026-12-06</dd>
                     <dt class="legend">Legend</dt>
                     <dd class="legend">
                         <dl class="legend">
@@ -46,7 +46,7 @@
                             <th scope="row">Functions</th><td>0</td><td>0</td><td class="high">-</td>
                         </tr>
                         <tr>
-                            <th scope="row">Branches</th><td>0</td><td>0</td><td class="high">-</td>
+                            <th scope="row">Branches</th><td>6</td><td>8</td><td class="med">75.0%</td>
                         </tr>
                     </tbody>
                 </table>
@@ -70,7 +70,7 @@
                     <td>3</td><td></td><td></td><td><code></code></td>
                 </tr>
                 <tr class="lineCov" title="Line 4" id="line4">
-                    <td>4</td><td></td><td>1</td><td><code>extension type StreamId._(int handle) {</code></td>
+                    <td>4</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td>1</td><td><code>extension type StreamId._(int handle) {</code></td>
                 </tr>
                 <tr class="noop" title="Line 5" id="line5">
                     <td>5</td><td></td><td></td><td><code>  static int _nextId = 1;</code></td>
@@ -79,13 +79,13 @@
                     <td>6</td><td></td><td></td><td><code></code></td>
                 </tr>
                 <tr class="lineCov" title="Line 7" id="line7">
-                    <td>7</td><td></td><td>3</td><td><code>  factory StreamId.next() =&gt; StreamId._(_nextId++);</code></td>
+                    <td>7</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td>3</td><td><code>  factory StreamId.next() =&gt; StreamId._(_nextId++);</code></td>
                 </tr>
                 <tr class="noop" title="Line 8" id="line8">
                     <td>8</td><td></td><td></td><td><code></code></td>
                 </tr>
                 <tr class="lineCov" title="Line 9" id="line9">
-                    <td>9</td><td></td><td>1</td><td><code>  static StreamId? from(dynamic value) =&gt;</code></td>
+                    <td>9</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td>1</td><td><code>  static StreamId? from(dynamic value) =&gt;</code></td>
                 </tr>
                 <tr class="lineCov" title="Line 10" id="line10">
                     <td>10</td><td></td><td>3</td><td><code>      (value is num) ? StreamId._(value.toInt()) : null;</code></td>
@@ -100,7 +100,7 @@
                     <td>13</td><td></td><td></td><td><code>/// Make [WorkerMessage] a `List` to minimize serialization overhead.</code></td>
                 </tr>
                 <tr class="lineNoCov" title="Line 14" id="line14">
-                    <td>14</td><td></td><td>0</td><td><code>extension type WorkerMessage(List data) implements Object {</code></td>
+                    <td>14</td><td><span title="Branch 0 was not taken" class="branch noTaken"></span></td><td>0</td><td><code>extension type WorkerMessage(List data) implements Object {</code></td>
                 </tr>
                 <tr class="noop" title="Line 15" id="line15">
                     <td>15</td><td></td><td></td><td><code>  /// [travelTime] is set by the receiving end and measures the time (in</code></td>
@@ -112,7 +112,7 @@
                     <td>17</td><td></td><td></td><td><code>  /// the moment it was deserialized.</code></td>
                 </tr>
                 <tr class="lineNoCov" title="Line 18" id="line18">
-                    <td>18</td><td></td><td>0</td><td><code>  int? get travelTime =&gt;</code></td>
+                    <td>18</td><td><span title="Branch 0 was not taken" class="branch noTaken"></span></td><td>0</td><td><code>  int? get travelTime =&gt;</code></td>
                 </tr>
                 <tr class="lineNoCov" title="Line 19" id="line19">
                     <td>19</td><td></td><td>0</td><td><code>      BuildOptions.withTravelTime ? data[_$traveltime] : null;</code></td>
@@ -121,16 +121,16 @@
                     <td>20</td><td></td><td></td><td><code></code></td>
                 </tr>
                 <tr class="lineCov" title="Line 21" id="line21">
-                    <td>21</td><td></td><td>1</td><td><code>  void unwrapTravelTime() {</code></td>
+                    <td>21</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td>1</td><td><code>  void unwrapTravelTime() {</code></td>
                 </tr>
                 <tr class="noop" title="Line 22" id="line22">
-                    <td>22</td><td></td><td></td><td><code>    if (BuildOptions.withTravelTime) {</code></td>
+                    <td>22</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td></td><td><code>    if (BuildOptions.withTravelTime) {</code></td>
                 </tr>
                 <tr class="lineCov" title="Line 23" id="line23">
                     <td>23</td><td></td><td>2</td><td><code>      final ts = Timestamp.from(data[_$traveltime]);</code></td>
                 </tr>
                 <tr class="noop" title="Line 24" id="line24">
-                    <td>24</td><td></td><td></td><td><code>      if (ts != null) {</code></td>
+                    <td>24</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td></td><td><code>      if (ts != null) {</code></td>
                 </tr>
                 <tr class="lineCov" title="Line 25" id="line25">
                     <td>25</td><td></td><td>3</td><td><code>        data[_$traveltime] = Timestamp.now()! - ts;</code></td>

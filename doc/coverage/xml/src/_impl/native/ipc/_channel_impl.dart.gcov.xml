@@ -1,0 +1,593 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<?xml-stylesheet type="text/xsl" href="../../../../jgenhtml.xsl"?><coverage branch-rate="0.0" branches-covered="0" branches-valid="39" complexity="0" date="2026-12-06" filename="_channel_impl.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="0.0" lines-covered="0" lines-valid="87" package="src/_impl/native/ipc" testname="lcov.info" version="1.6">
+    <lines>
+        <line number="1">
+            <code>part of '_channel.dart';</code>
+        </line>
+        <line number="2">
+            <code/>
+        </line>
+        <line number="3">
+            <code>class IpcChannel implements Channel {</code>
+        </line>
+        <line hits="0" number="4">
+            <code>  IpcChannel(StreamTransport transport, this._process, this.logger,</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="5">
+            <code>      this.exceptionManager)</code>
+        </line>
+        <line number="6">
+            <code>      : _transport = transport,</code>
+        </line>
+        <line hits="0" number="7">
+            <code>        _multiplexer = ChannelMultiplexer(transport) {</code>
+        </line>
+        <line hits="0" number="8">
+            <code>    _subscription = _multiplexer.messages.listen(_handleMultiplexedMessage);</code>
+        </line>
+        <line number="9">
+            <code>  }</code>
+        </line>
+        <line number="10">
+            <code/>
+        </line>
+        <line number="11">
+            <code>  // ignore: unused_field</code>
+        </line>
+        <line number="12">
+            <code>  final StreamTransport _transport;</code>
+        </line>
+        <line number="13">
+            <code>  final Process _process;</code>
+        </line>
+        <line number="14">
+            <code>  final ChannelMultiplexer _multiplexer;</code>
+        </line>
+        <line number="15">
+            <code>  late final StreamSubscription&lt;MultiplexedMessage&gt; _subscription;</code>
+        </line>
+        <line number="16">
+            <code/>
+        </line>
+        <line number="17">
+            <code>  int _nextChannelId = 1;</code>
+        </line>
+        <line number="18">
+            <code>  final _pendingRequests = &lt;int, Completer&lt;WorkerResponse&gt;&gt;{};</code>
+        </line>
+        <line number="19">
+            <code>  final _activeStreams = &lt;int, StreamController&lt;WorkerResponse&gt;&gt;{};</code>
+        </line>
+        <line number="20">
+            <code/>
+        </line>
+        <line number="21">
+            <code>  @override</code>
+        </line>
+        <line number="22">
+            <code>  final ExceptionManager exceptionManager;</code>
+        </line>
+        <line number="23">
+            <code/>
+        </line>
+        <line number="24">
+            <code>  @override</code>
+        </line>
+        <line number="25">
+            <code>  final Logger? logger;</code>
+        </line>
+        <line number="26">
+            <code/>
+        </line>
+        <line hits="0" number="27">
+            <code>  @override</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="28">
+            <code>  bool get supportsSharedMemory =&gt; false;</code>
+        </line>
+        <line number="29">
+            <code/>
+        </line>
+        <line number="30">
+            <code>  final _closed = Completer&lt;void&gt;();</code>
+        </line>
+        <line number="31">
+            <code/>
+        </line>
+        <line hits="0" number="32">
+            <code>  @override</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="33">
+            <code>  Future&lt;void&gt; get closed =&gt; _closed.future;</code>
+        </line>
+        <line number="34">
+            <code/>
+        </line>
+        <line hits="0" number="35">
+            <code>  @override</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="36">
+            <code>  PlatformChannel serialize() =&gt; throw UnsupportedError(</code>
+        </line>
+        <line number="37">
+            <code>      'IPC channels cannot be serialized across isolates');</code>
+        </line>
+        <line number="38">
+            <code/>
+        </line>
+        <line hits="0" number="39">
+            <code>  @override</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="40">
+            <code>  Channel share() =&gt;</code>
+        </line>
+        <line hits="0" number="41">
+            <code>      throw UnsupportedError('IPC channels sharing not supported yet');</code>
+        </line>
+        <line number="42">
+            <code/>
+        </line>
+        <line hits="0" number="43">
+            <code>  void _handleMultiplexedMessage(MultiplexedMessage msg) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="44">
+            <code>    if (msg.type == MessageType.response) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="45">
+            <code>      final completer = _pendingRequests.remove(msg.channelId);</code>
+        </line>
+        <line hits="0" number="46">
+            <code>      if (completer != null &amp;&amp; !completer.isCompleted) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="47">
+            <code>        final resp = msg.payload is WorkerResponse</code>
+        </line>
+        <line hits="0" number="48">
+            <code>            ? msg.payload as WorkerResponse</code>
+        </line>
+        <line hits="0" number="49">
+            <code>            : WorkerResponse.from(msg.payload);</code>
+        </line>
+        <line hits="0" number="50">
+            <code>        completer.complete(resp);</code>
+        </line>
+        <line number="51">
+            <code>      } else {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="52">
+            <code>        final streamController = _activeStreams[msg.channelId];</code>
+        </line>
+        <line hits="0" number="53">
+            <code>        if (streamController != null &amp;&amp; !streamController.isClosed) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="54">
+            <code>          final resp = msg.payload is WorkerResponse</code>
+        </line>
+        <line hits="0" number="55">
+            <code>              ? msg.payload as WorkerResponse</code>
+        </line>
+        <line hits="0" number="56">
+            <code>              : WorkerResponse.from(msg.payload);</code>
+        </line>
+        <line hits="0" number="57">
+            <code>          streamController.add(resp);</code>
+        </line>
+        <line hits="0" number="58">
+            <code>          if (resp.endOfStream) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="59">
+            <code>            streamController.close();</code>
+        </line>
+        <line hits="0" number="60">
+            <code>            _activeStreams.remove(msg.channelId);</code>
+        </line>
+        <line number="61">
+            <code>          }</code>
+        </line>
+        <line number="62">
+            <code>        }</code>
+        </line>
+        <line number="63">
+            <code>      }</code>
+        </line>
+        <line hits="0" number="64">
+            <code>    } else if (msg.type == MessageType.controlSignal) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="65">
+            <code>      if (msg.controlSignal == ControlSignal.endOfStream) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="66">
+            <code>        final streamController = _activeStreams.remove(msg.channelId);</code>
+        </line>
+        <line hits="0" number="67">
+            <code>        streamController?.close();</code>
+        </line>
+        <line hits="0" number="68">
+            <code>      } else if (msg.controlSignal == ControlSignal.error) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="69">
+            <code>        final completer = _pendingRequests.remove(msg.channelId);</code>
+        </line>
+        <line hits="0" number="70">
+            <code>        final err = msg.payload is SquadronException</code>
+        </line>
+        <line hits="0" number="71">
+            <code>            ? msg.payload as SquadronException</code>
+        </line>
+        <line hits="0" number="72">
+            <code>            : WorkerException(msg.payload.toString(), null);</code>
+        </line>
+        <line hits="0" number="73">
+            <code>        completer?.completeError(err);</code>
+        </line>
+        <line hits="0" number="74">
+            <code>        final streamController = _activeStreams.remove(msg.channelId);</code>
+        </line>
+        <line hits="0" number="75">
+            <code>        streamController?.addError(err);</code>
+        </line>
+        <line hits="0" number="76">
+            <code>        streamController?.close();</code>
+        </line>
+        <line hits="0" number="77">
+            <code>      } else if (msg.controlSignal == ControlSignal.log) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="78">
+            <code>        final log = LogEventSerializationExt.deserialize(msg.payload as List?);</code>
+        </line>
+        <line number="79">
+            <code>        if (log != null) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="80">
+            <code>          logger?.log(log.level, log.message,</code>
+        </line>
+        <line hits="0" number="81">
+            <code>              time: log.time, error: log.error, stackTrace: log.stackTrace);</code>
+        </line>
+        <line number="82">
+            <code>        }</code>
+        </line>
+        <line number="83">
+            <code>      }</code>
+        </line>
+        <line number="84">
+            <code>    }</code>
+        </line>
+        <line number="85">
+            <code>  }</code>
+        </line>
+        <line number="86">
+            <code/>
+        </line>
+        <line hits="0" number="87">
+            <code>  void _postRequest(int channelId, WorkerRequest req) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="88">
+            <code>    if (_closed.isCompleted) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="89">
+            <code>      throw SquadronErrorImpl.create('Channel is closed');</code>
+        </line>
+        <line number="90">
+            <code>    }</code>
+        </line>
+        <line number="91">
+            <code>    try {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="92">
+            <code>      req.cancelToken?.ensureStarted();</code>
+        </line>
+        <line hits="0" number="93">
+            <code>      _multiplexer.send(channelId, MessageType.request, payload: req);</code>
+        </line>
+        <line number="94">
+            <code>    } catch (ex, st) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="95">
+            <code>      logger?.e(() =&gt; 'Failed to post request $req: $ex');</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="96">
+            <code>      throw SquadronErrorImpl.create('Failed to post request: $ex', st);</code>
+        </line>
+        <line number="97">
+            <code>    }</code>
+        </line>
+        <line number="98">
+            <code>  }</code>
+        </line>
+        <line number="99">
+            <code/>
+        </line>
+        <line hits="0" number="100">
+            <code>  @override</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="101">
+            <code>  Future&lt;void&gt; close() async {</code>
+        </line>
+        <line hits="0" number="102">
+            <code>    if (!_closed.isCompleted) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="103">
+            <code>      await _subscription.cancel();</code>
+        </line>
+        <line hits="0" number="104">
+            <code>      await _multiplexer.close();</code>
+        </line>
+        <line number="105">
+            <code>      try {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="106">
+            <code>        await _process.stdin.close();</code>
+        </line>
+        <line number="107">
+            <code>      } catch (_) {}</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="108">
+            <code>      try {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="109">
+            <code>        await _process.exitCode.timeout(const Duration(seconds: 30));</code>
+        </line>
+        <line hits="0" number="110">
+            <code>      } on TimeoutException {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="111">
+            <code>        try {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="112">
+            <code>          _process.kill();</code>
+        </line>
+        <line number="113">
+            <code>        } catch (_) {}</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="114">
+            <code>      } catch (_) {}</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="115">
+            <code>      _closed.complete();</code>
+        </line>
+        <line number="116">
+            <code>    }</code>
+        </line>
+        <line number="117">
+            <code>  }</code>
+        </line>
+        <line number="118">
+            <code/>
+        </line>
+        <line hits="0" number="119">
+            <code>  @override</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="120">
+            <code>  void cancelStream(StreamId streamId) {</code>
+        </line>
+        <line hits="0" number="121">
+            <code>    _multiplexer.send(streamId.handle, MessageType.controlSignal,</code>
+        </line>
+        <line number="122">
+            <code>        controlSignal: ControlSignal.cancellation);</code>
+        </line>
+        <line number="123">
+            <code>  }</code>
+        </line>
+        <line number="124">
+            <code/>
+        </line>
+        <line hits="0" number="125">
+            <code>  @override</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="126">
+            <code>  void cancelToken(SquadronCancelationToken? token) {</code>
+        </line>
+        <line number="127">
+            <code>    if (token != null) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="128">
+            <code>      _multiplexer.send(0, MessageType.controlSignal,</code>
+        </line>
+        <line hits="0" number="129">
+            <code>          controlSignal: ControlSignal.cancellation, payload: token.id);</code>
+        </line>
+        <line number="130">
+            <code>    }</code>
+        </line>
+        <line number="131">
+            <code>  }</code>
+        </line>
+        <line number="132">
+            <code/>
+        </line>
+        <line hits="0" number="133">
+            <code>  @override</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="134">
+            <code>  Future&lt;dynamic&gt; sendRequest(</code>
+        </line>
+        <line number="135">
+            <code>    int command,</code>
+        </line>
+        <line number="136">
+            <code>    List args, {</code>
+        </line>
+        <line number="137">
+            <code>    SquadronCancelationToken? token,</code>
+        </line>
+        <line number="138">
+            <code>    bool inspectRequest = false,</code>
+        </line>
+        <line number="139">
+            <code>    bool inspectResponse = false,</code>
+        </line>
+        <line number="140">
+            <code>  }) async {</code>
+        </line>
+        <line hits="0" number="141">
+            <code>    final channelId = _nextChannelId++;</code>
+        </line>
+        <line hits="0" number="142">
+            <code>    final completer = Completer&lt;WorkerResponse&gt;();</code>
+        </line>
+        <line hits="0" number="143">
+            <code>    _pendingRequests[channelId] = completer;</code>
+        </line>
+        <line number="144">
+            <code/>
+        </line>
+        <line number="145">
+            <code>    final req =</code>
+        </line>
+        <line hits="0" number="146">
+            <code>        WorkerRequest.userCommand(null, command, args, token, inspectResponse);</code>
+        </line>
+        <line hits="0" number="147">
+            <code>    _postRequest(channelId, req);</code>
+        </line>
+        <line number="148">
+            <code/>
+        </line>
+        <line hits="0" number="149">
+            <code>    final response = await completer.future;</code>
+        </line>
+        <line hits="0" number="150">
+            <code>    if (response.error != null) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="151">
+            <code>      throw response.error!;</code>
+        </line>
+        <line number="152">
+            <code>    }</code>
+        </line>
+        <line hits="0" number="153">
+            <code>    return response.result;</code>
+        </line>
+        <line number="154">
+            <code>  }</code>
+        </line>
+        <line number="155">
+            <code/>
+        </line>
+        <line hits="0" number="156">
+            <code>  @override</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="157">
+            <code>  Stream&lt;dynamic&gt; sendStreamingRequest(</code>
+        </line>
+        <line number="158">
+            <code>    int command,</code>
+        </line>
+        <line number="159">
+            <code>    List args, {</code>
+        </line>
+        <line number="160">
+            <code>    SquadronCancelationToken? token,</code>
+        </line>
+        <line number="161">
+            <code>    bool inspectRequest = false,</code>
+        </line>
+        <line number="162">
+            <code>    bool inspectResponse = false,</code>
+        </line>
+        <line number="163">
+            <code>  }) {</code>
+        </line>
+        <line hits="0" number="164">
+            <code>    final channelId = _nextChannelId++;</code>
+        </line>
+        <line number="165">
+            <code>    late final StreamController&lt;WorkerResponse&gt; controller;</code>
+        </line>
+        <line hits="0" number="166">
+            <code>    controller = StreamController&lt;WorkerResponse&gt;(onCancel: () {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="167">
+            <code>      _activeStreams.remove(channelId);</code>
+        </line>
+        <line hits="0" number="168">
+            <code>      cancelStream(StreamId.from(channelId)!);</code>
+        </line>
+        <line hits="0" number="169">
+            <code>      controller.close();</code>
+        </line>
+        <line number="170">
+            <code>    });</code>
+        </line>
+        <line hits="0" number="171">
+            <code>    _activeStreams[channelId] = controller;</code>
+        </line>
+        <line number="172">
+            <code/>
+        </line>
+        <line number="173">
+            <code>    final req =</code>
+        </line>
+        <line hits="0" number="174">
+            <code>        WorkerRequest.userCommand(null, command, args, token, inspectResponse);</code>
+        </line>
+        <line hits="0" number="175">
+            <code>    _postRequest(channelId, req);</code>
+        </line>
+        <line number="176">
+            <code/>
+        </line>
+        <line hits="0" number="177">
+            <code>    return controller.stream.map((resp) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="178">
+            <code>      if (resp.error != null) throw resp.error!;</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="179">
+            <code>      return resp.result;</code>
+        </line>
+        <line number="180">
+            <code>    });</code>
+        </line>
+        <line number="181">
+            <code>  }</code>
+        </line>
+        <line number="182">
+            <code>}</code>
+        </line>
+    </lines>
+    <config branch-coverage="true" description-file="false" function-coverage="true" genhtml_hi_limit="90" genhtml_med_limit="75" legend="false" no-sort="false" no-source="false" show-details="false"/>
+    <base href="../../../../"/>
+    <base href="../../../../"/>
+</coverage>

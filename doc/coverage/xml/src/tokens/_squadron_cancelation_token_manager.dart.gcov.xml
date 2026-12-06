@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<?xml-stylesheet type="text/xsl" href="../../jgenhtml.xsl"?><coverage branch-rate="0.85714287" branches-covered="12" branches-valid="14" complexity="0" date="2026-12-06" filename="_squadron_cancelation_token_manager.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="0.89285713" lines-covered="25" lines-valid="28" package="src/tokens" testname="lcov.info" version="1.6">
+    <lines>
+        <line number="1">
+            <code>import 'package:cancelation_token/cancelation_token.dart';</code>
+        </line>
+        <line number="2">
+            <code>import 'package:meta/meta.dart';</code>
+        </line>
+        <line number="3">
+            <code/>
+        </line>
+        <line number="4">
+            <code>import '../_impl/xplat/_shared_memory_slots_rw.dart';</code>
+        </line>
+        <line number="5">
+            <code>import '../channel.dart';</code>
+        </line>
+        <line number="6">
+            <code>import '_squadron_cancelation_token.dart';</code>
+        </line>
+        <line number="7">
+            <code>import 'cancelation_token_manager.dart';</code>
+        </line>
+        <line number="8">
+            <code/>
+        </line>
+        <line number="9">
+            <code>/// Caller-side cancellation token manager (runs on main thread).</code>
+        </line>
+        <line number="10">
+            <code>@internal</code>
+        </line>
+        <line number="11">
+            <code>class SquadronCancelationTokenManager implements CancelationTokenManager {</code>
+        </line>
+        <line hits="1" number="12">
+            <code>  SquadronCancelationTokenManager({this.maxParallel = 50})</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="13">
+            <code>      : assert(maxParallel &gt; 0),</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="14">
+            <code>        _slots = createSharedMemorySlots(</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="2" number="15">
+            <code>          capacity: maxParallel &gt; 0 ? maxParallel * 2 : 100,</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="16">
+            <code>        );</code>
+        </line>
+        <line number="17">
+            <code/>
+        </line>
+        <line number="18">
+            <code>  /// Maximum concurrency setting governing token capacity.</code>
+        </line>
+        <line number="19">
+            <code>  final int maxParallel;</code>
+        </line>
+        <line number="20">
+            <code/>
+        </line>
+        <line number="21">
+            <code>  /// Caller-side shared memory slots allocation manager.</code>
+        </line>
+        <line number="22">
+            <code>  final ReadWriteSharedMemorySlots _slots;</code>
+        </line>
+        <line number="23">
+            <code/>
+        </line>
+        <line number="24">
+            <code>  /// Caller-side token registry mapping [CancelationToken] -&gt; [SquadronCancelationToken].</code>
+        </line>
+        <line number="25">
+            <code>  final _callerTokens = &lt;CancelationToken, SquadronCancelationToken&gt;{};</code>
+        </line>
+        <line number="26">
+            <code/>
+        </line>
+        <line number="27">
+            <code>  /// Serializes the main-thread shared memory handle for worker bootstrap.</code>
+        </line>
+        <line hits="3" number="28">
+            <code>  Object? serializeSlots() =&gt; _slots.serialize();</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="29">
+            <code/>
+        </line>
+        <line number="30">
+            <code>  /// Obtains or creates a caller-side [SquadronCancelationToken] wrapping [userToken].</code>
+        </line>
+        <line hits="1" number="31">
+            <code>  SquadronCancelationToken? getOrCreate(</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="32">
+            <code>      CancelationToken? userToken, Channel? channel) {</code>
+        </line>
+        <line number="33">
+            <code>    if (userToken == null) return null;</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="1" number="34">
+            <code>    if (userToken is SquadronCancelationToken) return userToken;</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="35">
+            <code/>
+        </line>
+        <line hits="2" number="36">
+            <code>    var squadronToken = _callerTokens[userToken];</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="37">
+            <code>    if (squadronToken != null) {</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="1" number="38">
+            <code>      squadronToken.retain();</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="39">
+            <code>      return squadronToken;</code>
+        </line>
+        <line number="40">
+            <code>    }</code>
+        </line>
+        <line number="41">
+            <code/>
+        </line>
+        <line hits="1" number="42">
+            <code>    var slot = -1, generation = 0;</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="43">
+            <code>    if ((channel == null || channel.supportsSharedMemory) &amp;&amp;</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="2" number="44">
+            <code>        _slots.isSupported) {</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="45">
+            <code>      slot = _slots.allocateSlot();</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="46">
+            <code>      if (slot &gt;= 0) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="47">
+            <code>        generation = _slots.getValue(slot);</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="48">
+            <code>      }</code>
+        </line>
+        <line number="49">
+            <code>    }</code>
+        </line>
+        <line number="50">
+            <code/>
+        </line>
+        <line hits="1" number="51">
+            <code>    squadronToken = SquadronCancelationToken.wrapToken(</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="52">
+            <code>      userToken,</code>
+        </line>
+        <line hits="1" number="53">
+            <code>      _slots,</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="54">
+            <code>      slot: slot,</code>
+        </line>
+        <line number="55">
+            <code>      generation: generation,</code>
+        </line>
+        <line number="56">
+            <code>    );</code>
+        </line>
+        <line hits="2" number="57">
+            <code>    _callerTokens[userToken] = squadronToken;</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="58">
+            <code>    return squadronToken;</code>
+        </line>
+        <line number="59">
+            <code>  }</code>
+        </line>
+        <line number="60">
+            <code/>
+        </line>
+        <line number="61">
+            <code>  /// Releases a caller-side [squadronToken] when a request completes.</code>
+        </line>
+        <line hits="1" number="62">
+            <code>  void release(SquadronCancelationToken? squadronToken) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="63">
+            <code>    if (squadronToken == null) return;</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="1" number="64">
+            <code>    squadronToken.release();</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="2" number="65">
+            <code>    if (squadronToken.refCount &lt;= 0) {</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="66">
+            <code>      if (squadronToken.slot &gt;= 0) {</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="3" number="67">
+            <code>        _slots.releaseSlot(squadronToken.slot);</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="68">
+            <code>      }</code>
+        </line>
+        <line hits="1" number="69">
+            <code>      if (squadronToken.token != null) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="3" number="70">
+            <code>        _callerTokens.remove(squadronToken.token);</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="71">
+            <code>      }</code>
+        </line>
+        <line number="72">
+            <code>    }</code>
+        </line>
+        <line number="73">
+            <code>  }</code>
+        </line>
+        <line number="74">
+            <code/>
+        </line>
+        <line hits="0" number="75">
+            <code>  void dispose() {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="76">
+            <code>    _callerTokens.clear();</code>
+        </line>
+        <line hits="0" number="77">
+            <code>    _slots.dispose();</code>
+        </line>
+        <line number="78">
+            <code>  }</code>
+        </line>
+        <line number="79">
+            <code>}</code>
+        </line>
+    </lines>
+    <config branch-coverage="true" description-file="false" function-coverage="true" genhtml_hi_limit="90" genhtml_med_limit="75" legend="false" no-sort="false" no-source="false" show-details="false"/>
+    <base href="../../"/>
+    <base href="../../"/>
+</coverage>

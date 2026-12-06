@@ -1,13 +1,19 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<?xml-stylesheet type="text/xsl" href="../../../jgenhtml.xsl"?><coverage branch-rate="NaN" branches-covered="0" branches-valid="0" complexity="0" date="2026-11-07" filename="_time_stamp.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="0.8" lines-covered="8" lines-valid="10" package="src/_impl/xplat" testname="lcov.info" version="1.6">
+<?xml-stylesheet type="text/xsl" href="../../../jgenhtml.xsl"?><coverage branch-rate="0.8333333" branches-covered="5" branches-valid="6" complexity="0" date="2026-12-06" filename="_time_stamp.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="0.8" lines-covered="8" lines-valid="10" package="src/_impl/xplat" testname="lcov.info" version="1.6">
     <lines>
         <line hits="1" number="1">
             <code>extension type Timestamp._(int _microseconds) {</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="4" number="2">
             <code>  factory Timestamp.now() =&gt; Timestamp._(DateTime.now().microsecondsSinceEpoch);</code>
             <hit count="4" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="3">
             <code/>
@@ -15,6 +21,9 @@
         <line hits="2" number="4">
             <code>  static Timestamp? from(dynamic value) =&gt; (value is num)</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="5">
             <code>      ? Timestamp._(value.toInt())</code>
@@ -37,12 +46,16 @@
         <line hits="2" number="10">
             <code>  int operator -(Timestamp other) =&gt; _microseconds - other._microseconds;</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="11">
             <code/>
         </line>
         <line hits="0" number="12">
             <code>  Duration elapsedSince(Timestamp other) =&gt;</code>
+            <branch block="0" number="0" taken="0"/>
         </line>
         <line hits="0" number="13">
             <code>      Duration(microseconds: this - other);</code>
@@ -53,6 +66,9 @@
         <line hits="2" number="15">
             <code>  DateTime toDateTime() =&gt; DateTime.fromMicrosecondsSinceEpoch(_microseconds);</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="16">
             <code>}</code>

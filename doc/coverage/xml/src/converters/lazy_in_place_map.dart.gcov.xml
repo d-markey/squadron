@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<?xml-stylesheet type="text/xsl" href="../../jgenhtml.xsl"?><coverage branch-rate="NaN" branches-covered="0" branches-valid="0" complexity="0" date="2026-11-07" filename="lazy_in_place_map.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="1.0" lines-covered="67" lines-valid="67" package="src/converters" testname="lcov.info" version="1.6">
+<?xml-stylesheet type="text/xsl" href="../../jgenhtml.xsl"?><coverage branch-rate="1.0" branches-covered="36" branches-valid="36" complexity="0" date="2026-12-06" filename="lazy_in_place_map.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="1.0" lines-covered="67" lines-valid="67" package="src/converters" testname="lcov.info" version="1.6">
     <lines>
         <line number="1">
             <code>import 'package:meta/meta.dart';</code>
@@ -43,6 +43,9 @@
         <line hits="1" number="14">
             <code>  LazyInPlaceMap(this._data, this._vcast);</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="15">
             <code/>
@@ -59,6 +62,9 @@
         <line hits="1" number="19">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="20">
             <code>  Iterable&lt;MapEntry&lt;K, V&gt;&gt; get entries =&gt;</code>
@@ -66,6 +72,9 @@
         <line hits="5" number="21">
             <code>      keys.map((k) =&gt; MapEntry(k, _get(k) as V));</code>
             <hit count="5" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="22">
             <code/>
@@ -73,6 +82,9 @@
         <line hits="1" number="23">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="24">
             <code>  bool get isEmpty =&gt; _data.isEmpty;</code>
@@ -84,6 +96,9 @@
         <line hits="1" number="26">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="27">
             <code>  bool get isNotEmpty =&gt; _data.isNotEmpty;</code>
@@ -95,6 +110,9 @@
         <line hits="1" number="29">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="3" number="30">
             <code>  Iterable&lt;K&gt; get keys =&gt; _data.keys.cast&lt;K&gt;();</code>
@@ -106,6 +124,9 @@
         <line hits="1" number="32">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="33">
             <code>  int get length =&gt; _data.length;</code>
@@ -117,10 +138,16 @@
         <line hits="1" number="35">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="5" number="36">
             <code>  Iterable&lt;V&gt; get values =&gt; _data.keys.map((k) =&gt; _get(k) as V);</code>
             <hit count="5" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="37">
             <code/>
@@ -128,6 +155,9 @@
         <line hits="1" number="38">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="1" number="39">
             <code>  V? operator [](Object? key) =&gt; _get(key);</code>
@@ -139,6 +169,9 @@
         <line hits="1" number="41">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="42">
             <code>  void operator []=(K key, V value) =&gt; _data[key] = value;</code>
@@ -150,6 +183,9 @@
         <line hits="1" number="44">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="45">
             <code>  void addAll(Map&lt;K, V&gt; other) =&gt; _data.addAll(other);</code>
@@ -161,6 +197,9 @@
         <line hits="1" number="47">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="48">
             <code>  void addEntries(Iterable&lt;MapEntry&lt;K, V&gt;&gt; newEntries) =&gt;</code>
@@ -175,6 +214,9 @@
         <line hits="1" number="51">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="52">
             <code>  Map&lt;RK, RV&gt; cast&lt;RK, RV&gt;() =&gt; _forceCast().cast&lt;RK, RV&gt;();</code>
@@ -186,6 +228,9 @@
         <line hits="1" number="54">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="55">
             <code>  void clear() =&gt; _data.clear();</code>
@@ -197,6 +242,9 @@
         <line hits="1" number="57">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="58">
             <code>  bool containsKey(Object? key) =&gt; _data.containsKey(key);</code>
@@ -208,10 +256,16 @@
         <line hits="1" number="60">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="6" number="61">
             <code>  bool containsValue(Object? value) =&gt; _data.keys.any((k) =&gt; value == _get(k));</code>
             <hit count="6" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="62">
             <code/>
@@ -219,6 +273,9 @@
         <line hits="1" number="63">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="64">
             <code>  void forEach(void Function(K key, V value) action) {</code>
@@ -226,6 +283,9 @@
         <line hits="3" number="65">
             <code>    for (var k in _data.keys) {</code>
             <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="66">
             <code>      action(k as K, _get(k) as V);</code>
@@ -243,6 +303,9 @@
         <line hits="1" number="70">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="71">
             <code>  Map&lt;K2, V2&gt; map&lt;K2, V2&gt;(MapEntry&lt;K2, V2&gt; Function(K key, V value) convert) {</code>
@@ -254,6 +317,9 @@
         <line hits="4" number="73">
             <code>    for (var i = keys.length - 1; i &gt;= 0; i--) {</code>
             <hit count="4" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="3" number="74">
             <code>      final k = keys[i], e = convert(k as K, _get(k) as V);</code>
@@ -278,6 +344,9 @@
         <line hits="1" number="80">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="81">
             <code>  V putIfAbsent(K key, V Function() ifAbsent) =&gt;</code>
@@ -292,6 +361,9 @@
         <line hits="1" number="84">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="85">
             <code>  V? remove(Object? key) =&gt; _data.remove(key);</code>
@@ -303,6 +375,9 @@
         <line hits="1" number="87">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="88">
             <code>  void removeWhere(bool Function(K key, V value) test) {</code>
@@ -314,6 +389,9 @@
         <line hits="4" number="90">
             <code>    for (var i = keys.length - 1; i &gt;= 0; i--) {</code>
             <hit count="4" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="91">
             <code>      final k = keys[i], v = _get(k);</code>
@@ -322,6 +400,9 @@
         <line hits="1" number="92">
             <code>      if (test(k as K, v as V)) {</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="93">
             <code>        _data.remove(k);</code>
@@ -342,6 +423,9 @@
         <line hits="1" number="98">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="99">
             <code>  String toString() {</code>
@@ -363,6 +447,9 @@
         <line hits="1" number="104">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="105">
             <code>  V update(K key, V Function(V value) update, {V Function()? ifAbsent}) =&gt;</code>
@@ -370,6 +457,9 @@
         <line hits="4" number="106">
             <code>      _data.update(key, (v) =&gt; (v != null &amp;&amp; v is! V) ? _vcast(v) : v,</code>
             <hit count="4" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="107">
             <code>          ifAbsent: ifAbsent);</code>
@@ -380,6 +470,9 @@
         <line hits="1" number="109">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="110">
             <code>  void updateAll(V Function(K key, V value) update) {</code>
@@ -391,6 +484,9 @@
         <line hits="4" number="112">
             <code>    for (var i = keys.length - 1; i &gt;= 0; i--) {</code>
             <hit count="4" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="113">
             <code>      final k = keys[i], v = _get(k);</code>
@@ -412,6 +508,9 @@
         <line hits="1" number="118">
             <code>  Map&lt;dynamic, dynamic&gt; _forceCast() {</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="3" number="119">
             <code>    var keys = _data.keys.toList();</code>
@@ -420,6 +519,9 @@
         <line hits="4" number="120">
             <code>    for (var i = keys.length - 1; i &gt;= 0; i--) {</code>
             <hit count="4" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="121">
             <code>      _get(keys[i]);</code>
@@ -441,6 +543,9 @@
         <line hits="1" number="126">
             <code>  V? _get(Object? key) {</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="127">
             <code>    dynamic v = _data[key];</code>
@@ -449,6 +554,9 @@
         <line hits="1" number="128">
             <code>    if (v != null &amp;&amp; v is! V) {</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="129">
             <code>      v = _vcast(v);</code>

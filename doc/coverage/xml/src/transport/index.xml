@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<?xml-stylesheet type="text/xsl" href="../../jgenhtml.xsl"?><coverage branch-rate="0.6451613" branches-covered="40" branches-valid="62" complexity="0" date="2026-12-06" filename="index" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="0.80487806" lines-covered="99" lines-valid="123" package="src/transport" testname="lcov.info" version="1.6">
+    <sources>
+        <source branches-hit="1" branches-valid="2" filename="_flushable_vm.dart" functions-hit="0" functions-valid="0" lines-hit="2" lines-valid="3" prefix="/_Projects/github/squadron/lib/">
+            <testCase branches-hit="1" functions-hit="0" lines-hit="2" name="&lt;unnamed&gt;"/>
+        </source>
+        <source branches-hit="21" branches-valid="30" filename="channel_multiplexer.dart" functions-hit="0" functions-valid="0" lines-hit="49" lines-valid="60" prefix="/_Projects/github/squadron/lib/">
+            <testCase branches-hit="21" functions-hit="0" lines-hit="49" name="&lt;unnamed&gt;"/>
+        </source>
+        <source branches-hit="18" branches-valid="30" filename="stream_transport.dart" functions-hit="0" functions-valid="0" lines-hit="48" lines-valid="60" prefix="/_Projects/github/squadron/lib/">
+            <testCase branches-hit="18" functions-hit="0" lines-hit="48" name="&lt;unnamed&gt;"/>
+        </source>
+    </sources>
+    <config branch-coverage="true" description-file="false" function-coverage="true" genhtml_hi_limit="90" genhtml_med_limit="75" legend="false" no-sort="false" no-source="false" show-details="false"/>
+    <base href="../../"/>
+    <base href="../../"/>
+</coverage>

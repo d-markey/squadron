@@ -1,0 +1,542 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<?xml-stylesheet type="text/xsl" href="../../jgenhtml.xsl"?><coverage branch-rate="0.6" branches-covered="18" branches-valid="30" complexity="0" date="2026-12-06" filename="stream_transport.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="0.8" lines-covered="48" lines-valid="60" package="src/transport" testname="lcov.info" version="1.6">
+    <lines>
+        <line number="1">
+            <code>import 'dart:async';</code>
+        </line>
+        <line number="2">
+            <code>import 'dart:typed_data';</code>
+        </line>
+        <line number="3">
+            <code/>
+        </line>
+        <line number="4">
+            <code>import '_flushable_web.dart' if (dart.library.io) '_flushable_vm.dart';</code>
+        </line>
+        <line number="5">
+            <code/>
+        </line>
+        <line number="6">
+            <code>class StreamTransport {</code>
+        </line>
+        <line hits="1" number="7">
+            <code>  StreamTransport(</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="8">
+            <code>      {required Stream&lt;List&lt;int&gt;&gt; input, required StreamSink&lt;List&lt;int&gt;&gt; output})</code>
+        </line>
+        <line number="9">
+            <code>      : _input = input,</code>
+        </line>
+        <line number="10">
+            <code>        _output = output {</code>
+        </line>
+        <line hits="1" number="11">
+            <code>    _initReader();</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="12">
+            <code>  }</code>
+        </line>
+        <line number="13">
+            <code/>
+        </line>
+        <line number="14">
+            <code>  final Stream&lt;List&lt;int&gt;&gt; _input;</code>
+        </line>
+        <line number="15">
+            <code>  final StreamSink&lt;List&lt;int&gt;&gt; _output;</code>
+        </line>
+        <line number="16">
+            <code/>
+        </line>
+        <line number="17">
+            <code>  final _controller = StreamController&lt;Uint8List&gt;.broadcast(sync: true);</code>
+        </line>
+        <line number="18">
+            <code>  final _buffer = BytesBuilder();</code>
+        </line>
+        <line number="19">
+            <code>  late final StreamSubscription&lt;List&lt;int&gt;&gt; _subscription;</code>
+        </line>
+        <line number="20">
+            <code>  bool _closed = false;</code>
+        </line>
+        <line number="21">
+            <code/>
+        </line>
+        <line hits="3" number="22">
+            <code>  Stream&lt;Uint8List&gt; get messages =&gt; _controller.stream;</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="23">
+            <code/>
+        </line>
+        <line hits="1" number="24">
+            <code>  void _initReader() {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="3" number="25">
+            <code>    _subscription = _input.listen(</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="26">
+            <code>      (data) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="1" number="27">
+            <code>        if (_closed) return;</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="2" number="28">
+            <code>        _buffer.add(data);</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="29">
+            <code>        _processBuffer();</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="30">
+            <code>      },</code>
+        </line>
+        <line hits="0" number="31">
+            <code>      onError: (err, st) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="32">
+            <code>        if (!_closed) _controller.addError(err, st);</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="33">
+            <code>      },</code>
+        </line>
+        <line hits="0" number="34">
+            <code>      onDone: () {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="35">
+            <code>        close();</code>
+        </line>
+        <line number="36">
+            <code>      },</code>
+        </line>
+        <line number="37">
+            <code>      cancelOnError: false,</code>
+        </line>
+        <line number="38">
+            <code>    );</code>
+        </line>
+        <line number="39">
+            <code>  }</code>
+        </line>
+        <line number="40">
+            <code/>
+        </line>
+        <line hits="1" number="41">
+            <code>  void _processBuffer() {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="42">
+            <code>    try {</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="43">
+            <code>      final bytes = _buffer.toBytes();</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="44">
+            <code>      int offset = 0;</code>
+        </line>
+        <line number="45">
+            <code/>
+        </line>
+        <line hits="2" number="46">
+            <code>      while (offset &lt; bytes.length) {</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="47">
+            <code>        // Try to read ULEB128 length prefix</code>
+        </line>
+        <line number="48">
+            <code>        int length = 0;</code>
+        </line>
+        <line number="49">
+            <code>        int shift = 0;</code>
+        </line>
+        <line number="50">
+            <code>        int bytesRead = 0;</code>
+        </line>
+        <line number="51">
+            <code>        bool hasLength = false;</code>
+        </line>
+        <line number="52">
+            <code/>
+        </line>
+        <line hits="2" number="53">
+            <code>        for (int i = offset; i &lt; bytes.length; i++) {</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="1" number="54">
+            <code>          int byte = bytes[i];</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="55">
+            <code>          bytesRead++;</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="56">
+            <code>          if (bytesRead &gt; 9) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="57">
+            <code>            throw FormatException(</code>
+        </line>
+        <line number="58">
+            <code>                'ULEB128 integer too large or corrupt stream');</code>
+        </line>
+        <line number="59">
+            <code>          }</code>
+        </line>
+        <line hits="3" number="60">
+            <code>          length |= (byte &amp; 0x7F) &lt;&lt; shift;</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="2" number="61">
+            <code>          if ((byte &amp; 0x80) == 0) {</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="62">
+            <code>            hasLength = true;</code>
+        </line>
+        <line number="63">
+            <code>            break;</code>
+        </line>
+        <line number="64">
+            <code>          }</code>
+        </line>
+        <line hits="0" number="65">
+            <code>          shift += 7;</code>
+        </line>
+        <line number="66">
+            <code>        }</code>
+        </line>
+        <line number="67">
+            <code/>
+        </line>
+        <line number="68">
+            <code>        if (!hasLength) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="69">
+            <code>          // Incomplete length prefix, wait for more data</code>
+        </line>
+        <line number="70">
+            <code>          break;</code>
+        </line>
+        <line number="71">
+            <code>        }</code>
+        </line>
+        <line number="72">
+            <code/>
+        </line>
+        <line number="73">
+            <code>        int headerSize = bytesRead;</code>
+        </line>
+        <line hits="4" number="74">
+            <code>        if (offset + headerSize + length &gt; bytes.length) {</code>
+            <hit count="4" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="75">
+            <code>          // Incomplete message payload, wait for more data</code>
+        </line>
+        <line number="76">
+            <code>          break;</code>
+        </line>
+        <line number="77">
+            <code>        }</code>
+        </line>
+        <line number="78">
+            <code/>
+        </line>
+        <line number="79">
+            <code>        // Extract message payload</code>
+        </line>
+        <line hits="1" number="80">
+            <code>        final payload = Uint8List.sublistView(</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="3" number="81">
+            <code>            bytes, offset + headerSize, offset + headerSize + length);</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="2" number="82">
+            <code>        _controller.add(payload);</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="2" number="83">
+            <code>        offset += headerSize + length;</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="84">
+            <code>      }</code>
+        </line>
+        <line number="85">
+            <code/>
+        </line>
+        <line number="86">
+            <code>      // Keep remaining unread bytes in buffer</code>
+        </line>
+        <line hits="2" number="87">
+            <code>      _buffer.clear();</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="2" number="88">
+            <code>      if (offset &lt; bytes.length) {</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="3" number="89">
+            <code>        _buffer.add(Uint8List.sublistView(bytes, offset));</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="90">
+            <code>      }</code>
+        </line>
+        <line number="91">
+            <code>    } catch (err, st) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="92">
+            <code>      if (!_closed) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="93">
+            <code>        _closed = true;</code>
+        </line>
+        <line hits="0" number="94">
+            <code>        _controller.addError(err, st);</code>
+        </line>
+        <line hits="0" number="95">
+            <code>        Future.microtask(close);</code>
+        </line>
+        <line number="96">
+            <code>      }</code>
+        </line>
+        <line number="97">
+            <code>    }</code>
+        </line>
+        <line number="98">
+            <code>  }</code>
+        </line>
+        <line number="99">
+            <code/>
+        </line>
+        <line number="100">
+            <code>  final _queue = &lt;Uint8List&gt;[];</code>
+        </line>
+        <line number="101">
+            <code>  bool _sending = false;</code>
+        </line>
+        <line number="102">
+            <code/>
+        </line>
+        <line hits="1" number="103">
+            <code>  Future&lt;void&gt; send(Uint8List message) async {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="1" number="104">
+            <code>    if (_closed) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="105">
+            <code>      throw StateError('Cannot send message on closed transport');</code>
+        </line>
+        <line number="106">
+            <code>    }</code>
+        </line>
+        <line hits="1" number="107">
+            <code>    final builder = BytesBuilder();</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="108">
+            <code>    int value = message.length;</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="109">
+            <code>    while (true) {</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="1" number="110">
+            <code>      int byte = value &amp; 0x7F;</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="111">
+            <code>      value &gt;&gt;= 7;</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="112">
+            <code>      if (value == 0) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="1" number="113">
+            <code>        builder.addByte(byte);</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="114">
+            <code>        break;</code>
+        </line>
+        <line number="115">
+            <code>      } else {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="116">
+            <code>        builder.addByte(byte | 0x80);</code>
+        </line>
+        <line number="117">
+            <code>      }</code>
+        </line>
+        <line number="118">
+            <code>    }</code>
+        </line>
+        <line hits="1" number="119">
+            <code>    builder.add(message);</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="3" number="120">
+            <code>    _queue.add(builder.toBytes());</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="121">
+            <code>    if (_sending) return;</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="1" number="122">
+            <code>    _sending = true;</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="123">
+            <code>    try {</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="124">
+            <code>      while (_queue.isNotEmpty) {</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="125">
+            <code>        final data = _queue.removeAt(0);</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="2" number="126">
+            <code>        _output.add(data);</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="2" number="127">
+            <code>        await flush(_output);</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="128">
+            <code>      }</code>
+        </line>
+        <line number="129">
+            <code>    } finally {</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="1" number="130">
+            <code>      _sending = false;</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="131">
+            <code>    }</code>
+        </line>
+        <line number="132">
+            <code>  }</code>
+        </line>
+        <line number="133">
+            <code/>
+        </line>
+        <line hits="1" number="134">
+            <code>  Future&lt;void&gt; close() async {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="1" number="135">
+            <code>    if (_closed) return;</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="1" number="136">
+            <code>    _closed = true;</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="2" number="137">
+            <code>    await _subscription.cancel();</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="2" number="138">
+            <code>    await _controller.close();</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="139">
+            <code>  }</code>
+        </line>
+        <line number="140">
+            <code>}</code>
+        </line>
+    </lines>
+    <config branch-coverage="true" description-file="false" function-coverage="true" genhtml_hi_limit="90" genhtml_med_limit="75" legend="false" no-sort="false" no-source="false" show-details="false"/>
+    <base href="../../"/>
+    <base href="../../"/>
+</coverage>

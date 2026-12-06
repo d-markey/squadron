@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<?xml-stylesheet type="text/xsl" href="../../jgenhtml.xsl"?><coverage branch-rate="NaN" branches-covered="0" branches-valid="0" complexity="0" date="2026-11-07" filename="index" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="0.73015875" lines-covered="46" lines-valid="63" package="src/tokens" testname="lcov.info" version="1.6">
+<?xml-stylesheet type="text/xsl" href="../../jgenhtml.xsl"?><coverage branch-rate="0.7160494" branches-covered="58" branches-valid="81" complexity="0" date="2026-12-06" filename="index" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="0.8028169" lines-covered="114" lines-valid="142" package="src/tokens" testname="lcov.info" version="1.6">
     <sources>
-        <source branches-hit="0" branches-valid="0" filename="_squadron_cancelation_token.dart" functions-hit="0" functions-valid="0" lines-hit="28" lines-valid="28" prefix="/_Projects/github/squadron/lib/">
-            <testCase branches-hit="0" functions-hit="0" lines-hit="28" name="&lt;unnamed&gt;"/>
+        <source branches-hit="36" branches-valid="54" filename="_squadron_cancelation_token.dart" functions-hit="0" functions-valid="0" lines-hit="72" lines-valid="93" prefix="/_Projects/github/squadron/lib/">
+            <testCase branches-hit="36" functions-hit="0" lines-hit="72" name="&lt;unnamed&gt;"/>
         </source>
-        <source branches-hit="0" branches-valid="0" filename="_cancelation_token_ref.dart" functions-hit="0" functions-valid="0" lines-hit="18" lines-valid="35" prefix="/_Projects/github/squadron/lib/">
-            <testCase branches-hit="0" functions-hit="0" lines-hit="18" name="&lt;unnamed&gt;"/>
+        <source branches-hit="12" branches-valid="14" filename="_squadron_cancelation_token_manager.dart" functions-hit="0" functions-valid="0" lines-hit="25" lines-valid="28" prefix="/_Projects/github/squadron/lib/">
+            <testCase branches-hit="12" functions-hit="0" lines-hit="25" name="&lt;unnamed&gt;"/>
+        </source>
+        <source branches-hit="10" branches-valid="13" filename="_worker_cancelation_token_manager.dart" functions-hit="0" functions-valid="0" lines-hit="17" lines-valid="21" prefix="/_Projects/github/squadron/lib/">
+            <testCase branches-hit="10" functions-hit="0" lines-hit="17" name="&lt;unnamed&gt;"/>
         </source>
     </sources>
     <config branch-coverage="true" description-file="false" function-coverage="true" genhtml_hi_limit="90" genhtml_med_limit="75" legend="false" no-sort="false" no-source="false" show-details="false"/>

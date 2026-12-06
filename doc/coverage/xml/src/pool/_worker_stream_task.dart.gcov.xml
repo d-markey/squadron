@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<?xml-stylesheet type="text/xsl" href="../../jgenhtml.xsl"?><coverage branch-rate="NaN" branches-covered="0" branches-valid="0" complexity="0" date="2026-11-07" filename="_worker_stream_task.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="1.0" lines-covered="30" lines-valid="30" package="src/pool" testname="lcov.info" version="1.6">
+<?xml-stylesheet type="text/xsl" href="../../jgenhtml.xsl"?><coverage branch-rate="0.9411765" branches-covered="16" branches-valid="17" complexity="0" date="2026-12-06" filename="_worker_stream_task.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="1.0" lines-covered="29" lines-valid="29" package="src/pool" testname="lcov.info" version="1.6">
     <lines>
         <line number="1">
             <code>import 'dart:async';</code>
@@ -40,17 +40,29 @@
         <line hits="2" number="13">
             <code>  WorkerStreamTask(this._producer, PerfCounter? counter) : super(counter) {</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="3" number="14">
             <code>    _controller = ForwardStreamController&lt;T&gt;(onListen: () async {</code>
             <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="15">
             <code>      try {</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="1" number="16">
             <code>        if (canceledException != null) {</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="17">
             <code>          // the task was canceled</code>
@@ -69,6 +81,9 @@
         <line hits="1" number="21">
             <code>        if (canceledException != null || worker == null) {</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="22">
             <code>          // the task was canceled</code>
@@ -79,6 +94,9 @@
         </line>
         <line number="24">
             <code>        } else {</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="25">
             <code>          // otherwise, forward data from the worker</code>
@@ -91,172 +109,199 @@
             <code>            _controller.safeAdd,</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
         </line>
-        <line hits="1" number="28">
-            <code>            onError: (ex, st) =&gt;</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
-        </line>
-        <line hits="3" number="29">
-            <code>                _controller.safeAddError(SquadronException.from(ex, st)),</code>
+        <line hits="3" number="28">
+            <code>            onError: (ex, st) =&gt; _controller.safeAddError(ex, st),</code>
             <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
-        <line hits="2" number="30">
+        <line hits="2" number="29">
             <code>            onDone: _controller.close,</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
         </line>
-        <line number="31">
+        <line number="30">
             <code>            cancelOnError: false,</code>
         </line>
-        <line number="32">
+        <line number="31">
             <code>          ));</code>
         </line>
-        <line number="33">
+        <line number="32">
             <code>        }</code>
         </line>
-        <line number="34">
+        <line number="33">
             <code>      } catch (ex, st) {</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
-        <line hits="2" number="35">
+        <line hits="2" number="34">
             <code>        _closeWithError(SquadronException.from(ex, st));</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
         </line>
-        <line number="36">
+        <line number="35">
             <code>      }</code>
         </line>
-        <line number="37">
+        <line number="36">
             <code>    });</code>
         </line>
-        <line number="38">
+        <line number="37">
             <code>  }</code>
         </line>
-        <line number="39">
+        <line number="38">
             <code/>
         </line>
-        <line number="40">
+        <line number="39">
             <code>  final Stream&lt;T&gt; Function(W worker) _producer;</code>
         </line>
-        <line number="41">
+        <line number="40">
             <code>  final _worker = Completer&lt;W?&gt;();</code>
         </line>
-        <line number="42">
+        <line number="41">
             <code/>
         </line>
-        <line number="43">
+        <line number="42">
             <code>  late final ForwardStreamController&lt;T&gt; _controller;</code>
         </line>
-        <line number="44">
+        <line number="43">
             <code/>
         </line>
-        <line hits="1" number="45">
+        <line hits="1" number="44">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
-        <line hits="2" number="46">
+        <line hits="2" number="45">
             <code>  Stream&lt;T&gt; get stream =&gt; _controller.stream;</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
         </line>
-        <line number="47">
+        <line number="46">
             <code/>
         </line>
-        <line hits="1" number="48">
+        <line hits="1" number="47">
             <code>  void _closeWithError(SquadronException ex) {</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
-        <line hits="2" number="49">
+        <line hits="2" number="48">
             <code>    _controller.safeAddError(ex);</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
         </line>
-        <line hits="2" number="50">
+        <line hits="2" number="49">
             <code>    _controller.close();</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
         </line>
-        <line number="51">
+        <line number="50">
             <code>  }</code>
         </line>
-        <line number="52">
+        <line number="51">
             <code/>
         </line>
-        <line hits="1" number="53">
+        <line hits="1" number="52">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
-        <line number="54">
+        <line number="53">
             <code>  void cancel([String? message]) {</code>
         </line>
-        <line hits="1" number="55">
+        <line hits="1" number="54">
             <code>    super.cancel(message);</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
         </line>
-        <line hits="2" number="56">
+        <line hits="2" number="55">
             <code>    if (!_worker.isCompleted) {</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
-        <line number="57">
+        <line number="56">
             <code>      // task canceled before it got scheduled</code>
         </line>
-        <line hits="2" number="58">
+        <line hits="2" number="57">
             <code>      _worker.complete(null);</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
         </line>
-        <line number="59">
+        <line number="58">
             <code>    }</code>
         </line>
-        <line hits="2" number="60">
+        <line hits="2" number="59">
             <code>    if (_controller.subscription != null) {</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
-        <line number="61">
+        <line number="60">
             <code>      // task canceled after a listener subscribed to the stream</code>
         </line>
-        <line hits="2" number="62">
+        <line hits="2" number="61">
             <code>      _closeWithError(canceledException!);</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
         </line>
-        <line number="63">
+        <line number="62">
             <code>    }</code>
         </line>
-        <line number="64">
+        <line number="63">
             <code>  }</code>
         </line>
-        <line number="65">
+        <line number="64">
             <code/>
         </line>
-        <line hits="1" number="66">
+        <line hits="1" number="65">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
-        <line number="67">
+        <line number="66">
             <code>  Future&lt;bool&gt; execute(W worker) {</code>
         </line>
-        <line hits="1" number="68">
+        <line hits="1" number="67">
             <code>    if (canceledException == null) {</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
-        <line number="69">
+        <line number="68">
             <code>      // run with worker</code>
         </line>
-        <line hits="2" number="70">
+        <line hits="2" number="69">
             <code>      _worker.complete(worker);</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
         </line>
-        <line number="71">
+        <line number="70">
             <code>    }</code>
         </line>
-        <line hits="2" number="72">
+        <line hits="2" number="71">
             <code>    return _controller.done</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
         </line>
-        <line hits="3" number="73">
+        <line hits="3" number="72">
             <code>        .then((_) =&gt; canceledException == null)</code>
             <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
-        <line hits="1" number="74">
+        <line hits="1" number="73">
             <code>        .catchError((_) =&gt; false);</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
         </line>
-        <line number="75">
+        <line number="74">
             <code>  }</code>
         </line>
-        <line number="76">
+        <line number="75">
             <code>}</code>
         </line>
     </lines>

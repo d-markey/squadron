@@ -1,0 +1,529 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<?xml-stylesheet type="text/xsl" href="../../../jgenhtml.xsl"?><coverage branch-rate="0.6923077" branches-covered="18" branches-valid="26" complexity="0" date="2026-12-06" filename="_shared_memory_slots_base.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="0.9285714" lines-covered="39" lines-valid="42" package="src/_impl/xplat" testname="lcov.info" version="1.6">
+    <lines>
+        <line number="1">
+            <code>import '_shared_memory.dart';</code>
+        </line>
+        <line number="2">
+            <code/>
+        </line>
+        <line number="3">
+            <code>/// Read-Only view of shared memory cancellation slots (used by worker threads).</code>
+        </line>
+        <line number="4">
+            <code>abstract interface class SharedMemorySlots {</code>
+        </line>
+        <line number="5">
+            <code>  static const fallback = _SharedMemorySlotsFallback._();</code>
+        </line>
+        <line number="6">
+            <code/>
+        </line>
+        <line number="7">
+            <code>  /// Whether shared memory cancellation is supported by the runtime platform.</code>
+        </line>
+        <line number="8">
+            <code>  bool get isSupported;</code>
+        </line>
+        <line number="9">
+            <code/>
+        </line>
+        <line number="10">
+            <code>  /// Total slot capacity.</code>
+        </line>
+        <line number="11">
+            <code>  int get capacity;</code>
+        </line>
+        <line number="12">
+            <code/>
+        </line>
+        <line number="13">
+            <code>  /// Checks if the slot is flagged as canceled (`memory[slot] == -generation`).</code>
+        </line>
+        <line number="14">
+            <code>  bool isCanceled(int slot, int generation);</code>
+        </line>
+        <line number="15">
+            <code/>
+        </line>
+        <line number="16">
+            <code>  /// Reads raw memory integer value at [slot].</code>
+        </line>
+        <line number="17">
+            <code>  int getValue(int slot);</code>
+        </line>
+        <line number="18">
+            <code>}</code>
+        </line>
+        <line number="19">
+            <code/>
+        </line>
+        <line number="20">
+            <code>/// Read-Write extension of [SharedMemorySlots] (used by the main caller thread).</code>
+        </line>
+        <line number="21">
+            <code>abstract interface class ReadWriteSharedMemorySlots</code>
+        </line>
+        <line number="22">
+            <code>    implements SharedMemorySlots {</code>
+        </line>
+        <line number="23">
+            <code>  /// Allocates a slot index from the free slot pool and activates it with the next generation counter (+G).</code>
+        </line>
+        <line number="24">
+            <code>  /// Returns a slot index &gt;= 0, or -1 if no slots are available.</code>
+        </line>
+        <line number="25">
+            <code>  int allocateSlot();</code>
+        </line>
+        <line number="26">
+            <code/>
+        </line>
+        <line number="27">
+            <code>  /// Releases a slot index back to the free pool.</code>
+        </line>
+        <line number="28">
+            <code>  void releaseSlot(int slot);</code>
+        </line>
+        <line number="29">
+            <code/>
+        </line>
+        <line number="30">
+            <code>  /// Sets the cancellation flag at [slot] to canceled (`-generation`).</code>
+        </line>
+        <line number="31">
+            <code>  void setCanceled(int slot, int generation);</code>
+        </line>
+        <line number="32">
+            <code/>
+        </line>
+        <line number="33">
+            <code>  /// Serializes the shared memory handle (e.g. SAB reference or FFI pointer address).</code>
+        </line>
+        <line number="34">
+            <code>  Object? serialize();</code>
+        </line>
+        <line number="35">
+            <code/>
+        </line>
+        <line number="36">
+            <code>  /// Resets shared memory and releases caller-side resources.</code>
+        </line>
+        <line number="37">
+            <code>  void dispose();</code>
+        </line>
+        <line number="38">
+            <code>}</code>
+        </line>
+        <line number="39">
+            <code/>
+        </line>
+        <line number="40">
+            <code>/// Worker-side Read-Only implementation of [SharedMemorySlots] backed by [SharedMemory].</code>
+        </line>
+        <line number="41">
+            <code>class ReadOnlySharedMemorySlotsImpl implements SharedMemorySlots {</code>
+        </line>
+        <line hits="1" number="42">
+            <code>  ReadOnlySharedMemorySlotsImpl(this._memory);</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="43">
+            <code/>
+        </line>
+        <line number="44">
+            <code>  final SharedMemory _memory;</code>
+        </line>
+        <line number="45">
+            <code/>
+        </line>
+        <line hits="1" number="46">
+            <code>  @override</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="47">
+            <code>  bool get isSupported =&gt; _memory.isSupported;</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="48">
+            <code/>
+        </line>
+        <line hits="1" number="49">
+            <code>  @override</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="50">
+            <code>  int get capacity =&gt; _memory.capacity;</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="51">
+            <code/>
+        </line>
+        <line hits="1" number="52">
+            <code>  @override</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="53">
+            <code>  bool isCanceled(int slot, int generation) {</code>
+        </line>
+        <line hits="3" number="54">
+            <code>    if (slot &lt; 0 || slot &gt;= capacity) return false;</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="4" number="55">
+            <code>    return _memory[slot] == -generation;</code>
+            <hit count="4" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="56">
+            <code>  }</code>
+        </line>
+        <line number="57">
+            <code/>
+        </line>
+        <line hits="1" number="58">
+            <code>  @override</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="59">
+            <code>  int getValue(int slot) {</code>
+        </line>
+        <line hits="3" number="60">
+            <code>    if (slot &lt; 0 || slot &gt;= capacity) return 0;</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="2" number="61">
+            <code>    return _memory[slot];</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="62">
+            <code>  }</code>
+        </line>
+        <line number="63">
+            <code>}</code>
+        </line>
+        <line number="64">
+            <code/>
+        </line>
+        <line number="65">
+            <code>/// Main thread Read-Write implementation of [ReadWriteSharedMemorySlots] backed by [SharedMemory].</code>
+        </line>
+        <line number="66">
+            <code>class ReadWriteSharedMemorySlotsImpl extends ReadOnlySharedMemorySlotsImpl</code>
+        </line>
+        <line number="67">
+            <code>    implements ReadWriteSharedMemorySlots {</code>
+        </line>
+        <line hits="1" number="68">
+            <code>  ReadWriteSharedMemorySlotsImpl(super.memory) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="3" number="69">
+            <code>    for (var i = 0; i &lt; capacity; i++) {</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="70">
+            <code>      _memory[i] = 0;</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="2" number="71">
+            <code>      _freeSlots.add(i);</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="72">
+            <code>    }</code>
+        </line>
+        <line number="73">
+            <code>  }</code>
+        </line>
+        <line number="74">
+            <code/>
+        </line>
+        <line number="75">
+            <code>  final List&lt;int&gt; _freeSlots = [];</code>
+        </line>
+        <line number="76">
+            <code/>
+        </line>
+        <line hits="1" number="77">
+            <code>  @override</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="78">
+            <code>  int allocateSlot() {</code>
+        </line>
+        <line hits="3" number="79">
+            <code>    if (_freeSlots.isEmpty) return -1;</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="80">
+            <code>    final slot = _freeSlots.removeLast();</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="2" number="81">
+            <code>    final currentVal = _memory[slot];</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="2" number="82">
+            <code>    var gen = currentVal.abs() + 1;</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="2" number="83">
+            <code>    if (gen &lt;= 0 || gen &gt; 0x7FFFFFFF) gen = 1;</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="2" number="84">
+            <code>    _memory[slot] = gen;</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="85">
+            <code>    return slot;</code>
+        </line>
+        <line number="86">
+            <code>  }</code>
+        </line>
+        <line number="87">
+            <code/>
+        </line>
+        <line hits="1" number="88">
+            <code>  @override</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="89">
+            <code>  void releaseSlot(int slot) {</code>
+        </line>
+        <line hits="3" number="90">
+            <code>    if (slot &lt; 0 || slot &gt;= capacity) return;</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="2" number="91">
+            <code>    _freeSlots.add(slot);</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="92">
+            <code>  }</code>
+        </line>
+        <line number="93">
+            <code/>
+        </line>
+        <line hits="1" number="94">
+            <code>  @override</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="95">
+            <code>  void setCanceled(int slot, int generation) {</code>
+        </line>
+        <line hits="3" number="96">
+            <code>    if (slot &lt; 0 || slot &gt;= capacity) return;</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="3" number="97">
+            <code>    _memory.compareExchange(slot, generation, -generation);</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="98">
+            <code>  }</code>
+        </line>
+        <line number="99">
+            <code/>
+        </line>
+        <line hits="1" number="100">
+            <code>  @override</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="101">
+            <code>  Object? serialize() =&gt; _memory.serialize();</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="102">
+            <code/>
+        </line>
+        <line hits="1" number="103">
+            <code>  @override</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="104">
+            <code>  void dispose() {</code>
+        </line>
+        <line hits="2" number="105">
+            <code>    _freeSlots.clear();</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="2" number="106">
+            <code>    _memory.dispose();</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="107">
+            <code>  }</code>
+        </line>
+        <line number="108">
+            <code>}</code>
+        </line>
+        <line number="109">
+            <code/>
+        </line>
+        <line number="110">
+            <code>/// Fallback / Unsupported implementation of [ReadWriteSharedMemorySlots].</code>
+        </line>
+        <line number="111">
+            <code>class _SharedMemorySlotsFallback implements ReadWriteSharedMemorySlots {</code>
+        </line>
+        <line hits="1" number="112">
+            <code>  const _SharedMemorySlotsFallback._();</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="113">
+            <code/>
+        </line>
+        <line number="114">
+            <code>  @override</code>
+        </line>
+        <line number="115">
+            <code>  final bool isSupported = false;</code>
+        </line>
+        <line number="116">
+            <code/>
+        </line>
+        <line number="117">
+            <code>  @override</code>
+        </line>
+        <line number="118">
+            <code>  final int capacity = 0;</code>
+        </line>
+        <line number="119">
+            <code/>
+        </line>
+        <line hits="1" number="120">
+            <code>  @override</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="1" number="121">
+            <code>  int allocateSlot() =&gt; -1;</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="122">
+            <code/>
+        </line>
+        <line hits="0" number="123">
+            <code>  @override</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="124">
+            <code>  void releaseSlot(int slot) {}</code>
+        </line>
+        <line number="125">
+            <code/>
+        </line>
+        <line hits="1" number="126">
+            <code>  @override</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="127">
+            <code>  void setCanceled(int slot, int generation) {}</code>
+        </line>
+        <line number="128">
+            <code/>
+        </line>
+        <line hits="1" number="129">
+            <code>  @override</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="130">
+            <code>  bool isCanceled(int slot, int generation) =&gt; false;</code>
+        </line>
+        <line number="131">
+            <code/>
+        </line>
+        <line hits="0" number="132">
+            <code>  @override</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="133">
+            <code>  int getValue(int slot) =&gt; 0;</code>
+        </line>
+        <line number="134">
+            <code/>
+        </line>
+        <line hits="1" number="135">
+            <code>  @override</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="136">
+            <code>  Object? serialize() =&gt; null;</code>
+        </line>
+        <line number="137">
+            <code/>
+        </line>
+        <line hits="0" number="138">
+            <code>  @override</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="139">
+            <code>  void dispose() {}</code>
+        </line>
+        <line number="140">
+            <code>}</code>
+        </line>
+    </lines>
+    <config branch-coverage="true" description-file="false" function-coverage="true" genhtml_hi_limit="90" genhtml_med_limit="75" legend="false" no-sort="false" no-source="false" show-details="false"/>
+    <base href="../../../"/>
+    <base href="../../../"/>
+</coverage>

@@ -1,0 +1,607 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<?xml-stylesheet type="text/xsl" href="../../../../jgenhtml.xsl"?><coverage branch-rate="0.03125" branches-covered="1" branches-valid="32" complexity="0" date="2026-12-06" filename="_channel.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="0.016949153" lines-covered="1" lines-valid="59" package="src/_impl/native/ipc" testname="lcov.info" version="1.6">
+    <lines>
+        <line number="1">
+            <code>import 'dart:async';</code>
+        </line>
+        <line number="2">
+            <code>import 'dart:convert';</code>
+        </line>
+        <line number="3">
+            <code>import 'dart:io';</code>
+        </line>
+        <line number="4">
+            <code/>
+        </line>
+        <line number="5">
+            <code>import 'package:logger/web.dart';</code>
+        </line>
+        <line number="6">
+            <code>import 'package:meta/meta.dart';</code>
+        </line>
+        <line number="7">
+            <code/>
+        </line>
+        <line number="8">
+            <code>import '../../../build_options.dart';</code>
+        </line>
+        <line number="9">
+            <code>import '../../../channel.dart';</code>
+        </line>
+        <line number="10">
+            <code>import '../../../exceptions/exception_manager.dart';</code>
+        </line>
+        <line number="11">
+            <code>import '../../../exceptions/squadron_error.dart';</code>
+        </line>
+        <line number="12">
+            <code>import '../../../exceptions/squadron_exception.dart';</code>
+        </line>
+        <line number="13">
+            <code>import '../../../exceptions/task_terminated_exception.dart';</code>
+        </line>
+        <line number="14">
+            <code>import '../../../exceptions/worker_exception.dart';</code>
+        </line>
+        <line number="15">
+            <code>import '../../../tokens/_squadron_cancelation_token.dart';</code>
+        </line>
+        <line number="16">
+            <code>import '../../../transport/channel_multiplexer.dart';</code>
+        </line>
+        <line number="17">
+            <code>import '../../../transport/stream_transport.dart';</code>
+        </line>
+        <line number="18">
+            <code>import '../../../typedefs.dart';</code>
+        </line>
+        <line number="19">
+            <code>import '../../../worker/worker_message.dart';</code>
+        </line>
+        <line number="20">
+            <code>import '../../../worker/worker_request.dart';</code>
+        </line>
+        <line number="21">
+            <code>import '../../../worker/worker_response.dart';</code>
+        </line>
+        <line number="22">
+            <code>import '_typedefs.dart';</code>
+        </line>
+        <line number="23">
+            <code>import 'entry_point.dart';</code>
+        </line>
+        <line number="24">
+            <code/>
+        </line>
+        <line number="25">
+            <code>part '_channel_impl.dart';</code>
+        </line>
+        <line number="26">
+            <code/>
+        </line>
+        <line number="27">
+            <code>/// Spawns a child process worker using the [entryPoint] (interpreted as executable path)</code>
+        </line>
+        <line number="28">
+            <code>/// and initializes communication over `stdin`/`stdout`.</code>
+        </line>
+        <line hits="0" number="29">
+            <code>Future&lt;Channel&gt; openChannel(</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="30">
+            <code>  IpcEntryPoint entryPoint,</code>
+        </line>
+        <line number="31">
+            <code>  ExceptionManager exceptionManager,</code>
+        </line>
+        <line number="32">
+            <code>  Logger? logger,</code>
+        </line>
+        <line number="33">
+            <code>  List startArguments,</code>
+        </line>
+        <line number="34">
+            <code>  IpcPlatformThreadHook? hook, [</code>
+        </line>
+        <line number="35">
+            <code>  Object? sharedMemoryHandle,</code>
+        </line>
+        <line number="36">
+            <code>]) async {</code>
+        </line>
+        <line number="37">
+            <code>  if (!BuildOptions.withInternalLogging) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="38">
+            <code>    logger = null;</code>
+        </line>
+        <line number="39">
+            <code>  }</code>
+        </line>
+        <line number="40">
+            <code/>
+        </line>
+        <line hits="0" number="41">
+            <code>  final (executable, args) = _resolveEntryPoint(entryPoint.process);</code>
+        </line>
+        <line hits="0" number="42">
+            <code>  final process = await Process.start(executable, args);</code>
+        </line>
+        <line number="43">
+            <code/>
+        </line>
+        <line number="44">
+            <code>  try {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="45">
+            <code>    process.stderr</code>
+        </line>
+        <line hits="0" number="46">
+            <code>        .transform(utf8.decoder)</code>
+        </line>
+        <line hits="0" number="47">
+            <code>        .transform(const LineSplitter())</code>
+        </line>
+        <line hits="0" number="48">
+            <code>        .listen((line) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="49">
+            <code>      logger?.e('[Sidecar ${process.pid}] [stderr] $line');</code>
+        </line>
+        <line number="50">
+            <code>    });</code>
+        </line>
+        <line number="51">
+            <code/>
+        </line>
+        <line hits="0" number="52">
+            <code>    process.exitCode.then((code) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="53">
+            <code>      logger?.i(</code>
+        </line>
+        <line hits="0" number="54">
+            <code>          '[Sidecar ${process.pid}] Worker process exited with exit code: $code');</code>
+        </line>
+        <line number="55">
+            <code>    });</code>
+        </line>
+        <line number="56">
+            <code/>
+        </line>
+        <line number="57">
+            <code>    final transport =</code>
+        </line>
+        <line hits="0" number="58">
+            <code>        StreamTransport(input: process.stdout, output: process.stdin);</code>
+        </line>
+        <line hits="0" number="59">
+            <code>    final channel = IpcChannel(transport, process, logger, exceptionManager);</code>
+        </line>
+        <line number="60">
+            <code/>
+        </line>
+        <line hits="0" number="61">
+            <code>    final startCompleter = Completer&lt;WorkerResponse&gt;();</code>
+        </line>
+        <line hits="0" number="62">
+            <code>    channel._pendingRequests[0] = startCompleter;</code>
+        </line>
+        <line hits="0" number="63">
+            <code>    channel._postRequest(</code>
+        </line>
+        <line hits="0" number="64">
+            <code>        0, WorkerRequest.start(null, startArguments, sharedMemoryHandle));</code>
+        </line>
+        <line number="65">
+            <code/>
+        </line>
+        <line hits="0" number="66">
+            <code>    final startResponse = await startCompleter.future;</code>
+        </line>
+        <line hits="0" number="67">
+            <code>    if (startResponse.error != null) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="68">
+            <code>      throw startResponse.error!;</code>
+        </line>
+        <line number="69">
+            <code>    }</code>
+        </line>
+        <line number="70">
+            <code/>
+        </line>
+        <line number="71">
+            <code>    if (hook != null) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="72">
+            <code>      final res = hook.call(process);</code>
+        </line>
+        <line hits="0" number="73">
+            <code>      if (res is Future) await res;</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="74">
+            <code>    }</code>
+        </line>
+        <line number="75">
+            <code/>
+        </line>
+        <line hits="0" number="76">
+            <code>    logger?.t('Created Process [${process.pid}]');</code>
+        </line>
+        <line number="77">
+            <code>    return channel;</code>
+        </line>
+        <line number="78">
+            <code>  } catch (ex) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="79">
+            <code>    logger?.e(() =&gt; 'Connection to process failed: $ex');</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="80">
+            <code>    process.kill();</code>
+        </line>
+        <line number="81">
+            <code>    rethrow;</code>
+        </line>
+        <line number="82">
+            <code>  }</code>
+        </line>
+        <line number="83">
+            <code>}</code>
+        </line>
+        <line number="84">
+            <code/>
+        </line>
+        <line hits="0" number="85">
+            <code>@internal</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="86">
+            <code>int getActiveConnections(Channel channel) =&gt; 0;</code>
+        </line>
+        <line number="87">
+            <code/>
+        </line>
+        <line hits="0" number="88">
+            <code>@internal</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="89">
+            <code>void terminateChannel(Channel channel, TaskTerminatedException ex) {</code>
+        </line>
+        <line hits="0" number="90">
+            <code>  channel.close();</code>
+        </line>
+        <line number="91">
+            <code>}</code>
+        </line>
+        <line number="92">
+            <code/>
+        </line>
+        <line number="93">
+            <code>/// Resolves an [IpcEntryPoint.process] value to `(executable, args)` ready</code>
+        </line>
+        <line number="94">
+            <code>/// for [Process.start].</code>
+        </line>
+        <line number="95">
+            <code>///</code>
+        </line>
+        <line number="96">
+            <code>/// When [process] is a `.dart` script the resolution order is:</code>
+        </line>
+        <line number="97">
+            <code>///  1. Compiled binary sibling (`stem[.exe]`) at the exact dart-file location.</code>
+        </line>
+        <line number="98">
+            <code>///  2. Compiled binary found by BFS descent in subdirectories.</code>
+        </line>
+        <line number="99">
+            <code>///  3. `.dart` source at the exact location            â†’ `dart &lt;path&gt;`.</code>
+        </line>
+        <line number="100">
+            <code>///  4. `.dart` source found by BFS descent             â†’ `dart &lt;resolved&gt;`.</code>
+        </line>
+        <line number="101">
+            <code>///  5. Nothing found â†’ `dart &lt;original&gt;` (let `dart` produce the error).</code>
+        </line>
+        <line number="102">
+            <code>///</code>
+        </line>
+        <line number="103">
+            <code>/// For any other [process] value: use it as-is, or find it by BFS if it does</code>
+        </line>
+        <line number="104">
+            <code>/// not exist at the given path.</code>
+        </line>
+        <line hits="0" number="105">
+            <code>(String, List&lt;String&gt;) _resolveEntryPoint(String process) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="106">
+            <code>  if (process.endsWith('.dart')) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="107">
+            <code>    final dartFile = File(process);</code>
+        </line>
+        <line hits="0" number="108">
+            <code>    final dartFilename = dartFile.uri.pathSegments.last;</code>
+        </line>
+        <line hits="0" number="109">
+            <code>    final dartDir = dartFile.parent;</code>
+        </line>
+        <line number="110">
+            <code/>
+        </line>
+        <line number="111">
+            <code>    // Derive the compiled binary stem: "base_name.vm.g.dart" --&gt; "base_name".</code>
+        </line>
+        <line hits="0" number="112">
+            <code>    final stem = dartFilename.split('.').first;</code>
+        </line>
+        <line number="113">
+            <code/>
+        </line>
+        <line number="114">
+            <code>    // Platform-specific binary candidates, in preference order.</code>
+        </line>
+        <line number="115">
+            <code>    // Windows: "base_name.exe" then "base_name.vm.g.dart.exe" (full name + .exe).</code>
+        </line>
+        <line number="116">
+            <code>    // Other:   "base_name" (no extension).</code>
+        </line>
+        <line number="117">
+            <code>    final binaryCandidates =</code>
+        </line>
+        <line hits="0" number="118">
+            <code>        Platform.isWindows ? ['$stem.exe', '$dartFilename.exe'] : [stem];</code>
+        </line>
+        <line number="119">
+            <code/>
+        </line>
+        <line number="120">
+            <code>    // 1 &amp; 2: look for a compiled binary.</code>
+        </line>
+        <line number="121">
+            <code>    String? resolvedBinary;</code>
+        </line>
+        <line hits="0" number="122">
+            <code>    for (final candidate in binaryCandidates) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="123">
+            <code>      // Uri.resolve replaces the last path segment --&gt; sibling file.</code>
+        </line>
+        <line hits="0" number="124">
+            <code>      final sibling = File.fromUri(dartFile.uri.resolve(candidate));</code>
+        </line>
+        <line hits="0" number="125">
+            <code>      if (sibling.existsSync()) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="126">
+            <code>        resolvedBinary = sibling.path;</code>
+        </line>
+        <line number="127">
+            <code>        break;</code>
+        </line>
+        <line number="128">
+            <code>      }</code>
+        </line>
+        <line number="129">
+            <code>    }</code>
+        </line>
+        <line hits="0" number="130">
+            <code>    resolvedBinary ??= _findBinary(dartDir, binaryCandidates);</code>
+        </line>
+        <line number="131">
+            <code/>
+        </line>
+        <line number="132">
+            <code>    if (resolvedBinary != null) return (resolvedBinary, const []);</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="133">
+            <code/>
+        </line>
+        <line number="134">
+            <code>    // 3 &amp; 4: fall back to running the .dart source with `dart`.</code>
+        </line>
+        <line hits="0" number="135">
+            <code>    if (dartFile.existsSync()) return ('dart', ['run', process]);</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="136">
+            <code/>
+        </line>
+        <line hits="0" number="137">
+            <code>    final resolvedDart = _bfsFind(dartDir, dartFilename);</code>
+        </line>
+        <line number="138">
+            <code>    return (</code>
+        </line>
+        <line number="139">
+            <code>      'dart',</code>
+        </line>
+        <line hits="0" number="140">
+            <code>      ['run', resolvedDart ?? process]</code>
+        </line>
+        <line number="141">
+            <code>    ); // 5: let `dart` error out</code>
+        </line>
+        <line number="142">
+            <code>  } else {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="143">
+            <code>    // Non-.dart process: use as-is or locate via BFS.</code>
+        </line>
+        <line hits="0" number="144">
+            <code>    if (File(process).existsSync()) return (process, const []);</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="145">
+            <code/>
+        </line>
+        <line hits="0" number="146">
+            <code>    final file = File(process);</code>
+        </line>
+        <line hits="0" number="147">
+            <code>    final resolved = _bfsFind(file.parent, file.uri.pathSegments.last);</code>
+        </line>
+        <line number="148">
+            <code>    return (resolved ?? process, const []);</code>
+        </line>
+        <line number="149">
+            <code>  }</code>
+        </line>
+        <line number="150">
+            <code>}</code>
+        </line>
+        <line number="151">
+            <code/>
+        </line>
+        <line number="152">
+            <code>/// BFS from [dir] for a file whose basename equals [filename].</code>
+        </line>
+        <line number="153">
+            <code>/// Returns the file path when found, or `null`.</code>
+        </line>
+        <line hits="0" number="154">
+            <code>String? _bfsFind(Directory dir, String filename) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="155">
+            <code>  final queue = &lt;Directory&gt;[dir];</code>
+        </line>
+        <line hits="0" number="156">
+            <code>  while (queue.isNotEmpty) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="157">
+            <code>    final current = queue.removeAt(0);</code>
+        </line>
+        <line number="158">
+            <code>    try {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="159">
+            <code>      for (final entry in current.listSync()) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="160">
+            <code>        if (entry is File) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="161">
+            <code>          if (entry.uri.pathSegments.last == filename) return entry.path;</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="162">
+            <code>        } else if (entry is Directory) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="163">
+            <code>          queue.add(entry);</code>
+        </line>
+        <line number="164">
+            <code>        }</code>
+        </line>
+        <line number="165">
+            <code>      }</code>
+        </line>
+        <line number="166">
+            <code>    } catch (_) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="167">
+            <code>      // Skip directories we cannot read.</code>
+        </line>
+        <line number="168">
+            <code>    }</code>
+        </line>
+        <line number="169">
+            <code>  }</code>
+        </line>
+        <line number="170">
+            <code>  return null;</code>
+        </line>
+        <line number="171">
+            <code>}</code>
+        </line>
+        <line number="172">
+            <code/>
+        </line>
+        <line number="173">
+            <code>/// Returns the path of the first candidate (by priority order) found via BFS</code>
+        </line>
+        <line number="174">
+            <code>/// from [dir], or `null` if none is found.</code>
+        </line>
+        <line hits="0" number="175">
+            <code>String? _findBinary(Directory dir, List&lt;String&gt; candidates) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="176">
+            <code>  for (final candidate in candidates) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="177">
+            <code>    final result = _bfsFind(dir, candidate);</code>
+        </line>
+        <line number="178">
+            <code>    if (result != null) return result;</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="179">
+            <code>  }</code>
+        </line>
+        <line number="180">
+            <code>  return null;</code>
+        </line>
+        <line number="181">
+            <code>}</code>
+        </line>
+        <line number="182">
+            <code/>
+        </line>
+        <line hits="1" number="183">
+            <code>Channel? deserialize(</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="184">
+            <code>  IpcPlatformChannel? channelInfo, [</code>
+        </line>
+        <line number="185">
+            <code>  Logger? logger,</code>
+        </line>
+        <line number="186">
+            <code>  ExceptionManager? exceptionManager,</code>
+        </line>
+        <line number="187">
+            <code>]) =&gt;</code>
+        </line>
+        <line number="188">
+            <code>    null;</code>
+        </line>
+    </lines>
+    <config branch-coverage="true" description-file="false" function-coverage="true" genhtml_hi_limit="90" genhtml_med_limit="75" legend="false" no-sort="false" no-source="false" show-details="false"/>
+    <base href="../../../../"/>
+    <base href="../../../../"/>
+</coverage>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<?xml-stylesheet type="text/xsl" href="../../jgenhtml.xsl"?><coverage branch-rate="NaN" branches-covered="0" branches-valid="0" complexity="0" date="2026-11-07" filename="worker.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="0.8064516" lines-covered="75" lines-valid="93" package="src/worker" testname="lcov.info" version="1.6">
+<?xml-stylesheet type="text/xsl" href="../../jgenhtml.xsl"?><coverage branch-rate="0.8181818" branches-covered="36" branches-valid="44" complexity="0" date="2026-12-06" filename="worker.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="0.864" lines-covered="108" lines-valid="125" package="src/worker" testname="lcov.info" version="1.6">
     <lines>
         <line number="1">
             <code>import 'dart:async';</code>
@@ -14,551 +14,602 @@
             <code>import 'package:logger/web.dart';</code>
         </line>
         <line number="5">
-            <code>import 'package:using/using.dart';</code>
+            <code>import 'package:synchronize/synchronize.dart';</code>
         </line>
         <line number="6">
-            <code/>
+            <code>import 'package:using/using.dart';</code>
         </line>
         <line number="7">
-            <code>import '../_impl/xplat/_forward_completer.dart';</code>
+            <code/>
         </line>
         <line number="8">
-            <code>import '../_impl/xplat/_forward_stream_controller.dart';</code>
+            <code>import '../_impl/xplat/_forward_completer.dart';</code>
         </line>
         <line number="9">
-            <code>import '../channel.dart';</code>
+            <code>import '../_impl/xplat/_forward_stream_controller.dart';</code>
         </line>
         <line number="10">
-            <code>import '../exceptions/exception_manager.dart';</code>
+            <code>import '../channel.dart';</code>
         </line>
         <line number="11">
-            <code>import '../exceptions/squadron_exception.dart';</code>
+            <code>import '../exceptions/exception_manager.dart';</code>
         </line>
         <line number="12">
-            <code>import '../exceptions/task_terminated_exception.dart';</code>
+            <code>import '../exceptions/squadron_exception.dart';</code>
         </line>
         <line number="13">
-            <code>import '../exceptions/worker_exception.dart';</code>
+            <code>import '../exceptions/task_terminated_exception.dart';</code>
         </line>
         <line number="14">
-            <code>import '../invoker.dart';</code>
+            <code>import '../exceptions/worker_exception.dart';</code>
         </line>
         <line number="15">
-            <code>import '../iworker.dart';</code>
+            <code>import '../invoker.dart';</code>
         </line>
         <line number="16">
-            <code>import '../stats/worker_stat.dart';</code>
+            <code>import '../iworker.dart';</code>
         </line>
         <line number="17">
-            <code>import '../tokens/_squadron_cancelation_token.dart';</code>
+            <code>import '../stats/worker_stat.dart';</code>
         </line>
         <line number="18">
-            <code>import '../typedefs.dart';</code>
+            <code>import '../tokens/_squadron_cancelation_token_manager.dart';</code>
         </line>
         <line number="19">
-            <code>import '../worker/worker_request.dart';</code>
+            <code>import '../tokens/cancelation_token_manager.dart';</code>
         </line>
         <line number="20">
-            <code>import '../worker_service.dart';</code>
+            <code>import '../typedefs.dart';</code>
         </line>
         <line number="21">
-            <code/>
+            <code>import '../worker/worker_request.dart';</code>
         </line>
         <line number="22">
-            <code>part 'worker.stats.dart';</code>
+            <code>import '../worker_service.dart';</code>
         </line>
         <line number="23">
-            <code/>
+            <code>import 'entry_point.dart';</code>
         </line>
         <line number="24">
-            <code>/// Base worker class.</code>
-        </line>
-        <line number="25">
-            <code>///</code>
-        </line>
-        <line number="26">
-            <code>/// This base class takes care of creating the [Channel] and firing up the</code>
-        </line>
-        <line number="27">
-            <code>/// worker. Typically, derived classes should add proxy methods sending</code>
-        </line>
-        <line number="28">
-            <code>/// [WorkerRequest]s to the worker.</code>
-        </line>
-        <line number="29">
-            <code>abstract class Worker</code>
-        </line>
-        <line number="30">
-            <code>    with Releasable</code>
-        </line>
-        <line number="31">
-            <code>    implements WorkerService, IWorker, Invoker {</code>
-        </line>
-        <line number="32">
-            <code>  /// Creates a [Worker] with the specified entrypoint.</code>
-        </line>
-        <line hits="1" number="33">
-            <code>  Worker(this._entryPoint,</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
-        </line>
-        <line number="34">
-            <code>      {PlatformThreadHook? threadHook, ExceptionManager? exceptionManager})</code>
-        </line>
-        <line number="35">
-            <code>      : _threadHook = threadHook,</code>
-        </line>
-        <line hits="1" number="36">
-            <code>        exceptionManager = exceptionManager ?? ExceptionManager() {</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
-        </line>
-        <line hits="2" number="37">
-            <code>    _stats = _Stats(this);</code>
-            <hit count="2" name="&lt;unnamed&gt;"/>
-        </line>
-        <line number="38">
-            <code>  }</code>
-        </line>
-        <line number="39">
             <code/>
         </line>
-        <line hits="1" number="40">
-            <code>  @override</code>
+        <line number="25">
+            <code>part 'worker.stats.dart';</code>
+        </line>
+        <line number="26">
+            <code/>
+        </line>
+        <line number="27">
+            <code>/// Base worker class.</code>
+        </line>
+        <line number="28">
+            <code>///</code>
+        </line>
+        <line number="29">
+            <code>/// This base class takes care of creating the [Channel] and firing up the</code>
+        </line>
+        <line number="30">
+            <code>/// worker. Typically, derived classes should add proxy methods sending</code>
+        </line>
+        <line number="31">
+            <code>/// [WorkerRequest]s to the worker.</code>
+        </line>
+        <line number="32">
+            <code>abstract class Worker</code>
+        </line>
+        <line number="33">
+            <code>    with Releasable</code>
+        </line>
+        <line number="34">
+            <code>    implements WorkerService, IWorker, Invoker {</code>
+        </line>
+        <line number="35">
+            <code>  /// Creates a [Worker] with the specified entrypoint.</code>
+        </line>
+        <line hits="1" number="36">
+            <code>  Worker(</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="37">
+            <code>    this._entryPoint, {</code>
+        </line>
+        <line number="38">
+            <code>    PlatformThreadHook? threadHook,</code>
+        </line>
+        <line number="39">
+            <code>    ExceptionManager? exceptionManager,</code>
+        </line>
+        <line number="40">
+            <code>    int? maxParallel,</code>
         </line>
         <line number="41">
-            <code>  void release() {</code>
+            <code>    CancelationTokenManager? cancelationTokenManager,</code>
         </line>
-        <line hits="1" number="42">
-            <code>    stop();</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
+        <line number="42">
+            <code>  })  : _threadHook = threadHook,</code>
         </line>
         <line hits="1" number="43">
-            <code>    super.release();</code>
+            <code>        exceptionManager = exceptionManager ?? ExceptionManager(),</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
         </line>
         <line number="44">
-            <code>  }</code>
+            <code>        _cancelationTokenManager =</code>
         </line>
         <line number="45">
-            <code/>
+            <code>            (cancelationTokenManager as SquadronCancelationTokenManager?) ??</code>
         </line>
-        <line number="46">
-            <code>  /// The [Worker]'s entry point; typically, a top-level function in native</code>
+        <line hits="1" number="46">
+            <code>                SquadronCancelationTokenManager(</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
         </line>
-        <line number="47">
-            <code>  /// world or the Uri to a JavaScript file in browser world.</code>
+        <line hits="0" number="47">
+            <code>                    maxParallel: (maxParallel != null &amp;&amp; maxParallel &gt;= 1)</code>
         </line>
         <line number="48">
-            <code>  final EntryPoint _entryPoint;</code>
+            <code>                        ? maxParallel</code>
         </line>
         <line number="49">
-            <code/>
+            <code>                        : 50) {</code>
         </line>
-        <line number="50">
-            <code>  @override</code>
+        <line hits="3" number="50">
+            <code>    _semaphore = Semaphore(this.maxParallel, maxCount: maxParallel);</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
         </line>
-        <line number="51">
-            <code>  Logger? channelLogger;</code>
+        <line hits="2" number="51">
+            <code>    _stats = _Stats(this);</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
         </line>
         <line number="52">
-            <code/>
+            <code>  }</code>
         </line>
         <line number="53">
-            <code>  @override</code>
+            <code/>
         </line>
-        <line number="54">
-            <code>  final ExceptionManager exceptionManager;</code>
+        <line hits="1" number="54">
+            <code>  @override</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="55">
-            <code/>
+            <code>  void release() {</code>
         </line>
-        <line number="56">
-            <code>  final PlatformThreadHook? _threadHook;</code>
+        <line hits="1" number="56">
+            <code>    stop();</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
         </line>
-        <line number="57">
-            <code/>
+        <line hits="1" number="57">
+            <code>    super.release();</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
         </line>
         <line number="58">
-            <code>  /// The [Worker]'s start arguments.</code>
+            <code>  }</code>
         </line>
         <line number="59">
-            <code>  List? getStartArgs();</code>
+            <code/>
         </line>
         <line number="60">
-            <code/>
+            <code>  /// The [Worker]'s entry point; typically, a top-level function in native</code>
         </line>
         <line number="61">
-            <code>  late final _Stats _stats;</code>
+            <code>  /// world or the Uri to a JavaScript file in browser world.</code>
         </line>
         <line number="62">
-            <code/>
+            <code>  final EntryPoint _entryPoint;</code>
         </line>
-        <line hits="3" number="63">
-            <code>  bool get isStopped =&gt; _stats.isStopped;</code>
-            <hit count="3" name="&lt;unnamed&gt;"/>
+        <line number="63">
+            <code/>
         </line>
         <line number="64">
-            <code/>
+            <code>  @override</code>
         </line>
         <line number="65">
-            <code>  /// [Worker] statistics.</code>
+            <code>  Logger? channelLogger;</code>
         </line>
-        <line hits="3" number="66">
-            <code>  WorkerStat getStats() =&gt; _stats.snapshot;</code>
-            <hit count="3" name="&lt;unnamed&gt;"/>
-        </line>
-        <line number="67">
+        <line number="66">
             <code/>
         </line>
+        <line number="67">
+            <code>  @override</code>
+        </line>
         <line number="68">
-            <code>  /// Returns true if the [Worker] is connected i.e., it has a valid [Channel].</code>
+            <code>  final ExceptionManager exceptionManager;</code>
         </line>
         <line number="69">
-            <code>  /// Returns false otherwise.</code>
+            <code/>
         </line>
-        <line hits="2" number="70">
-            <code>  bool get isConnected =&gt; _channel != null;</code>
-            <hit count="2" name="&lt;unnamed&gt;"/>
+        <line number="70">
+            <code>  final PlatformThreadHook? _threadHook;</code>
         </line>
         <line number="71">
             <code/>
         </line>
         <line number="72">
-            <code>  /// Shared [Channel] that can be used to communicate with the worker.</code>
+            <code>  late final Semaphore _semaphore;</code>
         </line>
-        <line hits="3" number="73">
-            <code>  Channel? getSharedChannel() =&gt; _channel?.share();</code>
-            <hit count="3" name="&lt;unnamed&gt;"/>
+        <line number="73">
+            <code/>
         </line>
         <line number="74">
-            <code/>
+            <code>  /// Maximum parallel tasks on this worker.</code>
         </line>
-        <line number="75">
-            <code>  Channel? _channel;</code>
+        <line hits="3" number="75">
+            <code>  int get maxParallel =&gt; _cancelationTokenManager.maxParallel;</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="76">
-            <code>  Future&lt;Channel&gt;? _openChannel;</code>
-        </line>
-        <line number="77">
             <code/>
         </line>
-        <line number="78">
-            <code>  /// Sends a workload to the worker.</code>
+        <line number="77">
+            <code>  /// Token manager for this worker (readonly).</code>
         </line>
-        <line hits="1" number="79">
-            <code>  @override</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
+        <line number="78">
+            <code>  final SquadronCancelationTokenManager _cancelationTokenManager;</code>
+        </line>
+        <line number="79">
+            <code/>
         </line>
         <line number="80">
-            <code>  Future&lt;dynamic&gt; send(</code>
+            <code>  /// The [Worker]'s start arguments.</code>
         </line>
         <line number="81">
-            <code>    int command, {</code>
+            <code>  List? getStartArgs();</code>
         </line>
         <line number="82">
-            <code>    List args = const [],</code>
+            <code/>
         </line>
         <line number="83">
-            <code>    CancelationToken? token,</code>
+            <code>  late final _Stats _stats;</code>
         </line>
         <line number="84">
-            <code>    bool inspectRequest = false,</code>
+            <code/>
         </line>
-        <line number="85">
-            <code>    bool inspectResponse = false,</code>
+        <line hits="3" number="85">
+            <code>  bool get isStopped =&gt; _stats.isStopped;</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="86">
+            <code/>
+        </line>
+        <line number="87">
+            <code>  /// [Worker] statistics.</code>
+        </line>
+        <line hits="3" number="88">
+            <code>  WorkerStat getStats() =&gt; _stats.snapshot;</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="89">
+            <code/>
+        </line>
+        <line number="90">
+            <code>  /// Returns true if the [Worker] is connected i.e., it has a valid [Channel].</code>
+        </line>
+        <line number="91">
+            <code>  /// Returns false otherwise.</code>
+        </line>
+        <line hits="2" number="92">
+            <code>  bool get isConnected =&gt; _channel != null;</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="93">
+            <code/>
+        </line>
+        <line number="94">
+            <code>  /// Shared [Channel] that can be used to communicate with the worker.</code>
+        </line>
+        <line hits="3" number="95">
+            <code>  Channel? getSharedChannel() =&gt; _channel?.share();</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="96">
+            <code/>
+        </line>
+        <line number="97">
+            <code>  Channel? _channel;</code>
+        </line>
+        <line number="98">
+            <code>  Future&lt;Channel&gt;? _openChannel;</code>
+        </line>
+        <line number="99">
+            <code/>
+        </line>
+        <line number="100">
+            <code>  /// Sends a workload to the worker.</code>
+        </line>
+        <line hits="1" number="101">
+            <code>  @override</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="102">
+            <code>  Future&lt;dynamic&gt; send(</code>
+        </line>
+        <line number="103">
+            <code>    int command, {</code>
+        </line>
+        <line number="104">
+            <code>    List args = const [],</code>
+        </line>
+        <line number="105">
+            <code>    CancelationToken? token,</code>
+        </line>
+        <line number="106">
+            <code>    bool inspectRequest = false,</code>
+        </line>
+        <line number="107">
+            <code>    bool inspectResponse = false,</code>
+        </line>
+        <line number="108">
             <code>  }) {</code>
         </line>
-        <line hits="0" number="87">
+        <line hits="1" number="109">
             <code>    token?.throwIfCanceled();</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
         </line>
-        <line hits="1" number="88">
+        <line hits="1" number="110">
             <code>    final channel = _channel;</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
         </line>
-        <line number="89">
+        <line number="111">
             <code>    return (channel != null &amp;&amp; token == null)</code>
         </line>
-        <line hits="1" number="90">
+        <line hits="1" number="112">
             <code>        ? _sendUncancelable(channel, command,</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
         </line>
-        <line number="91">
+        <line number="113">
             <code>            args: args,</code>
         </line>
-        <line number="92">
+        <line number="114">
             <code>            inspectRequest: inspectRequest,</code>
         </line>
-        <line number="93">
+        <line number="115">
             <code>            inspectResponse: inspectResponse)</code>
         </line>
-        <line hits="1" number="94">
+        <line hits="1" number="116">
             <code>        : _sendAsync(command,</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
         </line>
-        <line number="95">
+        <line number="117">
             <code>            args: args,</code>
         </line>
-        <line number="96">
+        <line number="118">
             <code>            token: token,</code>
         </line>
-        <line number="97">
+        <line number="119">
             <code>            inspectRequest: inspectRequest,</code>
         </line>
-        <line number="98">
+        <line number="120">
             <code>            inspectResponse: inspectResponse);</code>
         </line>
-        <line number="99">
+        <line number="121">
             <code>  }</code>
         </line>
-        <line number="100">
+        <line number="122">
             <code/>
         </line>
-        <line hits="1" number="101">
+        <line hits="1" number="123">
             <code>  Future&lt;dynamic&gt; _sendAsync(</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
-        <line number="102">
+        <line number="124">
             <code>    int command, {</code>
         </line>
-        <line number="103">
+        <line number="125">
             <code>    List args = const [],</code>
         </line>
-        <line number="104">
+        <line number="126">
             <code>    CancelationToken? token,</code>
         </line>
-        <line number="105">
+        <line number="127">
             <code>    bool inspectRequest = false,</code>
         </line>
-        <line number="106">
+        <line number="128">
             <code>    bool inspectResponse = false,</code>
         </line>
-        <line number="107">
+        <line number="129">
             <code>  }) async {</code>
         </line>
-        <line number="108">
+        <line number="130">
             <code>    // start the worker and get the channel</code>
         </line>
-        <line hits="1" number="109">
+        <line hits="1" number="131">
             <code>    final channel = await start();</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
         </line>
-        <line number="110">
+        <line number="132">
             <code/>
         </line>
-        <line number="111">
+        <line number="133">
             <code>    if (token == null) {</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
-        <line hits="1" number="112">
+        <line hits="1" number="134">
             <code>      return _sendUncancelable(channel, command,</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
         </line>
-        <line number="113">
+        <line number="135">
             <code>          args: args,</code>
         </line>
-        <line number="114">
+        <line number="136">
             <code>          inspectRequest: inspectRequest,</code>
         </line>
-        <line number="115">
+        <line number="137">
             <code>          inspectResponse: inspectResponse);</code>
         </line>
-        <line number="116">
-            <code>    }</code>
-        </line>
-        <line number="117">
-            <code/>
-        </line>
-        <line hits="0" number="118">
-            <code>    final completer = ForwardCompleter();</code>
-        </line>
-        <line number="119">
-            <code/>
-        </line>
-        <line hits="0" number="120">
-            <code>    final squadronToken = token.wrap();</code>
-        </line>
-        <line hits="0" number="121">
-            <code>    squadronToken.onCanceled.then((ex) {</code>
-        </line>
-        <line hits="0" number="122">
-            <code>      channel.cancelToken(squadronToken);</code>
-        </line>
-        <line hits="0" number="123">
-            <code>      completer.failure(SquadronException.from(ex, null, command));</code>
-        </line>
-        <line number="124">
-            <code>    });</code>
-        </line>
-        <line number="125">
-            <code/>
-        </line>
-        <line hits="0" number="126">
-            <code>    _stats.beginWork();</code>
-        </line>
-        <line hits="0" number="127">
-            <code>    completer.future.whenComplete(_stats.endWork).ignore();</code>
-        </line>
-        <line number="128">
-            <code/>
-        </line>
-        <line number="129">
-            <code>    try {</code>
-        </line>
-        <line hits="0" number="130">
-            <code>      final res = await channel.sendRequest(</code>
-        </line>
-        <line number="131">
-            <code>        command,</code>
-        </line>
-        <line number="132">
-            <code>        args,</code>
-        </line>
-        <line number="133">
-            <code>        token: squadronToken,</code>
-        </line>
-        <line number="134">
-            <code>        inspectRequest: inspectRequest,</code>
-        </line>
-        <line number="135">
-            <code>        inspectResponse: inspectResponse,</code>
-        </line>
-        <line number="136">
-            <code>      );</code>
-        </line>
-        <line hits="0" number="137">
-            <code>      completer.success(res);</code>
-        </line>
         <line number="138">
-            <code>    } catch (ex, st) {</code>
-        </line>
-        <line hits="0" number="139">
-            <code>      _stats.failed();</code>
-        </line>
-        <line hits="0" number="140">
-            <code>      completer.failure(SquadronException.from(ex, st, command));</code>
-        </line>
-        <line number="141">
             <code>    }</code>
+        </line>
+        <line number="139">
+            <code/>
+        </line>
+        <line number="140">
+            <code>    // the semaphore will be released via the completer</code>
+        </line>
+        <line hits="2" number="141">
+            <code>    final semaphore = await _semaphore.enter();</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
         </line>
         <line number="142">
             <code/>
         </line>
-        <line hits="0" number="143">
-            <code>    return completer.future;</code>
+        <line hits="1" number="143">
+            <code>    final completer = ForwardCompleter();</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
         </line>
-        <line number="144">
-            <code>  }</code>
+        <line hits="2" number="144">
+            <code>    final squadronToken = _cancelationTokenManager.getOrCreate(token, channel);</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
         </line>
         <line number="145">
             <code/>
         </line>
-        <line hits="1" number="146">
-            <code>  Future&lt;dynamic&gt; _sendUncancelable(</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
+        <line hits="2" number="146">
+            <code>    squadronToken?.onCanceled.then((ex) {</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
         </line>
-        <line number="147">
-            <code>    Channel channel,</code>
+        <line hits="0" number="147">
+            <code>      channel.cancelToken(squadronToken);</code>
         </line>
-        <line number="148">
-            <code>    int command, {</code>
+        <line hits="0" number="148">
+            <code>      completer.failure(SquadronException.from(ex, null, command));</code>
         </line>
         <line number="149">
-            <code>    List args = const [],</code>
+            <code>    });</code>
         </line>
         <line number="150">
-            <code>    bool inspectRequest = false,</code>
+            <code/>
         </line>
-        <line number="151">
-            <code>    bool inspectResponse = false,</code>
-        </line>
-        <line number="152">
-            <code>  }) {</code>
-        </line>
-        <line hits="2" number="153">
+        <line hits="2" number="151">
             <code>    _stats.beginWork();</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
         </line>
-        <line number="154">
-            <code>    try {</code>
+        <line hits="3" number="152">
+            <code>    completer.future.whenComplete(() {</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
-        <line number="155">
-            <code>      return channel</code>
+        <line hits="2" number="153">
+            <code>      _stats.endWork();</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="2" number="154">
+            <code>      _cancelationTokenManager.release(squadronToken);</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="155">
+            <code>      semaphore.leave();</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
         </line>
         <line hits="1" number="156">
-            <code>          .sendRequest(</code>
+            <code>    }).ignore();</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
         </line>
         <line number="157">
-            <code>        command,</code>
+            <code/>
         </line>
         <line number="158">
-            <code>        args,</code>
+            <code>    try {</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
-        <line number="159">
-            <code>        inspectRequest: inspectRequest,</code>
-        </line>
-        <line number="160">
-            <code>        inspectResponse: inspectResponse,</code>
-        </line>
-        <line number="161">
-            <code>      )</code>
-        </line>
-        <line hits="2" number="162">
-            <code>          .catchError((ex, st) {</code>
-            <hit count="2" name="&lt;unnamed&gt;"/>
-        </line>
-        <line hits="2" number="163">
-            <code>        _stats.failed();</code>
-            <hit count="2" name="&lt;unnamed&gt;"/>
-        </line>
-        <line hits="1" number="164">
-            <code>        throw SquadronException.from(ex, st, command);</code>
+        <line hits="1" number="159">
+            <code>      final res = await channel.sendRequest(</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
         </line>
-        <line hits="3" number="165">
-            <code>      }).whenComplete(_stats.endWork);</code>
-            <hit count="3" name="&lt;unnamed&gt;"/>
+        <line number="160">
+            <code>        command,</code>
         </line>
-        <line number="166">
+        <line number="161">
+            <code>        args,</code>
+        </line>
+        <line number="162">
+            <code>        token: squadronToken,</code>
+        </line>
+        <line number="163">
+            <code>        inspectRequest: inspectRequest,</code>
+        </line>
+        <line number="164">
+            <code>        inspectResponse: inspectResponse,</code>
+        </line>
+        <line number="165">
+            <code>      );</code>
+        </line>
+        <line hits="1" number="166">
+            <code>      completer.success(res);</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="167">
             <code>    } catch (ex, st) {</code>
-        </line>
-        <line hits="0" number="167">
-            <code>      _stats.failed();</code>
+            <branch block="0" number="0" taken="0"/>
         </line>
         <line hits="0" number="168">
-            <code>      _stats.endWork();</code>
+            <code>      _stats.failed();</code>
         </line>
         <line hits="0" number="169">
-            <code>      throw SquadronException.from(ex, st, command);</code>
+            <code>      completer.failure(SquadronException.from(ex, st, command));</code>
         </line>
         <line number="170">
             <code>    }</code>
         </line>
         <line number="171">
-            <code>  }</code>
-        </line>
-        <line number="172">
             <code/>
         </line>
-        <line number="173">
-            <code>  /// Sends a streaming workload to the worker.</code>
-        </line>
-        <line hits="1" number="174">
-            <code>  @override</code>
+        <line hits="1" number="172">
+            <code>    return completer.future;</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
         </line>
-        <line number="175">
-            <code>  Stream&lt;dynamic&gt; stream(</code>
+        <line number="173">
+            <code>  }</code>
+        </line>
+        <line number="174">
+            <code/>
+        </line>
+        <line hits="1" number="175">
+            <code>  Future&lt;dynamic&gt; _sendUncancelable(</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="176">
-            <code>    int command, {</code>
+            <code>    Channel channel,</code>
         </line>
         <line number="177">
-            <code>    List args = const [],</code>
+            <code>    int command, {</code>
         </line>
         <line number="178">
-            <code>    CancelationToken? token,</code>
+            <code>    List args = const [],</code>
         </line>
         <line number="179">
             <code>    bool inspectRequest = false,</code>
@@ -569,348 +620,662 @@
         <line number="181">
             <code>  }) {</code>
         </line>
-        <line hits="1" number="182">
-            <code>    final squadronToken = token?.wrap();</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
+        <line hits="2" number="182">
+            <code>    _stats.beginWork();</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
         </line>
-        <line number="183">
-            <code/>
+        <line hits="5" number="183">
+            <code>    return _semaphore.enter().asFuture().then((semaphore) {</code>
+            <hit count="5" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="184">
-            <code>    late final ForwardStreamController controller;</code>
+            <code>      try {</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="185">
-            <code/>
+            <code>        return channel</code>
         </line>
-        <line hits="3" number="186">
-            <code>    squadronToken?.onCanceled.then((ex) {</code>
-            <hit count="3" name="&lt;unnamed&gt;"/>
-        </line>
-        <line hits="1" number="187">
-            <code>      if (!controller.isClosed) {</code>
+        <line hits="1" number="186">
+            <code>            .sendRequest(</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
         </line>
-        <line hits="2" number="188">
-            <code>        controller.subscription?.cancel();</code>
-            <hit count="2" name="&lt;unnamed&gt;"/>
+        <line number="187">
+            <code>          command,</code>
         </line>
-        <line hits="2" number="189">
-            <code>        controller.safeAddError(SquadronException.from(ex, null, command));</code>
-            <hit count="2" name="&lt;unnamed&gt;"/>
+        <line number="188">
+            <code>          args,</code>
         </line>
-        <line hits="1" number="190">
-            <code>        controller.close();</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
+        <line number="189">
+            <code>          inspectRequest: inspectRequest,</code>
+        </line>
+        <line number="190">
+            <code>          inspectResponse: inspectResponse,</code>
         </line>
         <line number="191">
-            <code>      }</code>
+            <code>        )</code>
         </line>
         <line hits="2" number="192">
-            <code>      _channel?.cancelToken(squadronToken);</code>
+            <code>            .catchError((ex, st) {</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="193">
+            <code>          _stats.failed();</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
         </line>
-        <line number="193">
-            <code>    });</code>
-        </line>
-        <line number="194">
-            <code/>
+        <line hits="1" number="194">
+            <code>          throw SquadronException.from(ex, st, command);</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
         </line>
         <line hits="2" number="195">
-            <code>    controller = ForwardStreamController(onListen: () async {</code>
+            <code>        }).whenComplete(() {</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
-        <line number="196">
-            <code>      try {</code>
+        <line hits="2" number="196">
+            <code>          _stats.endWork();</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
         </line>
         <line hits="1" number="197">
-            <code>        if (controller.isClosed) return;</code>
+            <code>          semaphore.leave();</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
         </line>
-        <line hits="1" number="198">
-            <code>        squadronToken?.throwIfCanceled();</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
+        <line number="198">
+            <code>        });</code>
         </line>
-        <line hits="2" number="199">
-            <code>        final channel = _channel ?? await start();</code>
-            <hit count="2" name="&lt;unnamed&gt;"/>
+        <line number="199">
+            <code>      } catch (ex, st) {</code>
+            <branch block="0" number="0" taken="0"/>
         </line>
-        <line hits="1" number="200">
-            <code>        if (controller.isClosed) return;</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
+        <line hits="0" number="200">
+            <code>        _stats.failed();</code>
         </line>
-        <line number="201">
-            <code/>
+        <line hits="0" number="201">
+            <code>        _stats.endWork();</code>
         </line>
-        <line hits="2" number="202">
-            <code>        _stats.beginWork();</code>
-            <hit count="2" name="&lt;unnamed&gt;"/>
+        <line hits="0" number="202">
+            <code>        semaphore.leave();</code>
         </line>
-        <line hits="5" number="203">
-            <code>        controller.done.whenComplete(_stats.endWork).ignore();</code>
-            <hit count="5" name="&lt;unnamed&gt;"/>
+        <line hits="0" number="203">
+            <code>        throw SquadronException.from(ex, st, command);</code>
         </line>
         <line number="204">
-            <code/>
+            <code>      }</code>
         </line>
-        <line hits="1" number="205">
-            <code>        controller.attachSubscription(channel</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
+        <line number="205">
+            <code>    });</code>
         </line>
-        <line hits="1" number="206">
-            <code>            .sendStreamingRequest(</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
+        <line number="206">
+            <code>  }</code>
         </line>
         <line number="207">
-            <code>              command,</code>
+            <code/>
         </line>
         <line number="208">
-            <code>              args,</code>
+            <code>  /// Sends a streaming workload to the worker.</code>
         </line>
-        <line number="209">
-            <code>              token: squadronToken,</code>
+        <line hits="1" number="209">
+            <code>  @override</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="210">
-            <code>              inspectRequest: inspectRequest,</code>
+            <code>  Stream&lt;dynamic&gt; stream(</code>
         </line>
         <line number="211">
-            <code>              inspectResponse: inspectResponse,</code>
+            <code>    int command, {</code>
         </line>
         <line number="212">
-            <code>            )</code>
+            <code>    List args = const [],</code>
         </line>
-        <line hits="1" number="213">
-            <code>            .listen(</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
+        <line number="213">
+            <code>    CancelationToken? token,</code>
         </line>
-        <line hits="1" number="214">
-            <code>              controller.safeAdd,</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
+        <line number="214">
+            <code>    bool inspectRequest = false,</code>
         </line>
-        <line hits="1" number="215">
-            <code>              onError: (ex, st) =&gt; controller</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
+        <line number="215">
+            <code>    bool inspectResponse = false,</code>
         </line>
-        <line hits="2" number="216">
-            <code>                  .safeAddError(SquadronException.from(ex, st, command)),</code>
-            <hit count="2" name="&lt;unnamed&gt;"/>
+        <line number="216">
+            <code>  }) {</code>
         </line>
         <line hits="1" number="217">
-            <code>              onDone: controller.close,</code>
+            <code>    token?.throwIfCanceled();</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
         </line>
         <line number="218">
-            <code>              cancelOnError: false,</code>
+            <code/>
         </line>
-        <line number="219">
-            <code>            ));</code>
+        <line hits="3" number="219">
+            <code>    final squadronToken = _cancelationTokenManager.getOrCreate(token, _channel);</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
         </line>
         <line number="220">
-            <code>      } catch (ex, st) {</code>
+            <code/>
         </line>
-        <line hits="2" number="221">
-            <code>        _stats.failed();</code>
-            <hit count="2" name="&lt;unnamed&gt;"/>
+        <line number="221">
+            <code>    late final ForwardStreamController controller;</code>
         </line>
-        <line hits="1" number="222">
-            <code>        controller.subscription?.cancel();</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
+        <line number="222">
+            <code/>
         </line>
-        <line hits="2" number="223">
-            <code>        controller.safeAddError(SquadronException.from(ex, st, command));</code>
-            <hit count="2" name="&lt;unnamed&gt;"/>
+        <line hits="3" number="223">
+            <code>    squadronToken?.onCanceled.then((ex) {</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="1" number="224">
+            <code>      if (!controller.isClosed) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="225">
+            <code>        controller.subscription?.cancel();</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="226">
+            <code>        controller.safeAddError(ex, null, command);</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="227">
             <code>        controller.close();</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
         </line>
-        <line number="225">
+        <line number="228">
             <code>      }</code>
         </line>
-        <line number="226">
-            <code>    });</code>
-        </line>
-        <line number="227">
-            <code/>
-        </line>
-        <line hits="1" number="228">
-            <code>    return controller.stream;</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
-        </line>
-        <line number="229">
-            <code>  }</code>
+        <line hits="2" number="229">
+            <code>      _channel?.cancelToken(squadronToken);</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
         </line>
         <line number="230">
-            <code/>
-        </line>
-        <line number="231">
-            <code>  /// Creates a [Channel] and starts the worker using the [_entryPoint].</code>
-        </line>
-        <line hits="1" number="232">
-            <code>  @override</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
-        </line>
-        <line number="233">
-            <code>  Future&lt;Channel&gt; start() {</code>
-        </line>
-        <line hits="2" number="234">
-            <code>    if (_stats.isStopped) {</code>
-            <hit count="2" name="&lt;unnamed&gt;"/>
-        </line>
-        <line hits="1" number="235">
-            <code>      throw WorkerException('Invalid state: worker is stopped');</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
-        </line>
-        <line number="236">
-            <code>    }</code>
-        </line>
-        <line number="237">
-            <code/>
-        </line>
-        <line hits="1" number="238">
-            <code>    if (_channel != null) {</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
-        </line>
-        <line hits="0" number="239">
-            <code>      return Future.value(_channel!);</code>
-        </line>
-        <line number="240">
-            <code>    }</code>
-        </line>
-        <line number="241">
-            <code/>
-        </line>
-        <line hits="2" number="242">
-            <code>    return _openChannel ??= Channel.open(</code>
-            <hit count="2" name="&lt;unnamed&gt;"/>
-        </line>
-        <line hits="1" number="243">
-            <code>      exceptionManager,</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
-        </line>
-        <line hits="1" number="244">
-            <code>      channelLogger,</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
-        </line>
-        <line hits="1" number="245">
-            <code>      _entryPoint,</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
-        </line>
-        <line hits="1" number="246">
-            <code>      getStartArgs() ?? const [],</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
-        </line>
-        <line hits="1" number="247">
-            <code>      _threadHook,</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
-        </line>
-        <line hits="2" number="248">
-            <code>    ).then((channel) {</code>
-            <hit count="2" name="&lt;unnamed&gt;"/>
-        </line>
-        <line hits="1" number="249">
-            <code>      _channel = channel;</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
-        </line>
-        <line hits="2" number="250">
-            <code>      _stats.start();</code>
-            <hit count="2" name="&lt;unnamed&gt;"/>
-        </line>
-        <line number="251">
-            <code>      return channel;</code>
-        </line>
-        <line number="252">
             <code>    });</code>
         </line>
-        <line number="253">
-            <code>  }</code>
-        </line>
-        <line number="254">
+        <line number="231">
             <code/>
         </line>
-        <line number="255">
-            <code>  /// Stops this worker.</code>
-        </line>
-        <line hits="1" number="256">
-            <code>  @override</code>
+        <line hits="1" number="232">
+            <code>    controller = ForwardStreamController(</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
         </line>
-        <line number="257">
-            <code>  void stop() {</code>
+        <line hits="1" number="233">
+            <code>      onListen: () async {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="234">
+            <code>        ReleasableToken? semaphore;</code>
+        </line>
+        <line number="235">
+            <code>        try {</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="1" number="236">
+            <code>          if (controller.isClosed) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="237">
+            <code>            _cancelationTokenManager.release(squadronToken);</code>
+        </line>
+        <line number="238">
+            <code>            return;</code>
+        </line>
+        <line number="239">
+            <code>          }</code>
+        </line>
+        <line hits="1" number="240">
+            <code>          squadronToken?.throwIfCanceled();</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="2" number="241">
+            <code>          final channel = _channel ?? await start();</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="242">
+            <code>          if (controller.isClosed) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="243">
+            <code>            _cancelationTokenManager.release(squadronToken);</code>
+        </line>
+        <line number="244">
+            <code>            return;</code>
+        </line>
+        <line number="245">
+            <code>          }</code>
+        </line>
+        <line number="246">
+            <code/>
+        </line>
+        <line number="247">
+            <code>          // the semaphore will be released via the controller's done event</code>
+        </line>
+        <line hits="2" number="248">
+            <code>          semaphore = await _semaphore.enter();</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="249">
+            <code/>
+        </line>
+        <line hits="1" number="250">
+            <code>          if (controller.isClosed) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="251">
+            <code>            _cancelationTokenManager.release(squadronToken);</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="252">
+            <code>            semaphore.leave();</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="253">
+            <code>            return;</code>
+        </line>
+        <line number="254">
+            <code>          }</code>
+        </line>
+        <line number="255">
+            <code/>
+        </line>
+        <line hits="2" number="256">
+            <code>          _stats.beginWork();</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="3" number="257">
+            <code>          controller.done.whenComplete(() {</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="258">
-            <code>    if (!_stats.isStopped) {</code>
+            <code>            _stats.endWork();</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
         </line>
         <line hits="2" number="259">
-            <code>      channelLogger?.d('Stop worker');</code>
+            <code>            _cancelationTokenManager.release(squadronToken);</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
         </line>
-        <line hits="2" number="260">
-            <code>      _stats.stop();</code>
-            <hit count="2" name="&lt;unnamed&gt;"/>
-        </line>
-        <line hits="1" number="261">
-            <code>      _openChannel = null;</code>
+        <line hits="1" number="260">
+            <code>            semaphore!.leave();</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
         </line>
-        <line hits="2" number="262">
-            <code>      _channel?.close();</code>
-            <hit count="2" name="&lt;unnamed&gt;"/>
+        <line hits="1" number="261">
+            <code>          }).ignore();</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="262">
+            <code/>
         </line>
         <line hits="1" number="263">
-            <code>      _channel = null;</code>
+            <code>          controller.attachSubscription(</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
         </line>
         <line number="264">
-            <code>    }</code>
+            <code>            channel</code>
         </line>
-        <line number="265">
-            <code>  }</code>
-        </line>
-        <line number="266">
-            <code/>
-        </line>
-        <line number="267">
-            <code>  /// Terminates this worker.</code>
-        </line>
-        <line hits="1" number="268">
-            <code>  @override</code>
+        <line hits="1" number="265">
+            <code>                .sendStreamingRequest(command, args,</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
         </line>
-        <line number="269">
-            <code>  void terminate([TaskTerminatedException? ex]) {</code>
+        <line number="266">
+            <code>                    token: squadronToken,</code>
         </line>
-        <line number="270">
-            <code>    // terminate channel and stop worker</code>
+        <line number="267">
+            <code>                    inspectRequest: inspectRequest,</code>
+        </line>
+        <line number="268">
+            <code>                    inspectResponse: inspectResponse)</code>
+        </line>
+        <line hits="2" number="269">
+            <code>                .listen(controller.safeAdd,</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="270">
+            <code>                    onError: (ex, st) =&gt;</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="1" number="271">
+            <code>                        controller.safeAddError(ex, st, command),</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="272">
+            <code>                    onDone: controller.close,</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="273">
+            <code>                    cancelOnError: false),</code>
+        </line>
+        <line number="274">
+            <code>          );</code>
+        </line>
+        <line number="275">
+            <code>        } catch (ex, st) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="276">
+            <code>          _stats.failed();</code>
+        </line>
+        <line hits="0" number="277">
+            <code>          _cancelationTokenManager.release(squadronToken);</code>
+        </line>
+        <line hits="0" number="278">
+            <code>          controller.subscription?.cancel();</code>
+        </line>
+        <line hits="0" number="279">
+            <code>          controller.safeAddError(ex, st, command);</code>
+        </line>
+        <line hits="0" number="280">
+            <code>          controller.close();</code>
+        </line>
+        <line number="281">
+            <code>        }</code>
+        </line>
+        <line number="282">
+            <code>      },</code>
+        </line>
+        <line hits="1" number="283">
+            <code>      onCancel: () {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="1" number="284">
+            <code>        controller.close();</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="285">
+            <code>      },</code>
+        </line>
+        <line number="286">
+            <code>    );</code>
+        </line>
+        <line number="287">
+            <code/>
+        </line>
+        <line hits="1" number="288">
+            <code>    return controller.stream;</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="289">
+            <code>  }</code>
+        </line>
+        <line number="290">
+            <code/>
+        </line>
+        <line number="291">
+            <code>  /// Creates a [Channel] and starts the worker using the [_entryPoint].</code>
+        </line>
+        <line hits="1" number="292">
+            <code>  @override</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="293">
+            <code>  Future&lt;Channel&gt; start() {</code>
+        </line>
+        <line hits="2" number="294">
+            <code>    if (_stats.isStopped) {</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="1" number="295">
+            <code>      throw WorkerException('Invalid state: worker is stopped');</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="296">
+            <code>    }</code>
+        </line>
+        <line number="297">
+            <code/>
+        </line>
+        <line hits="1" number="298">
+            <code>    if (_channel != null) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="299">
+            <code>      return Future.value(_channel!);</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="300">
+            <code>    }</code>
+        </line>
+        <line number="301">
+            <code/>
+        </line>
+        <line hits="2" number="302">
+            <code>    return _openChannel ??= Channel.open(</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="303">
+            <code>      exceptionManager,</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="304">
+            <code>      channelLogger,</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="305">
+            <code>      _entryPoint,</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="306">
+            <code>      getStartArgs() ?? const [],</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="307">
+            <code>      _threadHook,</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="2" number="308">
+            <code>      _cancelationTokenManager.serializeSlots(),</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="2" number="309">
+            <code>    ).then((channel) {</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="1" number="310">
+            <code>      _channel = channel;</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="2" number="311">
+            <code>      _stats.start();</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="312">
+            <code>      return channel;</code>
+        </line>
+        <line number="313">
+            <code>    });</code>
+        </line>
+        <line number="314">
+            <code>  }</code>
+        </line>
+        <line number="315">
+            <code/>
+        </line>
+        <line number="316">
+            <code>  /// Stops this worker.</code>
+        </line>
+        <line hits="1" number="317">
+            <code>  @override</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="318">
+            <code>  void stop() {</code>
+        </line>
+        <line hits="2" number="319">
+            <code>    if (!_stats.isStopped) {</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="320">
+            <code>      channelLogger?.d('Stop worker');</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="2" number="321">
+            <code>      _stats.stop();</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="322">
+            <code>      _openChannel = null;</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="2" number="323">
+            <code>      _channel?.close();</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="324">
+            <code>      _channel = null;</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="325">
+            <code>    }</code>
+        </line>
+        <line number="326">
+            <code>  }</code>
+        </line>
+        <line number="327">
+            <code/>
+        </line>
+        <line number="328">
+            <code>  /// Terminates this worker.</code>
+        </line>
+        <line hits="1" number="329">
+            <code>  @override</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="330">
+            <code>  void terminate([TaskTerminatedException? ex]) {</code>
+        </line>
+        <line number="331">
+            <code>    // terminate channel and stop worker</code>
+        </line>
+        <line hits="1" number="332">
             <code>    ex ??= TaskTerminatedException('Worker has been terminated');</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
         </line>
-        <line hits="2" number="272">
+        <line hits="2" number="333">
             <code>    _channel?.terminate(ex);</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
         </line>
-        <line hits="1" number="273">
+        <line hits="1" number="334">
             <code>    stop();</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
         </line>
-        <line number="274">
+        <line number="335">
             <code>  }</code>
         </line>
-        <line number="275">
+        <line number="336">
             <code/>
         </line>
-        <line number="276">
+        <line number="337">
             <code>  /// Workers do not need an [operations] map.</code>
         </line>
-        <line hits="0" number="277">
+        <line hits="0" number="338">
             <code>  @override</code>
+            <branch block="0" number="0" taken="0"/>
         </line>
-        <line number="278">
+        <line number="339">
             <code>  OperationsMap get operations =&gt; WorkerService.noOperations;</code>
         </line>
-        <line number="279">
+        <line number="340">
+            <code>}</code>
+        </line>
+        <line number="341">
+            <code/>
+        </line>
+        <line number="342">
+            <code>extension on ReleasableToken {</code>
+        </line>
+        <line hits="3" number="343">
+            <code>  void leave() =&gt; !isReleased ? release() : null;</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="344">
+            <code>}</code>
+        </line>
+        <line number="345">
+            <code/>
+        </line>
+        <line number="346">
+            <code>extension&lt;T&gt; on FutureOr&lt;T&gt; {</code>
+        </line>
+        <line hits="1" number="347">
+            <code>  Future&lt;T&gt; asFuture() =&gt; switch (this) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="1" number="348">
+            <code>        Future&lt;T&gt; future =&gt; future,</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="2" number="349">
+            <code>        T value =&gt; Future.value(value),</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="350">
+            <code>      };</code>
+        </line>
+        <line number="351">
             <code>}</code>
         </line>
     </lines>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<?xml-stylesheet type="text/xsl" href="../../../jgenhtml.xsl"?><coverage branch-rate="1.0" branches-covered="1" branches-valid="1" complexity="0" date="2026-12-06" filename="_shared_memory_slots_ro.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="1.0" lines-covered="4" lines-valid="4" package="src/_impl/xplat" testname="lcov.info" version="1.6">
+    <lines>
+        <line number="1">
+            <code>import '_shared_memory.dart'</code>
+        </line>
+        <line number="2">
+            <code>    if (dart.library.io) '../native/_shared_memory.dart'</code>
+        </line>
+        <line number="3">
+            <code>    if (dart.library.html) '../web/_shared_memory.dart'</code>
+        </line>
+        <line number="4">
+            <code>    if (dart.library.js) '../web/_shared_memory.dart'</code>
+        </line>
+        <line number="5">
+            <code>    if (dart.library.js_interop) '../web/_shared_memory.dart' as impl;</code>
+        </line>
+        <line number="6">
+            <code>import '_shared_memory_slots_base.dart';</code>
+        </line>
+        <line number="7">
+            <code/>
+        </line>
+        <line number="8">
+            <code>export '_shared_memory_slots_base.dart' show SharedMemorySlots;</code>
+        </line>
+        <line number="9">
+            <code/>
+        </line>
+        <line number="10">
+            <code>/// Helper to create a worker-side Read-Only shared memory slots manager from a serialized handle.</code>
+        </line>
+        <line number="11">
+            <code>/// Returns `null` if [handle] is `null`.</code>
+        </line>
+        <line hits="1" number="12">
+            <code>SharedMemorySlots? createSharedMemorySlotsFromHandle(Object? handle) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="1" number="13">
+            <code>  final memory = impl.createSharedMemoryFromHandle(handle);</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="14">
+            <code>  return (memory != null &amp;&amp; memory.isSupported)</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="15">
+            <code>      ? ReadOnlySharedMemorySlotsImpl(memory)</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="16">
+            <code>      : null;</code>
+        </line>
+        <line number="17">
+            <code>}</code>
+        </line>
+    </lines>
+    <config branch-coverage="true" description-file="false" function-coverage="true" genhtml_hi_limit="90" genhtml_med_limit="75" legend="false" no-sort="false" no-source="false" show-details="false"/>
+    <base href="../../../"/>
+    <base href="../../../"/>
+</coverage>

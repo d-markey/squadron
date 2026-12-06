@@ -18,7 +18,7 @@
                     <dt>Test</dt>
                     <dd>lcov.info</dd>
                     <dt>Date</dt>
-                    <dd>2026-11-07</dd>
+                    <dd>2026-12-06</dd>
                     <dt class="legend">Legend</dt>
                     <dd class="legend">
                         <dl class="legend">
@@ -40,13 +40,13 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <th scope="row">Lines</th><td>5</td><td>7</td><td class="low">71.4%</td>
+                            <th scope="row">Lines</th><td>7</td><td>7</td><td class="high">100.0%</td>
                         </tr>
                         <tr>
                             <th scope="row">Functions</th><td>0</td><td>0</td><td class="high">-</td>
                         </tr>
                         <tr>
-                            <th scope="row">Branches</th><td>0</td><td>0</td><td class="high">-</td>
+                            <th scope="row">Branches</th><td>4</td><td>4</td><td class="high">100.0%</td>
                         </tr>
                     </tbody>
                 </table>
@@ -79,7 +79,7 @@
                     <td>6</td><td></td><td></td><td><code>import '../_impl/xplat/_local_worker.dart'</code></td>
                 </tr>
                 <tr class="noop" title="Line 7" id="line7">
-                    <td>7</td><td></td><td></td><td><code>    if (dart.library.io) '../_impl/native/_local_worker.dart'</code></td>
+                    <td>7</td><td></td><td></td><td><code>    if (dart.library.io) '../_impl/native/inproc/_local_worker.dart'</code></td>
                 </tr>
                 <tr class="noop" title="Line 8" id="line8">
                     <td>8</td><td></td><td></td><td><code>    if (dart.library.html) '../_impl/web/_local_worker.dart'</code></td>
@@ -151,28 +151,28 @@
                     <td>30</td><td></td><td></td><td><code>    implements WorkerService, IWorker {</code></td>
                 </tr>
                 <tr class="lineCov" title="Line 31" id="line31">
-                    <td>31</td><td></td><td>1</td><td><code>  factory LocalWorker.create(W service,</code></td>
+                    <td>31</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td>1</td><td><code>  factory LocalWorker.create(W service,</code></td>
                 </tr>
                 <tr class="noop" title="Line 32" id="line32">
                     <td>32</td><td></td><td></td><td><code>      [OperationsMap? operations, ExceptionManager? exceptionManager]) {</code></td>
                 </tr>
                 <tr class="noop" title="Line 33" id="line33">
-                    <td>33</td><td></td><td></td><td><code>    if (operations == null) {</code></td>
+                    <td>33</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td></td><td><code>    if (operations == null) {</code></td>
                 </tr>
                 <tr class="lineCov" title="Line 34" id="line34">
-                    <td>34</td><td></td><td>1</td><td><code>      if (service is WorkerService) {</code></td>
+                    <td>34</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td>1</td><td><code>      if (service is WorkerService) {</code></td>
                 </tr>
                 <tr class="lineCov" title="Line 35" id="line35">
                     <td>35</td><td></td><td>1</td><td><code>        operations = service.operations;</code></td>
                 </tr>
                 <tr class="noop" title="Line 36" id="line36">
-                    <td>36</td><td></td><td></td><td><code>      } else {</code></td>
+                    <td>36</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td></td><td><code>      } else {</code></td>
                 </tr>
-                <tr class="lineNoCov" title="Line 37" id="line37">
-                    <td>37</td><td></td><td>0</td><td><code>        throw ArgumentError(</code></td>
+                <tr class="lineCov" title="Line 37" id="line37">
+                    <td>37</td><td></td><td>1</td><td><code>        throw ArgumentError(</code></td>
                 </tr>
-                <tr class="lineNoCov" title="Line 38" id="line38">
-                    <td>38</td><td></td><td>0</td><td><code>          'The operations map must be provided because $W does not implement $WorkerService',</code></td>
+                <tr class="lineCov" title="Line 38" id="line38">
+                    <td>38</td><td></td><td>1</td><td><code>          'The operations map must be provided because $W does not implement $WorkerService',</code></td>
                 </tr>
                 <tr class="noop" title="Line 39" id="line39">
                     <td>39</td><td></td><td></td><td><code>          'operations',</code></td>

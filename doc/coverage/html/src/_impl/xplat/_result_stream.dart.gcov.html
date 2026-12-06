@@ -18,7 +18,7 @@
                     <dt>Test</dt>
                     <dd>lcov.info</dd>
                     <dt>Date</dt>
-                    <dd>2026-11-07</dd>
+                    <dd>2026-12-06</dd>
                     <dt class="legend">Legend</dt>
                     <dd class="legend">
                         <dl class="legend">
@@ -40,13 +40,13 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <th scope="row">Lines</th><td>38</td><td>54</td><td class="low">70.4%</td>
+                            <th scope="row">Lines</th><td>35</td><td>46</td><td class="med">76.1%</td>
                         </tr>
                         <tr>
                             <th scope="row">Functions</th><td>0</td><td>0</td><td class="high">-</td>
                         </tr>
                         <tr>
-                            <th scope="row">Branches</th><td>0</td><td>0</td><td class="high">-</td>
+                            <th scope="row">Branches</th><td>20</td><td>28</td><td class="low">71.4%</td>
                         </tr>
                     </tbody>
                 </table>
@@ -94,7 +94,7 @@
                     <td>11</td><td></td><td></td><td><code>class ResultStream {</code></td>
                 </tr>
                 <tr class="lineCov" title="Line 12" id="line12">
-                    <td>12</td><td></td><td>1</td><td><code>  ResultStream(</code></td>
+                    <td>12</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td>1</td><td><code>  ResultStream(</code></td>
                 </tr>
                 <tr class="noop" title="Line 13" id="line13">
                     <td>13</td><td></td><td></td><td><code>    Channel channel,</code></td>
@@ -121,10 +121,10 @@
                     <td>20</td><td></td><td></td><td><code></code></td>
                 </tr>
                 <tr class="lineCov" title="Line 21" id="line21">
-                    <td>21</td><td></td><td>1</td><td><code>    void $decodeStreamOfResponses(WorkerResponse res) {</code></td>
+                    <td>21</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td>1</td><td><code>    void $decodeStreamOfResponses(WorkerResponse res) {</code></td>
                 </tr>
                 <tr class="lineCov" title="Line 22" id="line22">
-                    <td>22</td><td></td><td>1</td><td><code>      if (!res.unwrapInPlace(channel)) return;</code></td>
+                    <td>22</td><td><span title="Branch 0 was not taken" class="branch noTaken"></span></td><td>1</td><td><code>      if (!res.unwrapInPlace(channel)) return;</code></td>
                 </tr>
                 <tr class="noop" title="Line 23" id="line23">
                     <td>23</td><td></td><td></td><td><code></code></td>
@@ -133,13 +133,13 @@
                     <td>24</td><td></td><td>1</td><td><code>      final hasStreamId = streamIdCompleter!.isCompleted;</code></td>
                 </tr>
                 <tr class="lineCov" title="Line 25" id="line25">
-                    <td>25</td><td></td><td>1</td><td><code>      if (res.endOfStream) {</code></td>
+                    <td>25</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td>1</td><td><code>      if (res.endOfStream) {</code></td>
                 </tr>
                 <tr class="noop" title="Line 26" id="line26">
                     <td>26</td><td></td><td></td><td><code>        // handle endofStream</code></td>
                 </tr>
                 <tr class="noop" title="Line 27" id="line27">
-                    <td>27</td><td></td><td></td><td><code>        if (!hasStreamId) {</code></td>
+                    <td>27</td><td><span title="Branch 0 was not taken" class="branch noTaken"></span></td><td></td><td><code>        if (!hasStreamId) {</code></td>
                 </tr>
                 <tr class="lineNoCov" title="Line 28" id="line28">
                     <td>28</td><td></td><td>0</td><td><code>          streamIdCompleter.complete(null);</code></td>
@@ -184,7 +184,7 @@
                     <td>41</td><td></td><td>1</td><td><code>      final error = res.error;</code></td>
                 </tr>
                 <tr class="noop" title="Line 42" id="line42">
-                    <td>42</td><td></td><td></td><td><code>      if (error == null &amp;&amp; !hasStreamId) {</code></td>
+                    <td>42</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td></td><td><code>      if (error == null &amp;&amp; !hasStreamId) {</code></td>
                 </tr>
                 <tr class="noop" title="Line 43" id="line43">
                     <td>43</td><td></td><td></td><td><code>        // the first result from a streaming operation is the stream ID</code></td>
@@ -193,13 +193,13 @@
                     <td>44</td><td></td><td>3</td><td><code>        streamIdCompleter.complete(StreamId.from(res.result));</code></td>
                 </tr>
                 <tr class="noop" title="Line 45" id="line45">
-                    <td>45</td><td></td><td></td><td><code>      } else if (error != null) {</code></td>
+                    <td>45</td><td><span title="Branch 0 was taken 2 times" class="branch taken"></span></td><td></td><td><code>      } else if (error != null) {</code></td>
                 </tr>
                 <tr class="lineCov" title="Line 46" id="line46">
                     <td>46</td><td></td><td>2</td><td><code>        _controller.safeAddError(error);</code></td>
                 </tr>
                 <tr class="noop" title="Line 47" id="line47">
-                    <td>47</td><td></td><td></td><td><code>        if (!hasStreamId) {</code></td>
+                    <td>47</td><td><span title="Branch 0 was not taken" class="branch noTaken"></span></td><td></td><td><code>        if (!hasStreamId) {</code></td>
                 </tr>
                 <tr class="noop" title="Line 48" id="line48">
                     <td>48</td><td></td><td></td><td><code>          // if any error comes before the stream ID, somethind bad happened</code></td>
@@ -217,16 +217,16 @@
                     <td>52</td><td></td><td></td><td><code>        }</code></td>
                 </tr>
                 <tr class="noop" title="Line 53" id="line53">
-                    <td>53</td><td></td><td></td><td><code>      } else {</code></td>
+                    <td>53</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td></td><td><code>      } else {</code></td>
                 </tr>
                 <tr class="noop" title="Line 54" id="line54">
-                    <td>54</td><td></td><td></td><td><code>        try {</code></td>
+                    <td>54</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td></td><td><code>        try {</code></td>
                 </tr>
                 <tr class="lineCov" title="Line 55" id="line55">
                     <td>55</td><td></td><td>3</td><td><code>          _controller.safeAdd(res.result);</code></td>
                 </tr>
                 <tr class="noop" title="Line 56" id="line56">
-                    <td>56</td><td></td><td></td><td><code>        } catch (ex, st) {</code></td>
+                    <td>56</td><td><span title="Branch 0 was not taken" class="branch noTaken"></span></td><td></td><td><code>        } catch (ex, st) {</code></td>
                 </tr>
                 <tr class="lineNoCov" title="Line 57" id="line57">
                     <td>57</td><td></td><td>0</td><td><code>          _controller.safeAddError(SquadronException.from(ex, st, command));</code></td>
@@ -244,7 +244,7 @@
                     <td>61</td><td></td><td>1</td><td><code>      final canceled = token?.exception;</code></td>
                 </tr>
                 <tr class="noop" title="Line 62" id="line62">
-                    <td>62</td><td></td><td></td><td><code>      if (canceled != null) {</code></td>
+                    <td>62</td><td><span title="Branch 0 was not taken" class="branch noTaken"></span></td><td></td><td><code>      if (canceled != null) {</code></td>
                 </tr>
                 <tr class="lineNoCov" title="Line 63" id="line63">
                     <td>63</td><td></td><td>0</td><td><code>        _controller.safeAddError(canceled);</code></td>
@@ -262,10 +262,10 @@
                     <td>67</td><td></td><td></td><td><code></code></td>
                 </tr>
                 <tr class="lineCov" title="Line 68" id="line68">
-                    <td>68</td><td></td><td>1</td><td><code>    void $decodeSingleResponse(WorkerResponse res) {</code></td>
+                    <td>68</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td>1</td><td><code>    void $decodeSingleResponse(WorkerResponse res) {</code></td>
                 </tr>
                 <tr class="lineCov" title="Line 69" id="line69">
-                    <td>69</td><td></td><td>1</td><td><code>      if (!res.unwrapInPlace(channel)) return;</code></td>
+                    <td>69</td><td><span title="Branch 0 was not taken" class="branch noTaken"></span></td><td>1</td><td><code>      if (!res.unwrapInPlace(channel)) return;</code></td>
                 </tr>
                 <tr class="noop" title="Line 70" id="line70">
                     <td>70</td><td></td><td></td><td><code></code></td>
@@ -274,22 +274,22 @@
                     <td>71</td><td></td><td>1</td><td><code>      final error = res.error;</code></td>
                 </tr>
                 <tr class="noop" title="Line 72" id="line72">
-                    <td>72</td><td></td><td></td><td><code>      if (error != null) {</code></td>
+                    <td>72</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td></td><td><code>      if (error != null) {</code></td>
                 </tr>
                 <tr class="lineCov" title="Line 73" id="line73">
                     <td>73</td><td></td><td>2</td><td><code>        _controller.safeAddError(error);</code></td>
                 </tr>
                 <tr class="noop" title="Line 74" id="line74">
-                    <td>74</td><td></td><td></td><td><code>      } else {</code></td>
+                    <td>74</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td></td><td><code>      } else {</code></td>
                 </tr>
                 <tr class="noop" title="Line 75" id="line75">
-                    <td>75</td><td></td><td></td><td><code>        try {</code></td>
+                    <td>75</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td></td><td><code>        try {</code></td>
                 </tr>
                 <tr class="lineCov" title="Line 76" id="line76">
                     <td>76</td><td></td><td>3</td><td><code>          _controller.safeAdd(res.result);</code></td>
                 </tr>
                 <tr class="noop" title="Line 77" id="line77">
-                    <td>77</td><td></td><td></td><td><code>        } catch (ex, st) {</code></td>
+                    <td>77</td><td><span title="Branch 0 was not taken" class="branch noTaken"></span></td><td></td><td><code>        } catch (ex, st) {</code></td>
                 </tr>
                 <tr class="lineNoCov" title="Line 78" id="line78">
                     <td>78</td><td></td><td>0</td><td><code>          _controller.safeAddError(SquadronException.from(ex, st, command));</code></td>
@@ -313,208 +313,142 @@
                     <td>84</td><td></td><td></td><td><code></code></td>
                 </tr>
                 <tr class="lineCov" title="Line 85" id="line85">
-                    <td>85</td><td></td><td>1</td><td><code>    Future&lt;StreamId?&gt; $getStreamId(StreamSubscription sub) {</code></td>
+                    <td>85</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td>1</td><td><code>    Future&lt;void&gt; $onCancel() async {</code></td>
                 </tr>
                 <tr class="noop" title="Line 86" id="line86">
-                    <td>86</td><td></td><td></td><td><code>      streamIdCompleter as Completer&lt;StreamId?&gt;;</code></td>
+                    <td>86</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td></td><td><code>      if (streamIdCompleter != null) {</code></td>
                 </tr>
-                <tr class="noop" title="Line 87" id="line87">
-                    <td>87</td><td></td><td></td><td><code>      var count = 0;</code></td>
+                <tr class="lineCov" title="Line 87" id="line87">
+                    <td>87</td><td></td><td>1</td><td><code>        final streamId = await streamIdCompleter.future;</code></td>
                 </tr>
-                <tr class="lineCov" title="Line 88" id="line88">
-                    <td>88</td><td></td><td>2</td><td><code>      if (sub.isPaused &amp;&amp; !streamIdCompleter.isCompleted) {</code></td>
+                <tr class="noop" title="Line 88" id="line88">
+                    <td>88</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td></td><td><code>        if (streamId != null) {</code></td>
                 </tr>
-                <tr class="noop" title="Line 89" id="line89">
-                    <td>89</td><td></td><td></td><td><code>        // if the subscription was paused and the streamId is not available,</code></td>
+                <tr class="lineCov" title="Line 89" id="line89">
+                    <td>89</td><td></td><td>1</td><td><code>          channel.cancelStream(streamId);</code></td>
                 </tr>
                 <tr class="noop" title="Line 90" id="line90">
-                    <td>90</td><td></td><td></td><td><code>        // resume to have the streamId eventually come through.</code></td>
+                    <td>90</td><td></td><td></td><td><code>        }</code></td>
                 </tr>
-                <tr class="lineNoCov" title="Line 91" id="line91">
-                    <td>91</td><td></td><td>0</td><td><code>        while (sub.isPaused) {</code></td>
+                <tr class="noop" title="Line 91" id="line91">
+                    <td>91</td><td></td><td></td><td><code>      }</code></td>
                 </tr>
-                <tr class="lineNoCov" title="Line 92" id="line92">
-                    <td>92</td><td></td><td>0</td><td><code>          count++;</code></td>
+                <tr class="lineCov" title="Line 92" id="line92">
+                    <td>92</td><td></td><td>3</td><td><code>      await _controller.subscription?.cancel();</code></td>
                 </tr>
-                <tr class="lineNoCov" title="Line 93" id="line93">
-                    <td>93</td><td></td><td>0</td><td><code>          sub.resume();</code></td>
+                <tr class="noop" title="Line 93" id="line93">
+                    <td>93</td><td></td><td></td><td><code>    }</code></td>
                 </tr>
                 <tr class="noop" title="Line 94" id="line94">
-                    <td>94</td><td></td><td></td><td><code>        }</code></td>
+                    <td>94</td><td></td><td></td><td><code></code></td>
                 </tr>
-                <tr class="noop" title="Line 95" id="line95">
-                    <td>95</td><td></td><td></td><td><code>      }</code></td>
+                <tr class="lineCov" title="Line 95" id="line95">
+                    <td>95</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td>1</td><td><code>    void $closeWithError(Object error, [StackTrace? st]) {</code></td>
                 </tr>
-                <tr class="noop" title="Line 96" id="line96">
-                    <td>96</td><td></td><td></td><td><code>      // wait for the streamId...</code></td>
+                <tr class="lineCov" title="Line 96" id="line96">
+                    <td>96</td><td></td><td>3</td><td><code>      _controller.safeAddError(SquadronException.from(error, st, command));</code></td>
                 </tr>
                 <tr class="lineCov" title="Line 97" id="line97">
-                    <td>97</td><td></td><td>3</td><td><code>      return streamIdCompleter.future.then((streamId) {</code></td>
+                    <td>97</td><td></td><td>2</td><td><code>      _controller.close();</code></td>
                 </tr>
-                <tr class="lineCov" title="Line 98" id="line98">
-                    <td>98</td><td></td><td>1</td><td><code>        while (count &gt; 0) {</code></td>
+                <tr class="noop" title="Line 98" id="line98">
+                    <td>98</td><td></td><td></td><td><code>    }</code></td>
                 </tr>
-                <tr class="lineNoCov" title="Line 99" id="line99">
-                    <td>99</td><td></td><td>0</td><td><code>          count--;</code></td>
+                <tr class="noop" title="Line 99" id="line99">
+                    <td>99</td><td></td><td></td><td><code></code></td>
                 </tr>
-                <tr class="lineNoCov" title="Line 100" id="line100">
-                    <td>100</td><td></td><td>0</td><td><code>          sub.pause();</code></td>
+                <tr class="lineCov" title="Line 100" id="line100">
+                    <td>100</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td>1</td><td><code>    void $onListen() {</code></td>
                 </tr>
                 <tr class="noop" title="Line 101" id="line101">
-                    <td>101</td><td></td><td></td><td><code>        }</code></td>
+                    <td>101</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td></td><td><code>      try {</code></td>
                 </tr>
                 <tr class="noop" title="Line 102" id="line102">
-                    <td>102</td><td></td><td></td><td><code>        return streamId;</code></td>
+                    <td>102</td><td></td><td></td><td><code>        // do not send the request if the token is already canceled</code></td>
                 </tr>
-                <tr class="noop" title="Line 103" id="line103">
-                    <td>103</td><td></td><td></td><td><code>      });</code></td>
+                <tr class="lineCov" title="Line 103" id="line103">
+                    <td>103</td><td></td><td>1</td><td><code>        token?.throwIfCanceled();</code></td>
                 </tr>
                 <tr class="noop" title="Line 104" id="line104">
-                    <td>104</td><td></td><td></td><td><code>      // restore subscription pause</code></td>
+                    <td>104</td><td></td><td></td><td><code>        // send the request and start decoding responses</code></td>
                 </tr>
-                <tr class="noop" title="Line 105" id="line105">
-                    <td>105</td><td></td><td></td><td><code>    }</code></td>
+                <tr class="lineCov" title="Line 105" id="line105">
+                    <td>105</td><td></td><td>4</td><td><code>        _controller.attachSubscription(sendRequest().listen(</code></td>
                 </tr>
                 <tr class="noop" title="Line 106" id="line106">
-                    <td>106</td><td></td><td></td><td><code></code></td>
+                    <td>106</td><td></td><td></td><td><code>          streaming ? $decodeStreamOfResponses : $decodeSingleResponse,</code></td>
                 </tr>
-                <tr class="lineCov" title="Line 107" id="line107">
-                    <td>107</td><td></td><td>1</td><td><code>    Future&lt;void&gt; $onCancel() async {</code></td>
+                <tr class="noop" title="Line 107" id="line107">
+                    <td>107</td><td></td><td></td><td><code>          onError: $closeWithError,</code></td>
                 </tr>
                 <tr class="lineCov" title="Line 108" id="line108">
-                    <td>108</td><td></td><td>2</td><td><code>      final sub = _controller.subscription;</code></td>
+                    <td>108</td><td></td><td>2</td><td><code>          onDone: _controller.close,</code></td>
                 </tr>
                 <tr class="noop" title="Line 109" id="line109">
-                    <td>109</td><td></td><td></td><td><code>      if (streamIdCompleter != null &amp;&amp; sub != null) {</code></td>
+                    <td>109</td><td></td><td></td><td><code>          cancelOnError: false,</code></td>
                 </tr>
                 <tr class="noop" title="Line 110" id="line110">
-                    <td>110</td><td></td><td></td><td><code>        // this is a streaming operation and the subscription is active, so</code></td>
+                    <td>110</td><td></td><td></td><td><code>        ));</code></td>
                 </tr>
                 <tr class="noop" title="Line 111" id="line111">
-                    <td>111</td><td></td><td></td><td><code>        // we need to inform the worker that the stream has been canceled</code></td>
+                    <td>111</td><td><span title="Branch 0 was not taken" class="branch noTaken"></span></td><td></td><td><code>      } catch (ex, st) {</code></td>
                 </tr>
-                <tr class="lineCov" title="Line 112" id="line112">
-                    <td>112</td><td></td><td>1</td><td><code>        final streamId = await $getStreamId(sub);</code></td>
+                <tr class="lineNoCov" title="Line 112" id="line112">
+                    <td>112</td><td></td><td>0</td><td><code>        $closeWithError(ex, st);</code></td>
                 </tr>
                 <tr class="noop" title="Line 113" id="line113">
-                    <td>113</td><td></td><td></td><td><code>        if (streamId != null) {</code></td>
+                    <td>113</td><td></td><td></td><td><code>      }</code></td>
                 </tr>
-                <tr class="lineCov" title="Line 114" id="line114">
-                    <td>114</td><td></td><td>1</td><td><code>          channel.cancelStream(streamId);</code></td>
+                <tr class="noop" title="Line 114" id="line114">
+                    <td>114</td><td></td><td></td><td><code>    }</code></td>
                 </tr>
                 <tr class="noop" title="Line 115" id="line115">
-                    <td>115</td><td></td><td></td><td><code>        }</code></td>
+                    <td>115</td><td></td><td></td><td><code></code></td>
                 </tr>
-                <tr class="noop" title="Line 116" id="line116">
-                    <td>116</td><td></td><td></td><td><code>      }</code></td>
+                <tr class="lineCov" title="Line 116" id="line116">
+                    <td>116</td><td></td><td>2</td><td><code>    _controller = ForwardStreamController&lt;dynamic&gt;(</code></td>
                 </tr>
-                <tr class="lineCov" title="Line 117" id="line117">
-                    <td>117</td><td></td><td>1</td><td><code>      await sub?.cancel();</code></td>
+                <tr class="noop" title="Line 117" id="line117">
+                    <td>117</td><td></td><td></td><td><code>      onListen: $onListen,</code></td>
                 </tr>
-                <tr class="noop" title="Line 118" id="line118">
-                    <td>118</td><td></td><td></td><td><code>    }</code></td>
+                <tr class="lineCov" title="Line 118" id="line118">
+                    <td>118</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td>3</td><td><code>      onCancel: () =&gt; _cancelFuture = $onCancel(),</code></td>
                 </tr>
                 <tr class="noop" title="Line 119" id="line119">
-                    <td>119</td><td></td><td></td><td><code></code></td>
+                    <td>119</td><td></td><td></td><td><code>    );</code></td>
                 </tr>
-                <tr class="lineCov" title="Line 120" id="line120">
-                    <td>120</td><td></td><td>1</td><td><code>    void $closeWithError(Object error, [StackTrace? st]) {</code></td>
+                <tr class="noop" title="Line 120" id="line120">
+                    <td>120</td><td></td><td></td><td><code>  }</code></td>
                 </tr>
-                <tr class="lineCov" title="Line 121" id="line121">
-                    <td>121</td><td></td><td>3</td><td><code>      _controller.safeAddError(SquadronException.from(error, st, command));</code></td>
+                <tr class="noop" title="Line 121" id="line121">
+                    <td>121</td><td></td><td></td><td><code></code></td>
                 </tr>
-                <tr class="lineCov" title="Line 122" id="line122">
-                    <td>122</td><td></td><td>2</td><td><code>      _controller.close();</code></td>
+                <tr class="noop" title="Line 122" id="line122">
+                    <td>122</td><td></td><td></td><td><code>  late final ForwardStreamController&lt;dynamic&gt; _controller;</code></td>
                 </tr>
                 <tr class="noop" title="Line 123" id="line123">
-                    <td>123</td><td></td><td></td><td><code>    }</code></td>
+                    <td>123</td><td></td><td></td><td><code>  Future&lt;void&gt;? _cancelFuture;</code></td>
                 </tr>
                 <tr class="noop" title="Line 124" id="line124">
                     <td>124</td><td></td><td></td><td><code></code></td>
                 </tr>
                 <tr class="lineCov" title="Line 125" id="line125">
-                    <td>125</td><td></td><td>1</td><td><code>    void $onListen() {</code></td>
+                    <td>125</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td>3</td><td><code>  Stream&lt;dynamic&gt; get stream =&gt; _controller.stream;</code></td>
                 </tr>
                 <tr class="noop" title="Line 126" id="line126">
-                    <td>126</td><td></td><td></td><td><code>      try {</code></td>
+                    <td>126</td><td></td><td></td><td><code></code></td>
                 </tr>
-                <tr class="noop" title="Line 127" id="line127">
-                    <td>127</td><td></td><td></td><td><code>        // do not send the request if the token is already canceled</code></td>
+                <tr class="lineCov" title="Line 127" id="line127">
+                    <td>127</td><td><span title="Branch 0 was taken 2 times" class="branch taken"></span></td><td>5</td><td><code>  Future&lt;void&gt; get done =&gt; _controller.done.whenComplete(() async {</code></td>
                 </tr>
                 <tr class="lineCov" title="Line 128" id="line128">
-                    <td>128</td><td></td><td>1</td><td><code>        token?.throwIfCanceled();</code></td>
+                    <td>128</td><td></td><td>1</td><td><code>        await _cancelFuture;</code></td>
                 </tr>
                 <tr class="noop" title="Line 129" id="line129">
-                    <td>129</td><td></td><td></td><td><code>        // send the request and start decoding responses</code></td>
+                    <td>129</td><td></td><td></td><td><code>      });</code></td>
                 </tr>
-                <tr class="lineCov" title="Line 130" id="line130">
-                    <td>130</td><td></td><td>4</td><td><code>        _controller.attachSubscription(sendRequest().listen(</code></td>
-                </tr>
-                <tr class="noop" title="Line 131" id="line131">
-                    <td>131</td><td></td><td></td><td><code>          streaming ? $decodeStreamOfResponses : $decodeSingleResponse,</code></td>
-                </tr>
-                <tr class="noop" title="Line 132" id="line132">
-                    <td>132</td><td></td><td></td><td><code>          onError: $closeWithError,</code></td>
-                </tr>
-                <tr class="lineCov" title="Line 133" id="line133">
-                    <td>133</td><td></td><td>2</td><td><code>          onDone: _controller.close,</code></td>
-                </tr>
-                <tr class="noop" title="Line 134" id="line134">
-                    <td>134</td><td></td><td></td><td><code>          cancelOnError: false,</code></td>
-                </tr>
-                <tr class="noop" title="Line 135" id="line135">
-                    <td>135</td><td></td><td></td><td><code>        ));</code></td>
-                </tr>
-                <tr class="noop" title="Line 136" id="line136">
-                    <td>136</td><td></td><td></td><td><code>      } catch (ex, st) {</code></td>
-                </tr>
-                <tr class="lineNoCov" title="Line 137" id="line137">
-                    <td>137</td><td></td><td>0</td><td><code>        $closeWithError(ex, st);</code></td>
-                </tr>
-                <tr class="noop" title="Line 138" id="line138">
-                    <td>138</td><td></td><td></td><td><code>      }</code></td>
-                </tr>
-                <tr class="noop" title="Line 139" id="line139">
-                    <td>139</td><td></td><td></td><td><code>    }</code></td>
-                </tr>
-                <tr class="noop" title="Line 140" id="line140">
-                    <td>140</td><td></td><td></td><td><code></code></td>
-                </tr>
-                <tr class="lineCov" title="Line 141" id="line141">
-                    <td>141</td><td></td><td>2</td><td><code>    _controller = ForwardStreamController&lt;dynamic&gt;(</code></td>
-                </tr>
-                <tr class="noop" title="Line 142" id="line142">
-                    <td>142</td><td></td><td></td><td><code>      onListen: $onListen,</code></td>
-                </tr>
-                <tr class="noop" title="Line 143" id="line143">
-                    <td>143</td><td></td><td></td><td><code>      onCancel: $onCancel,</code></td>
-                </tr>
-                <tr class="noop" title="Line 144" id="line144">
-                    <td>144</td><td></td><td></td><td><code>    );</code></td>
-                </tr>
-                <tr class="noop" title="Line 145" id="line145">
-                    <td>145</td><td></td><td></td><td><code>  }</code></td>
-                </tr>
-                <tr class="noop" title="Line 146" id="line146">
-                    <td>146</td><td></td><td></td><td><code></code></td>
-                </tr>
-                <tr class="noop" title="Line 147" id="line147">
-                    <td>147</td><td></td><td></td><td><code>  late final ForwardStreamController&lt;dynamic&gt; _controller;</code></td>
-                </tr>
-                <tr class="noop" title="Line 148" id="line148">
-                    <td>148</td><td></td><td></td><td><code></code></td>
-                </tr>
-                <tr class="lineCov" title="Line 149" id="line149">
-                    <td>149</td><td></td><td>3</td><td><code>  Stream&lt;dynamic&gt; get stream =&gt; _controller.stream;</code></td>
-                </tr>
-                <tr class="noop" title="Line 150" id="line150">
-                    <td>150</td><td></td><td></td><td><code></code></td>
-                </tr>
-                <tr class="lineCov" title="Line 151" id="line151">
-                    <td>151</td><td></td><td>3</td><td><code>  Future&lt;void&gt; get done =&gt; _controller.done;</code></td>
-                </tr>
-                <tr class="noop" title="Line 152" id="line152">
-                    <td>152</td><td></td><td></td><td><code>}</code></td>
+                <tr class="noop" title="Line 130" id="line130">
+                    <td>130</td><td></td><td></td><td><code>}</code></td>
                 </tr>
             </tbody>
         </table>

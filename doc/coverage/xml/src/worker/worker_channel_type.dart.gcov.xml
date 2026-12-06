@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<?xml-stylesheet type="text/xsl" href="../../jgenhtml.xsl"?><coverage branch-rate="0.36842105" branches-covered="7" branches-valid="19" complexity="0" date="2026-12-06" filename="worker_channel_type.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="0.33333334" lines-covered="7" lines-valid="21" package="src/worker" testname="lcov.info" version="1.6">
+    <lines>
+        <line number="1">
+            <code>import '../squadron_platform_type.dart';</code>
+        </line>
+        <line number="2">
+            <code/>
+        </line>
+        <line number="3">
+            <code>enum WorkerChannelType {</code>
+        </line>
+        <line number="4">
+            <code>  unknown('Unknown'),</code>
+        </line>
+        <line number="5">
+            <code>  inProc('InProc'),</code>
+        </line>
+        <line number="6">
+            <code>  ipc('IPC'),</code>
+        </line>
+        <line number="7">
+            <code>  js('JavaScript'),</code>
+        </line>
+        <line number="8">
+            <code>  wasm('Web Assembly');</code>
+        </line>
+        <line number="9">
+            <code/>
+        </line>
+        <line number="10">
+            <code>  const WorkerChannelType(this.label);</code>
+        </line>
+        <line number="11">
+            <code/>
+        </line>
+        <line number="12">
+            <code>  final String label;</code>
+        </line>
+        <line number="13">
+            <code/>
+        </line>
+        <line hits="2" number="14">
+            <code>  bool get isInProc =&gt; this == inProc;</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="15">
+            <code>  bool get isIpc =&gt; this == ipc;</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="16">
+            <code>  bool get isJs =&gt; this == js;</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="17">
+            <code>  bool get isWasm =&gt; this == wasm;</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="18">
+            <code/>
+        </line>
+        <line hits="2" number="19">
+            <code>  bool get isVm =&gt; isInProc || isIpc;</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="0" number="20">
+            <code>  bool get isWeb =&gt; isJs || isWasm;</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="21">
+            <code/>
+        </line>
+        <line hits="1" number="22">
+            <code>  SquadronPlatformType get platform =&gt; switch (this) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="1" number="23">
+            <code>        inProc =&gt; SquadronPlatformType.vm,</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="0" number="24">
+            <code>        ipc =&gt; SquadronPlatformType.vm,</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="25">
+            <code>        js =&gt; SquadronPlatformType.js,</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="26">
+            <code>        wasm =&gt; SquadronPlatformType.wasm,</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="27">
+            <code>        unknown =&gt; SquadronPlatformType.unknown,</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="28">
+            <code>      };</code>
+        </line>
+        <line number="29">
+            <code/>
+        </line>
+        <line hits="0" number="30">
+            <code>  static WorkerChannelType? tryParse(String label) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="31">
+            <code>    label = label.toLowerCase();</code>
+        </line>
+        <line hits="0" number="32">
+            <code>    if (label == inProc.label.toLowerCase()) return inProc;</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="33">
+            <code>    if (label == ipc.label.toLowerCase()) return ipc;</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="34">
+            <code>    if (label == js.label.toLowerCase()) return js;</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="35">
+            <code>    if (label == wasm.label.toLowerCase()) return wasm;</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="36">
+            <code>    if (label == unknown.label.toLowerCase()) return unknown;</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="37">
+            <code>    return null;</code>
+        </line>
+        <line number="38">
+            <code>  }</code>
+        </line>
+        <line number="39">
+            <code/>
+        </line>
+        <line hits="0" number="40">
+            <code>  @override</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="41">
+            <code>  String toString() =&gt; label;</code>
+        </line>
+        <line number="42">
+            <code>}</code>
+        </line>
+    </lines>
+    <config branch-coverage="true" description-file="false" function-coverage="true" genhtml_hi_limit="90" genhtml_med_limit="75" legend="false" no-sort="false" no-source="false" show-details="false"/>
+    <base href="../../"/>
+    <base href="../../"/>
+</coverage>

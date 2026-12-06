@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<?xml-stylesheet type="text/xsl" href="../../jgenhtml.xsl"?><coverage branch-rate="NaN" branches-covered="0" branches-valid="0" complexity="0" date="2026-11-07" filename="_pool_worker.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="1.0" lines-covered="18" lines-valid="18" package="src/pool" testname="lcov.info" version="1.6">
+<?xml-stylesheet type="text/xsl" href="../../jgenhtml.xsl"?><coverage branch-rate="0.84615386" branches-covered="11" branches-valid="13" complexity="0" date="2026-12-06" filename="_pool_worker.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="1.0" lines-covered="18" lines-valid="18" package="src/pool" testname="lcov.info" version="1.6">
     <lines>
         <line number="1">
             <code>import '../stats/worker_stat.dart';</code>
@@ -28,6 +28,9 @@
         <line hits="1" number="9">
             <code>  PoolWorker(this.worker, this._maxWorkload) : _capacity = _maxWorkload;</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="10">
             <code/>
@@ -65,6 +68,9 @@
         <line hits="2" number="21">
             <code>  int get capacity =&gt; _capacity;</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="22">
             <code/>
@@ -75,6 +81,9 @@
         <line hits="6" number="24">
             <code>  bool get isIdle =&gt; worker.isStopped || _capacity == _maxWorkload;</code>
             <hit count="6" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="25">
             <code/>
@@ -85,6 +94,9 @@
         <line hits="3" number="27">
             <code>  bool get isStopped =&gt; worker.isStopped;</code>
             <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="28">
             <code/>
@@ -95,6 +107,9 @@
         <line hits="1" number="30">
             <code>  Future&lt;void&gt; run(WorkerTask task) {</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="31">
             <code>    _lastStart = _startSequence++;</code>
@@ -107,6 +122,9 @@
         <line hits="4" number="33">
             <code>    return task.run(worker).whenComplete(() {</code>
             <hit count="4" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="34">
             <code>      _capacity++;</code>
@@ -115,6 +133,9 @@
         <line hits="3" number="35">
             <code>      if (_capacity == _maxWorkload) {</code>
             <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="1" number="36">
             <code>        _lastStart = null;</code>
@@ -138,22 +159,33 @@
         <line hits="1" number="42">
             <code>  static int compareCapacity(PoolWorker a, PoolWorker b) {</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="6" number="43">
             <code>    if (a.capacity != b.capacity) return a.capacity.compareTo(b.capacity);</code>
             <hit count="6" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="3" number="44">
             <code>    if (a._lastStart == b._lastStart) return 0;</code>
             <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="1" number="45">
             <code>    if (a._lastStart == null) return -1;</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
         </line>
         <line hits="1" number="46">
             <code>    if (b._lastStart == null) return 1;</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
         </line>
         <line hits="3" number="47">
             <code>    return b._lastStart!.compareTo(a._lastStart!);</code>
@@ -168,6 +200,9 @@
         <line hits="3" number="50">
             <code>  static WorkerStat getStats(PoolWorker w) =&gt; w.worker.getStats();</code>
             <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="51">
             <code>}</code>

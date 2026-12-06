@@ -18,7 +18,7 @@
                     <dt>Test</dt>
                     <dd>lcov.info</dd>
                     <dt>Date</dt>
-                    <dd>2026-11-07</dd>
+                    <dd>2026-12-06</dd>
                     <dt class="legend">Legend</dt>
                     <dd class="legend">
                         <dl class="legend">
@@ -46,7 +46,7 @@
                             <th scope="row">Functions</th><td>0</td><td>0</td><td class="high">-</td>
                         </tr>
                         <tr>
-                            <th scope="row">Branches</th><td>0</td><td>0</td><td class="high">-</td>
+                            <th scope="row">Branches</th><td>1</td><td>6</td><td class="low">16.7%</td>
                         </tr>
                     </tbody>
                 </table>
@@ -91,7 +91,7 @@
                     <td>10</td><td></td><td></td><td><code>class TaskTerminatedException implements SquadronError, CanceledException {</code></td>
                 </tr>
                 <tr class="lineCov" title="Line 11" id="line11">
-                    <td>11</td><td></td><td>1</td><td><code>  TaskTerminatedException(this.message, [this.stackTrace]);</code></td>
+                    <td>11</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td>1</td><td><code>  TaskTerminatedException(this.message, [this.stackTrace]);</code></td>
                 </tr>
                 <tr class="noop" title="Line 12" id="line12">
                     <td>12</td><td></td><td></td><td><code></code></td>
@@ -115,7 +115,7 @@
                     <td>18</td><td></td><td></td><td><code></code></td>
                 </tr>
                 <tr class="lineNoCov" title="Line 19" id="line19">
-                    <td>19</td><td></td><td>0</td><td><code>  @override</code></td>
+                    <td>19</td><td><span title="Branch 0 was not taken" class="branch noTaken"></span></td><td>0</td><td><code>  @override</code></td>
                 </tr>
                 <tr class="lineNoCov" title="Line 20" id="line20">
                     <td>20</td><td></td><td>0</td><td><code>  String toString() =&gt; jsonEncode(serialize());</code></td>
@@ -124,7 +124,7 @@
                     <td>21</td><td></td><td></td><td><code></code></td>
                 </tr>
                 <tr class="lineNoCov" title="Line 22" id="line22">
-                    <td>22</td><td></td><td>0</td><td><code>  @override</code></td>
+                    <td>22</td><td><span title="Branch 0 was not taken" class="branch noTaken"></span></td><td>0</td><td><code>  @override</code></td>
                 </tr>
                 <tr class="lineNoCov" title="Line 23" id="line23">
                     <td>23</td><td></td><td>0</td><td><code>  List serialize() =&gt; List.unmodifiable(</code></td>
@@ -157,13 +157,13 @@
                     <td>32</td><td></td><td></td><td><code>extension TaskTerminatedExceptionExt on TaskTerminatedException {</code></td>
                 </tr>
                 <tr class="lineNoCov" title="Line 33" id="line33">
-                    <td>33</td><td></td><td>0</td><td><code>  static TaskTerminatedException? deserialize(List? props) {</code></td>
+                    <td>33</td><td><span title="Branch 0 was not taken" class="branch noTaken"></span></td><td>0</td><td><code>  static TaskTerminatedException? deserialize(List? props) {</code></td>
                 </tr>
                 <tr class="noop" title="Line 34" id="line34">
-                    <td>34</td><td></td><td></td><td><code>    if (props == null) return null;</code></td>
+                    <td>34</td><td><span title="Branch 0 was not taken" class="branch noTaken"></span></td><td></td><td><code>    if (props == null) return null;</code></td>
                 </tr>
                 <tr class="lineNoCov" title="Line 35" id="line35">
-                    <td>35</td><td></td><td>0</td><td><code>    if (props[_$type] != $taskTerminatedExceptionType) return null;</code></td>
+                    <td>35</td><td><span title="Branch 0 was not taken" class="branch noTaken"></span></td><td>0</td><td><code>    if (props[_$type] != $taskTerminatedExceptionType) return null;</code></td>
                 </tr>
                 <tr class="lineNoCov" title="Line 36" id="line36">
                     <td>36</td><td></td><td>0</td><td><code>    return TaskTerminatedException(</code></td>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<?xml-stylesheet type="text/xsl" href="../../jgenhtml.xsl"?><coverage branch-rate="NaN" branches-covered="0" branches-valid="0" complexity="0" date="2026-11-07" filename="_worker_value_task.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="0.8947368" lines-covered="17" lines-valid="19" package="src/pool" testname="lcov.info" version="1.6">
+<?xml-stylesheet type="text/xsl" href="../../jgenhtml.xsl"?><coverage branch-rate="0.90909094" branches-covered="10" branches-valid="11" complexity="0" date="2026-12-06" filename="_worker_value_task.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="0.8947368" lines-covered="17" lines-valid="19" package="src/pool" testname="lcov.info" version="1.6">
     <lines>
         <line number="1">
             <code>import 'dart:async';</code>
@@ -37,6 +37,9 @@
         <line hits="2" number="12">
             <code>  WorkerValueTask(this._computer, PerfCounter? counter) : super(counter);</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="13">
             <code/>
@@ -55,6 +58,7 @@
         </line>
         <line hits="0" number="18">
             <code>  @override</code>
+            <branch block="0" number="0" taken="0"/>
         </line>
         <line hits="0" number="19">
             <code>  Future&lt;void&gt; get done =&gt; _done.future;</code>
@@ -65,6 +69,9 @@
         <line hits="1" number="21">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="22">
             <code>  Future&lt;T&gt; get value =&gt; _result.future;</code>
@@ -76,10 +83,16 @@
         <line hits="1" number="24">
             <code>  void _failure(SquadronException exception) {</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="25">
             <code>    if (!_result.isCompleted) {</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="26">
             <code>      _result.completeError(exception);</code>
@@ -97,10 +110,16 @@
         <line hits="1" number="30">
             <code>  void _success(dynamic data) {</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="31">
             <code>    if (!_result.isCompleted) {</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="32">
             <code>      _result.complete(data);</code>
@@ -118,6 +137,9 @@
         <line hits="1" number="36">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="37">
             <code>  void cancel([String? message]) {</code>
@@ -139,12 +161,18 @@
         <line hits="1" number="42">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="43">
             <code>  Future&lt;bool&gt; execute(W worker) async {</code>
         </line>
         <line number="44">
             <code>    try {</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="1" number="45">
             <code>      throwIfCanceled();</code>
@@ -163,6 +191,9 @@
         </line>
         <line number="49">
             <code>    } catch (ex, st) {</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="50">
             <code>      _failure(SquadronException.from(ex, st));</code>

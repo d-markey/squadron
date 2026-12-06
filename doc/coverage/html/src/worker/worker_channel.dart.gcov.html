@@ -18,7 +18,7 @@
                     <dt>Test</dt>
                     <dd>lcov.info</dd>
                     <dt>Date</dt>
-                    <dd>2026-11-07</dd>
+                    <dd>2026-12-06</dd>
                     <dt class="legend">Legend</dt>
                     <dd class="legend">
                         <dl class="legend">
@@ -46,7 +46,7 @@
                             <th scope="row">Functions</th><td>0</td><td>0</td><td class="high">-</td>
                         </tr>
                         <tr>
-                            <th scope="row">Branches</th><td>0</td><td>0</td><td class="high">-</td>
+                            <th scope="row">Branches</th><td>1</td><td>1</td><td class="high">100.0%</td>
                         </tr>
                     </tbody>
                 </table>
@@ -76,7 +76,7 @@
                     <td>5</td><td></td><td></td><td><code>import '../_impl/xplat/_worker_channel.dart'</code></td>
                 </tr>
                 <tr class="noop" title="Line 6" id="line6">
-                    <td>6</td><td></td><td></td><td><code>    if (dart.library.io) '../_impl/native/_worker_channel.dart'</code></td>
+                    <td>6</td><td></td><td></td><td><code>    if (dart.library.io) '../_impl/native/inproc/_worker_channel.dart'</code></td>
                 </tr>
                 <tr class="noop" title="Line 7" id="line7">
                     <td>7</td><td></td><td></td><td><code>    if (dart.library.html) '../_impl/web/_worker_channel.dart'</code></td>
@@ -148,7 +148,7 @@
                     <td>29</td><td></td><td></td><td><code>  /// version does not check arguments for transferable objects.</code></td>
                 </tr>
                 <tr class="noop" title="Line 30" id="line30">
-                    <td>30</td><td></td><td></td><td><code>  void reply(dynamic data);</code></td>
+                    <td>30</td><td></td><td></td><td><code>  FutureOr&lt;void&gt; reply(dynamic data);</code></td>
                 </tr>
                 <tr class="noop" title="Line 31" id="line31">
                     <td>31</td><td></td><td></td><td><code></code></td>
@@ -163,7 +163,7 @@
                     <td>34</td><td></td><td></td><td><code>  /// version checks arguments for transferable objects.</code></td>
                 </tr>
                 <tr class="noop" title="Line 35" id="line35">
-                    <td>35</td><td></td><td></td><td><code>  void inspectAndReply(dynamic data);</code></td>
+                    <td>35</td><td></td><td></td><td><code>  FutureOr&lt;void&gt; inspectAndReply(dynamic data);</code></td>
                 </tr>
                 <tr class="noop" title="Line 36" id="line36">
                     <td>36</td><td></td><td></td><td><code></code></td>
@@ -175,7 +175,7 @@
                     <td>38</td><td></td><td></td><td><code>  /// client.</code></td>
                 </tr>
                 <tr class="noop" title="Line 39" id="line39">
-                    <td>39</td><td></td><td></td><td><code>  void log(LogEvent message);</code></td>
+                    <td>39</td><td></td><td></td><td><code>  FutureOr&lt;void&gt; log(LogEvent message);</code></td>
                 </tr>
                 <tr class="noop" title="Line 40" id="line40">
                     <td>40</td><td></td><td></td><td><code></code></td>
@@ -193,7 +193,7 @@
                     <td>44</td><td></td><td></td><td><code>  /// Sends a [WorkerResponse.closeStream] to the worker client.</code></td>
                 </tr>
                 <tr class="noop" title="Line 45" id="line45">
-                    <td>45</td><td></td><td></td><td><code>  void closeStream();</code></td>
+                    <td>45</td><td></td><td></td><td><code>  FutureOr&lt;void&gt; closeStream();</code></td>
                 </tr>
                 <tr class="noop" title="Line 46" id="line46">
                     <td>46</td><td></td><td></td><td><code></code></td>
@@ -202,7 +202,7 @@
                     <td>47</td><td></td><td></td><td><code>  /// Sends a [WorkerResponse] with the specified error to the worker client.</code></td>
                 </tr>
                 <tr class="noop" title="Line 48" id="line48">
-                    <td>48</td><td></td><td></td><td><code>  void error(Object err, [StackTrace? stacktrace, int? command]);</code></td>
+                    <td>48</td><td></td><td></td><td><code>  FutureOr&lt;void&gt; error(Object err, [StackTrace? stacktrace, int? command]);</code></td>
                 </tr>
                 <tr class="noop" title="Line 49" id="line49">
                     <td>49</td><td></td><td></td><td><code></code></td>
@@ -211,7 +211,7 @@
                     <td>50</td><td></td><td></td><td><code>  /// Deserializes a [Channel] from an opaque [channelInfo].</code></td>
                 </tr>
                 <tr class="lineCov" title="Line 51" id="line51">
-                    <td>51</td><td></td><td>1</td><td><code>  static WorkerChannel? deserialize(PlatformChannel? channelInfo,</code></td>
+                    <td>51</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td>1</td><td><code>  static WorkerChannel? deserialize(PlatformChannel? channelInfo,</code></td>
                 </tr>
                 <tr class="noop" title="Line 52" id="line52">
                     <td>52</td><td></td><td></td><td><code>          [Logger? logger]) =&gt;</code></td>

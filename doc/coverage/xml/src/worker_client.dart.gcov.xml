@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<?xml-stylesheet type="text/xsl" href="../jgenhtml.xsl"?><coverage branch-rate="NaN" branches-covered="0" branches-valid="0" complexity="0" date="2026-11-07" filename="worker_client.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="0.5" lines-covered="5" lines-valid="10" package="src" testname="lcov.info" version="1.6">
+<?xml-stylesheet type="text/xsl" href="../jgenhtml.xsl"?><coverage branch-rate="0.875" branches-covered="7" branches-valid="8" complexity="0" date="2026-12-06" filename="worker_client.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="0.875" lines-covered="21" lines-valid="24" package="src" testname="lcov.info" version="1.6">
     <lines>
         <line number="1">
             <code>import 'dart:async';</code>
@@ -23,13 +23,13 @@
             <code>import 'invoker.dart';</code>
         </line>
         <line number="8">
-            <code>import 'tokens/_squadron_cancelation_token.dart';</code>
+            <code>import 'tokens/_squadron_cancelation_token_manager.dart';</code>
         </line>
         <line number="9">
-            <code>import 'typedefs.dart';</code>
+            <code>import 'tokens/cancelation_token_manager.dart';</code>
         </line>
         <line number="10">
-            <code>import 'worker/worker.dart';</code>
+            <code>import 'typedefs.dart';</code>
         </line>
         <line number="11">
             <code>import 'worker/worker_request.dart';</code>
@@ -59,125 +59,256 @@
             <code>  /// from the target [Worker].</code>
         </line>
         <line hits="1" number="20">
-            <code>  WorkerClient(this.channel);</code>
+            <code>  WorkerClient(this.channel, {CancelationTokenManager? cancelationTokenManager})</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="21">
-            <code/>
+            <code>      : _cancelationTokenManager =</code>
         </line>
         <line number="22">
-            <code>  /// The [Channel] to communicate with the [Worker].</code>
+            <code>            (cancelationTokenManager as SquadronCancelationTokenManager?) ??</code>
         </line>
-        <line number="23">
-            <code>  final Channel channel;</code>
+        <line hits="1" number="23">
+            <code>                SquadronCancelationTokenManager();</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
         </line>
         <line number="24">
             <code/>
         </line>
-        <line hits="0" number="25">
-            <code>  @override</code>
+        <line number="25">
+            <code>  /// The [Channel] to communicate with the [Worker].</code>
         </line>
         <line number="26">
-            <code>  void release() {</code>
+            <code>  final Channel channel;</code>
         </line>
-        <line hits="0" number="27">
-            <code>    channel.close();</code>
+        <line number="27">
+            <code/>
         </line>
-        <line hits="0" number="28">
-            <code>    super.release();</code>
+        <line number="28">
+            <code>  /// Token manager for this client.</code>
         </line>
         <line number="29">
-            <code>  }</code>
+            <code>  final SquadronCancelationTokenManager _cancelationTokenManager;</code>
         </line>
         <line number="30">
             <code/>
         </line>
-        <line number="31">
-            <code>  /// Sends a command to the [Worker].</code>
-        </line>
-        <line hits="1" number="32">
+        <line hits="0" number="31">
             <code>  @override</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
         </line>
-        <line number="33">
-            <code>  Future&lt;dynamic&gt; send(int command,</code>
+        <line number="32">
+            <code>  void release() {</code>
         </line>
-        <line number="34">
-            <code>          {List args = const [],</code>
+        <line hits="0" number="33">
+            <code>    channel.close();</code>
+        </line>
+        <line hits="0" number="34">
+            <code>    super.release();</code>
         </line>
         <line number="35">
-            <code>          CancelationToken? token,</code>
+            <code>  }</code>
         </line>
         <line number="36">
-            <code>          bool inspectRequest = false,</code>
-        </line>
-        <line number="37">
-            <code>          bool inspectResponse = false}) =&gt;</code>
-        </line>
-        <line hits="2" number="38">
-            <code>      channel.sendRequest(command, args,</code>
-            <hit count="2" name="&lt;unnamed&gt;"/>
-        </line>
-        <line hits="0" number="39">
-            <code>          token: token?.wrap(),</code>
-        </line>
-        <line number="40">
-            <code>          inspectRequest: inspectRequest,</code>
-        </line>
-        <line number="41">
-            <code>          inspectResponse: inspectResponse);</code>
-        </line>
-        <line number="42">
             <code/>
         </line>
-        <line number="43">
-            <code>  /// Sends a streaming command to the [Worker].</code>
+        <line number="37">
+            <code>  /// Sends a command to the [Worker].</code>
         </line>
-        <line hits="1" number="44">
+        <line hits="1" number="38">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="39">
+            <code>  Future&lt;dynamic&gt; send(int command,</code>
+        </line>
+        <line number="40">
+            <code>      {List args = const [],</code>
+        </line>
+        <line number="41">
+            <code>      CancelationToken? token,</code>
+        </line>
+        <line number="42">
+            <code>      bool inspectRequest = false,</code>
+        </line>
+        <line number="43">
+            <code>      bool inspectResponse = false}) async {</code>
+        </line>
+        <line hits="3" number="44">
+            <code>    final squadronToken = _cancelationTokenManager.getOrCreate(token, channel);</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
         </line>
         <line number="45">
-            <code>  Stream&lt;dynamic&gt; stream(int command,</code>
+            <code>    try {</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
-        <line number="46">
-            <code>          {List args = const [],</code>
-        </line>
-        <line number="47">
-            <code>          CancelationToken? token,</code>
-        </line>
-        <line number="48">
-            <code>          bool inspectRequest = false,</code>
-        </line>
-        <line number="49">
-            <code>          bool inspectResponse = false}) =&gt;</code>
-        </line>
-        <line hits="2" number="50">
-            <code>      channel.sendStreamingRequest(command, args,</code>
+        <line hits="2" number="46">
+            <code>      return await channel.sendRequest(command, args,</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
         </line>
-        <line hits="0" number="51">
-            <code>          token: token?.wrap(),</code>
+        <line number="47">
+            <code>          token: squadronToken,</code>
         </line>
-        <line number="52">
+        <line number="48">
             <code>          inspectRequest: inspectRequest,</code>
         </line>
-        <line number="53">
+        <line number="49">
             <code>          inspectResponse: inspectResponse);</code>
+        </line>
+        <line number="50">
+            <code>    } finally {</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="51">
+            <code>      _cancelationTokenManager.release(squadronToken);</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="52">
+            <code>    }</code>
+        </line>
+        <line number="53">
+            <code>  }</code>
         </line>
         <line number="54">
             <code/>
         </line>
         <line number="55">
-            <code>  /// Local worker clients do not need an [operations] map.</code>
+            <code>  /// Sends a streaming command to the [Worker].</code>
         </line>
-        <line number="56">
+        <line hits="1" number="56">
             <code>  @override</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="57">
-            <code>  final OperationsMap operations = WorkerService.noOperations;</code>
+            <code>  Stream&lt;dynamic&gt; stream(int command,</code>
         </line>
         <line number="58">
+            <code>      {List args = const [],</code>
+        </line>
+        <line number="59">
+            <code>      CancelationToken? token,</code>
+        </line>
+        <line number="60">
+            <code>      bool inspectRequest = false,</code>
+        </line>
+        <line number="61">
+            <code>      bool inspectResponse = false}) {</code>
+        </line>
+        <line hits="3" number="62">
+            <code>    final squadronToken = _cancelationTokenManager.getOrCreate(token, channel);</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="63">
+            <code>    final controller = StreamController&lt;dynamic&gt;();</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="64">
+            <code>    late final StreamSubscription sub;</code>
+        </line>
+        <line hits="1" number="65">
+            <code>    sub = channel</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="66">
+            <code>        .sendStreamingRequest(command, args,</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="67">
+            <code>            token: squadronToken,</code>
+        </line>
+        <line number="68">
+            <code>            inspectRequest: inspectRequest,</code>
+        </line>
+        <line number="69">
+            <code>            inspectResponse: inspectResponse)</code>
+        </line>
+        <line hits="1" number="70">
+            <code>        .listen(</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="71">
+            <code>      controller.add,</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="72">
+            <code>      onError: controller.addError,</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="73">
+            <code>      onDone: () {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="74">
+            <code>        _cancelationTokenManager.release(squadronToken);</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="75">
+            <code>        controller.close();</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="76">
+            <code>      },</code>
+        </line>
+        <line number="77">
+            <code>      cancelOnError: false,</code>
+        </line>
+        <line number="78">
+            <code>    );</code>
+        </line>
+        <line hits="2" number="79">
+            <code>    controller.onCancel = () {</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="1" number="80">
+            <code>      sub.cancel();</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="2" number="81">
+            <code>      _cancelationTokenManager.release(squadronToken);</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="82">
+            <code>    };</code>
+        </line>
+        <line hits="1" number="83">
+            <code>    return controller.stream;</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="84">
+            <code>  }</code>
+        </line>
+        <line number="85">
+            <code/>
+        </line>
+        <line number="86">
+            <code>  /// Local worker clients do not need an [operations] map.</code>
+        </line>
+        <line number="87">
+            <code>  @override</code>
+        </line>
+        <line number="88">
+            <code>  final OperationsMap operations = WorkerService.noOperations;</code>
+        </line>
+        <line number="89">
             <code>}</code>
         </line>
     </lines>

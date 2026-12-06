@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<?xml-stylesheet type="text/xsl" href="../../../jgenhtml.xsl"?><coverage branch-rate="NaN" branches-covered="0" branches-valid="0" complexity="0" date="2026-11-07" filename="_forward_stream_controller.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="0.96666664" lines-covered="29" lines-valid="30" package="src/_impl/xplat" testname="lcov.info" version="1.6">
+<?xml-stylesheet type="text/xsl" href="../../../jgenhtml.xsl"?><coverage branch-rate="0.8235294" branches-covered="14" branches-valid="17" complexity="0" date="2026-12-06" filename="_forward_stream_controller.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="0.9411765" lines-covered="32" lines-valid="34" package="src/_impl/xplat" testname="lcov.info" version="1.6">
     <lines>
         <line number="1">
             <code>import 'dart:async';</code>
@@ -25,6 +25,9 @@
         <line hits="1" number="8">
             <code>  ForwardStreamController(</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="9">
             <code>      {void Function()? onListen, FutureOr&lt;void&gt; Function()? onCancel}) {</code>
@@ -65,6 +68,9 @@
         <line hits="3" number="20">
             <code>  Stream&lt;T&gt; get stream =&gt; _controller.stream;</code>
             <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="21">
             <code/>
@@ -72,6 +78,9 @@
         <line hits="3" number="22">
             <code>  Future&lt;void&gt; get done =&gt; _controller.done;</code>
             <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="23">
             <code/>
@@ -79,6 +88,9 @@
         <line hits="3" number="24">
             <code>  bool get isClosed =&gt; _controller.isClosed;</code>
             <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="25">
             <code/>
@@ -92,6 +104,9 @@
         <line hits="2" number="28">
             <code>  StreamSubscription&lt;T&gt;? get subscription =&gt; _sub;</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="29">
             <code/>
@@ -99,181 +114,235 @@
         <line hits="3" number="30">
             <code>  void safeAdd(T data) =&gt; _controller.safeAdd(data);</code>
             <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="31">
             <code/>
         </line>
-        <line hits="3" number="32">
-            <code>  void safeAddError(SquadronException ex) =&gt; _controller.safeAddError(ex);</code>
-            <hit count="3" name="&lt;unnamed&gt;"/>
+        <line hits="1" number="32">
+            <code>  void safeAddError(Object error, [StackTrace? stackTrace, int? command]) =&gt;</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
-        <line number="33">
-            <code/>
+        <line hits="2" number="33">
+            <code>      _controller.safeAddError(</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
         </line>
         <line hits="1" number="34">
-            <code>  void close() {</code>
+            <code>        SquadronException.from(error, stackTrace, command),</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
         </line>
-        <line hits="2" number="35">
+        <line number="35">
+            <code>      );</code>
+        </line>
+        <line number="36">
+            <code/>
+        </line>
+        <line hits="1" number="37">
+            <code>  void close() {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="38">
             <code>    _controller.close();</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
         </line>
-        <line hits="1" number="36">
+        <line hits="1" number="39">
             <code>    if (_sub != null) {</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
-        <line hits="2" number="37">
+        <line hits="2" number="40">
             <code>      _sub!.cancel();</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
         </line>
-        <line hits="1" number="38">
+        <line hits="1" number="41">
             <code>      _sub = null;</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
         </line>
-        <line number="39">
+        <line number="42">
             <code>    }</code>
         </line>
-        <line number="40">
+        <line number="43">
             <code>  }</code>
         </line>
-        <line number="41">
+        <line number="44">
             <code/>
-        </line>
-        <line number="42">
-            <code>  int _pauses = 0;</code>
-        </line>
-        <line number="43">
-            <code/>
-        </line>
-        <line hits="1" number="44">
-            <code>  void _pause() {</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
         </line>
         <line number="45">
-            <code>    // per Dart documentation https://api.dart.dev/dart-async/StreamSubscription/pause.html</code>
+            <code>  int _pauses = 0;</code>
         </line>
         <line number="46">
+            <code/>
+        </line>
+        <line hits="1" number="47">
+            <code>  void _pause() {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="48">
+            <code>    // per Dart documentation https://api.dart.dev/dart-async/StreamSubscription/pause.html</code>
+        </line>
+        <line number="49">
             <code>    // If the subscription is paused more than once, an equal number of resumes</code>
         </line>
-        <line number="47">
+        <line number="50">
             <code>    // must be performed to resume the stream</code>
         </line>
-        <line hits="2" number="48">
+        <line hits="2" number="51">
             <code>    _pauses++;</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
         </line>
-        <line number="49">
+        <line number="52">
             <code>  }</code>
         </line>
-        <line number="50">
+        <line number="53">
             <code/>
         </line>
-        <line hits="1" number="51">
+        <line hits="1" number="54">
             <code>  void _resume() {</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
-        <line hits="2" number="52">
+        <line hits="2" number="55">
             <code>    if (_pauses &gt; 0) {</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
-        <line number="53">
+        <line number="56">
             <code>      // per Dart documentation https://api.dart.dev/dart-async/StreamSubscription/pause.html</code>
         </line>
-        <line number="54">
+        <line number="57">
             <code>      // If the subscription is paused more than once, an equal number of resumes</code>
         </line>
-        <line number="55">
+        <line number="58">
             <code>      // must be performed to resume the stream</code>
         </line>
-        <line hits="2" number="56">
+        <line hits="2" number="59">
             <code>      _pauses--;</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
         </line>
-        <line number="57">
-            <code>    } else {</code>
-        </line>
-        <line number="58">
-            <code>      // per Dart documentation https://api.dart.dev/dart-async/StreamSubscription/resume.html</code>
-        </line>
-        <line number="59">
-            <code>      // It is safe to resume even when the subscription is not paused, and the</code>
-        </line>
         <line number="60">
-            <code>      // resume will have no effect.</code>
+            <code>    } else {</code>
+            <branch block="0" number="0" taken="0"/>
         </line>
         <line number="61">
-            <code>    }</code>
+            <code>      // per Dart documentation https://api.dart.dev/dart-async/StreamSubscription/resume.html</code>
         </line>
         <line number="62">
-            <code>  }</code>
+            <code>      // It is safe to resume even when the subscription is not paused, and the</code>
         </line>
         <line number="63">
-            <code/>
+            <code>      // resume will have no effect.</code>
         </line>
-        <line hits="1" number="64">
-            <code>  void attachSubscription(StreamSubscription&lt;T&gt; sub) {</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
-        </line>
-        <line hits="1" number="65">
-            <code>    if (_sub != null) {</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
-        </line>
-        <line hits="0" number="66">
-            <code>      throw SquadronErrorImpl.create(</code>
-        </line>
-        <line number="67">
-            <code>          'Invalid state: a subscription is already attached');</code>
-        </line>
-        <line number="68">
+        <line number="64">
             <code>    }</code>
         </line>
-        <line hits="1" number="69">
+        <line number="65">
+            <code>  }</code>
+        </line>
+        <line number="66">
+            <code/>
+        </line>
+        <line hits="1" number="67">
+            <code>  void attachSubscription(StreamSubscription&lt;T&gt; sub) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="1" number="68">
+            <code>    if (_sub != null) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="69">
+            <code>      throw SquadronErrorImpl.create(</code>
+        </line>
+        <line number="70">
+            <code>          'Invalid state: a subscription is already attached');</code>
+        </line>
+        <line number="71">
+            <code>    }</code>
+        </line>
+        <line hits="1" number="72">
             <code>    _sub = sub;</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
         </line>
-        <line number="70">
+        <line hits="2" number="73">
+            <code>    if (_controller.isClosed) {</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="74">
+            <code>      sub.cancel();</code>
+        </line>
+        <line number="75">
+            <code>      return;</code>
+        </line>
+        <line number="76">
+            <code>    }</code>
+        </line>
+        <line number="77">
             <code>    // pass pending pause events on to the subscription</code>
         </line>
-        <line hits="2" number="71">
+        <line hits="2" number="78">
             <code>    while (_pauses &gt; 0) {</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
-        <line hits="2" number="72">
+        <line hits="2" number="79">
             <code>      _pauses--;</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
         </line>
-        <line hits="1" number="73">
+        <line hits="1" number="80">
             <code>      sub.pause();</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
         </line>
-        <line number="74">
+        <line number="81">
             <code>    }</code>
         </line>
-        <line number="75">
+        <line number="82">
             <code>    // have the subscription handle pause/resume events from now on</code>
         </line>
-        <line hits="3" number="76">
+        <line hits="3" number="83">
             <code>    _controller.onPause = sub.pause;</code>
             <hit count="3" name="&lt;unnamed&gt;"/>
         </line>
-        <line hits="3" number="77">
+        <line hits="3" number="84">
             <code>    _controller.onResume = sub.resume;</code>
             <hit count="3" name="&lt;unnamed&gt;"/>
         </line>
-        <line number="78">
+        <line number="85">
             <code>    // have the subscription handle the cancel event if the controller doesn't</code>
         </line>
-        <line number="79">
+        <line number="86">
             <code>    // handle it already</code>
         </line>
-        <line hits="3" number="80">
+        <line hits="3" number="87">
             <code>    _controller.onCancel ??= sub.cancel;</code>
             <hit count="3" name="&lt;unnamed&gt;"/>
         </line>
-        <line number="81">
+        <line number="88">
             <code>  }</code>
         </line>
-        <line number="82">
+        <line number="89">
             <code>}</code>
         </line>
     </lines>

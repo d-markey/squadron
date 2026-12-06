@@ -18,7 +18,7 @@
                     <dt>Test</dt>
                     <dd>lcov.info</dd>
                     <dt>Date</dt>
-                    <dd>2026-11-07</dd>
+                    <dd>2026-12-06</dd>
                     <dt class="legend">Legend</dt>
                     <dd class="legend">
                         <dl class="legend">
@@ -40,13 +40,13 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <th scope="row">Lines</th><td>7</td><td>7</td><td class="high">100.0%</td>
+                            <th scope="row">Lines</th><td>9</td><td>13</td><td class="low">69.2%</td>
                         </tr>
                         <tr>
                             <th scope="row">Functions</th><td>0</td><td>0</td><td class="high">-</td>
                         </tr>
                         <tr>
-                            <th scope="row">Branches</th><td>0</td><td>0</td><td class="high">-</td>
+                            <th scope="row">Branches</th><td>5</td><td>7</td><td class="low">71.4%</td>
                         </tr>
                     </tbody>
                 </table>
@@ -67,7 +67,7 @@
                     <td>2</td><td></td><td></td><td><code>import '../worker/worker.dart';</code></td>
                 </tr>
                 <tr class="noop" title="Line 3" id="line3">
-                    <td>3</td><td></td><td></td><td><code>import 'target_platform.dart';</code></td>
+                    <td>3</td><td></td><td></td><td><code>import 'target_channels.dart';</code></td>
                 </tr>
                 <tr class="noop" title="Line 4" id="line4">
                     <td>4</td><td></td><td></td><td><code></code></td>
@@ -76,169 +76,229 @@
                     <td>5</td><td></td><td></td><td><code>const localService = SquadronService.local();</code></td>
                 </tr>
                 <tr class="noop" title="Line 6" id="line6">
-                    <td>6</td><td></td><td></td><td><code>const vmService = SquadronService.vm();</code></td>
+                    <td>6</td><td></td><td></td><td><code>@Deprecated('Use inProcService instead')</code></td>
                 </tr>
                 <tr class="noop" title="Line 7" id="line7">
-                    <td>7</td><td></td><td></td><td><code>const sharedService = SharedServiceParam._();</code></td>
+                    <td>7</td><td></td><td></td><td><code>const vmService = SquadronService.inProc();</code></td>
                 </tr>
                 <tr class="noop" title="Line 8" id="line8">
-                    <td>8</td><td></td><td></td><td><code></code></td>
+                    <td>8</td><td></td><td></td><td><code>const inProcService = SquadronService.inProc();</code></td>
                 </tr>
                 <tr class="noop" title="Line 9" id="line9">
-                    <td>9</td><td></td><td></td><td><code>class SharedServiceParam {</code></td>
+                    <td>9</td><td></td><td></td><td><code>const sharedService = SharedServiceParam._();</code></td>
                 </tr>
-                <tr class="lineCov" title="Line 10" id="line10">
-                    <td>10</td><td></td><td>1</td><td><code>  const SharedServiceParam._();</code></td>
+                <tr class="noop" title="Line 10" id="line10">
+                    <td>10</td><td></td><td></td><td><code></code></td>
                 </tr>
                 <tr class="noop" title="Line 11" id="line11">
-                    <td>11</td><td></td><td></td><td><code>}</code></td>
+                    <td>11</td><td></td><td></td><td><code>class SharedServiceParam {</code></td>
                 </tr>
-                <tr class="noop" title="Line 12" id="line12">
-                    <td>12</td><td></td><td></td><td><code></code></td>
+                <tr class="lineCov" title="Line 12" id="line12">
+                    <td>12</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td>1</td><td><code>  const SharedServiceParam._();</code></td>
                 </tr>
                 <tr class="noop" title="Line 13" id="line13">
-                    <td>13</td><td></td><td></td><td><code>/// Annotation for service classes to be wrapped as workers.</code></td>
+                    <td>13</td><td></td><td></td><td><code>}</code></td>
                 </tr>
                 <tr class="noop" title="Line 14" id="line14">
-                    <td>14</td><td></td><td></td><td><code>class SquadronService {</code></td>
+                    <td>14</td><td></td><td></td><td><code></code></td>
                 </tr>
-                <tr class="lineCov" title="Line 15" id="line15">
-                    <td>15</td><td></td><td>1</td><td><code>  const SquadronService({</code></td>
+                <tr class="noop" title="Line 15" id="line15">
+                    <td>15</td><td></td><td></td><td><code>/// Annotation for service classes to be wrapped as workers.</code></td>
                 </tr>
                 <tr class="noop" title="Line 16" id="line16">
-                    <td>16</td><td></td><td></td><td><code>    this.pool = true,</code></td>
+                    <td>16</td><td></td><td></td><td><code>class SquadronService {</code></td>
                 </tr>
-                <tr class="noop" title="Line 17" id="line17">
-                    <td>17</td><td></td><td></td><td><code>    this.targetPlatform = TargetPlatform.all,</code></td>
+                <tr class="lineCov" title="Line 17" id="line17">
+                    <td>17</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td>1</td><td><code>  const SquadronService({</code></td>
                 </tr>
                 <tr class="noop" title="Line 18" id="line18">
-                    <td>18</td><td></td><td></td><td><code>    String? baseUrl,</code></td>
+                    <td>18</td><td></td><td></td><td><code>    this.pool = true,</code></td>
                 </tr>
                 <tr class="noop" title="Line 19" id="line19">
-                    <td>19</td><td></td><td></td><td><code>    this.version,</code></td>
+                    <td>19</td><td></td><td></td><td><code>    int targetChannels = TargetChannels.all,</code></td>
                 </tr>
                 <tr class="noop" title="Line 20" id="line20">
-                    <td>20</td><td></td><td></td><td><code>  })  : baseUrl = baseUrl ?? '',</code></td>
+                    <td>20</td><td></td><td></td><td><code>    String? baseUrl,</code></td>
                 </tr>
                 <tr class="noop" title="Line 21" id="line21">
-                    <td>21</td><td></td><td></td><td><code>        local = false;</code></td>
+                    <td>21</td><td></td><td></td><td><code>    this.version,</code></td>
                 </tr>
                 <tr class="noop" title="Line 22" id="line22">
-                    <td>22</td><td></td><td></td><td><code></code></td>
+                    <td>22</td><td></td><td></td><td><code>    String? process,</code></td>
                 </tr>
-                <tr class="lineCov" title="Line 23" id="line23">
-                    <td>23</td><td></td><td>1</td><td><code>  const SquadronService.web({bool pool = true, String? baseUrl, int? version})</code></td>
+                <tr class="noop" title="Line 23" id="line23">
+                    <td>23</td><td></td><td></td><td><code>  })  : baseUrl = baseUrl ?? '',</code></td>
                 </tr>
-                <tr class="lineCov" title="Line 24" id="line24">
-                    <td>24</td><td></td><td>1</td><td><code>      : this(</code></td>
+                <tr class="noop" title="Line 24" id="line24">
+                    <td>24</td><td></td><td></td><td><code>        process = process ?? '',</code></td>
                 </tr>
-                <tr class="noop" title="Line 25" id="line25">
-                    <td>25</td><td></td><td></td><td><code>          pool: pool,</code></td>
+                <tr class="lineCov" title="Line 25" id="line25">
+                    <td>25</td><td></td><td>2</td><td><code>        targetChannels = (process == null || process.length == 0)</code></td>
                 </tr>
                 <tr class="noop" title="Line 26" id="line26">
-                    <td>26</td><td></td><td></td><td><code>          targetPlatform: TargetPlatform.web,</code></td>
+                    <td>26</td><td></td><td></td><td><code>            ? targetChannels</code></td>
                 </tr>
-                <tr class="noop" title="Line 27" id="line27">
-                    <td>27</td><td></td><td></td><td><code>          baseUrl: baseUrl,</code></td>
+                <tr class="lineCov" title="Line 27" id="line27">
+                    <td>27</td><td></td><td>1</td><td><code>            : (targetChannels | TargetChannels.ipc),</code></td>
                 </tr>
                 <tr class="noop" title="Line 28" id="line28">
-                    <td>28</td><td></td><td></td><td><code>          version: version,</code></td>
+                    <td>28</td><td></td><td></td><td><code>        local = false;</code></td>
                 </tr>
                 <tr class="noop" title="Line 29" id="line29">
-                    <td>29</td><td></td><td></td><td><code>        );</code></td>
+                    <td>29</td><td></td><td></td><td><code></code></td>
                 </tr>
-                <tr class="noop" title="Line 30" id="line30">
-                    <td>30</td><td></td><td></td><td><code></code></td>
+                <tr class="lineCov" title="Line 30" id="line30">
+                    <td>30</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td>1</td><td><code>  const SquadronService.web(</code></td>
                 </tr>
-                <tr class="lineCov" title="Line 31" id="line31">
-                    <td>31</td><td></td><td>1</td><td><code>  const SquadronService.vm({bool pool = true})</code></td>
+                <tr class="noop" title="Line 31" id="line31">
+                    <td>31</td><td></td><td></td><td><code>      {bool pool = true, String? baseUrl, int? version, int? targetChannels})</code></td>
                 </tr>
                 <tr class="lineCov" title="Line 32" id="line32">
-                    <td>32</td><td></td><td>1</td><td><code>      : this(pool: pool, targetPlatform: TargetPlatform.vm);</code></td>
+                    <td>32</td><td></td><td>1</td><td><code>      : this(</code></td>
                 </tr>
                 <tr class="noop" title="Line 33" id="line33">
-                    <td>33</td><td></td><td></td><td><code></code></td>
+                    <td>33</td><td></td><td></td><td><code>          pool: pool,</code></td>
                 </tr>
-                <tr class="lineCov" title="Line 34" id="line34">
-                    <td>34</td><td></td><td>1</td><td><code>  const SquadronService.local()</code></td>
+                <tr class="noop" title="Line 34" id="line34">
+                    <td>34</td><td></td><td></td><td><code>          targetChannels: targetChannels ?? TargetChannels.web,</code></td>
                 </tr>
                 <tr class="noop" title="Line 35" id="line35">
-                    <td>35</td><td></td><td></td><td><code>      : pool = false,</code></td>
+                    <td>35</td><td></td><td></td><td><code>          baseUrl: baseUrl,</code></td>
                 </tr>
                 <tr class="noop" title="Line 36" id="line36">
-                    <td>36</td><td></td><td></td><td><code>        local = true,</code></td>
+                    <td>36</td><td></td><td></td><td><code>          version: version,</code></td>
                 </tr>
                 <tr class="noop" title="Line 37" id="line37">
-                    <td>37</td><td></td><td></td><td><code>        targetPlatform = TargetPlatform.none,</code></td>
+                    <td>37</td><td></td><td></td><td><code>        );</code></td>
                 </tr>
                 <tr class="noop" title="Line 38" id="line38">
-                    <td>38</td><td></td><td></td><td><code>        baseUrl = '',</code></td>
+                    <td>38</td><td></td><td></td><td><code></code></td>
                 </tr>
-                <tr class="noop" title="Line 39" id="line39">
-                    <td>39</td><td></td><td></td><td><code>        version = null;</code></td>
+                <tr class="lineNoCov" title="Line 39" id="line39">
+                    <td>39</td><td><span title="Branch 0 was not taken" class="branch noTaken"></span></td><td>0</td><td><code>  @Deprecated('Use SquadronService.inProc() instead')</code></td>
                 </tr>
                 <tr class="noop" title="Line 40" id="line40">
-                    <td>40</td><td></td><td></td><td><code></code></td>
+                    <td>40</td><td></td><td></td><td><code>  const SquadronService.vm({bool pool = true})</code></td>
                 </tr>
-                <tr class="noop" title="Line 41" id="line41">
-                    <td>41</td><td></td><td></td><td><code>  /// Controls code generation of a [WorkerPool] exposing the target service</code></td>
+                <tr class="lineNoCov" title="Line 41" id="line41">
+                    <td>41</td><td></td><td>0</td><td><code>      : this(pool: pool, targetChannels: TargetChannels.inProc);</code></td>
                 </tr>
                 <tr class="noop" title="Line 42" id="line42">
-                    <td>42</td><td></td><td></td><td><code>  /// class. `true` by default.</code></td>
+                    <td>42</td><td></td><td></td><td><code></code></td>
                 </tr>
-                <tr class="noop" title="Line 43" id="line43">
-                    <td>43</td><td></td><td></td><td><code>  final bool pool;</code></td>
+                <tr class="lineCov" title="Line 43" id="line43">
+                    <td>43</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td>1</td><td><code>  const SquadronService.inProc({bool pool = true})</code></td>
                 </tr>
-                <tr class="noop" title="Line 44" id="line44">
-                    <td>44</td><td></td><td></td><td><code></code></td>
+                <tr class="lineCov" title="Line 44" id="line44">
+                    <td>44</td><td></td><td>1</td><td><code>      : this(pool: pool, targetChannels: TargetChannels.inProc);</code></td>
                 </tr>
                 <tr class="noop" title="Line 45" id="line45">
-                    <td>45</td><td></td><td></td><td><code>  /// Controls code generation of [Worker] and [WorkerPool]. When `true`, no</code></td>
+                    <td>45</td><td></td><td></td><td><code></code></td>
                 </tr>
-                <tr class="noop" title="Line 46" id="line46">
-                    <td>46</td><td></td><td></td><td><code>  /// [Worker] and no [WorkerPool] will be generated but instances of the service</code></td>
+                <tr class="lineNoCov" title="Line 46" id="line46">
+                    <td>46</td><td><span title="Branch 0 was not taken" class="branch noTaken"></span></td><td>0</td><td><code>  const SquadronService.ipc({bool pool = true, required String process})</code></td>
                 </tr>
-                <tr class="noop" title="Line 47" id="line47">
-                    <td>47</td><td></td><td></td><td><code>  /// class can be shared with other workers.</code></td>
+                <tr class="lineNoCov" title="Line 47" id="line47">
+                    <td>47</td><td></td><td>0</td><td><code>      : this(pool: pool, targetChannels: TargetChannels.ipc, process: process);</code></td>
                 </tr>
                 <tr class="noop" title="Line 48" id="line48">
-                    <td>48</td><td></td><td></td><td><code>  final bool local;</code></td>
+                    <td>48</td><td></td><td></td><td><code></code></td>
                 </tr>
-                <tr class="noop" title="Line 49" id="line49">
-                    <td>49</td><td></td><td></td><td><code></code></td>
+                <tr class="lineCov" title="Line 49" id="line49">
+                    <td>49</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td>1</td><td><code>  const SquadronService.local()</code></td>
                 </tr>
                 <tr class="noop" title="Line 50" id="line50">
-                    <td>50</td><td></td><td></td><td><code>  /// Controls code generation of a entry points for various platforms.</code></td>
+                    <td>50</td><td></td><td></td><td><code>      : pool = false,</code></td>
                 </tr>
                 <tr class="noop" title="Line 51" id="line51">
-                    <td>51</td><td></td><td></td><td><code>  final int targetPlatform;</code></td>
+                    <td>51</td><td></td><td></td><td><code>        local = true,</code></td>
                 </tr>
                 <tr class="noop" title="Line 52" id="line52">
-                    <td>52</td><td></td><td></td><td><code></code></td>
+                    <td>52</td><td></td><td></td><td><code>        targetChannels = TargetChannels.none,</code></td>
                 </tr>
                 <tr class="noop" title="Line 53" id="line53">
-                    <td>53</td><td></td><td></td><td><code>  /// For Web-based workers, indicates the [baseUrl] where the Web Worker will</code></td>
+                    <td>53</td><td></td><td></td><td><code>        baseUrl = '',</code></td>
                 </tr>
                 <tr class="noop" title="Line 54" id="line54">
-                    <td>54</td><td></td><td></td><td><code>  /// be exposed in production.</code></td>
+                    <td>54</td><td></td><td></td><td><code>        process = '',</code></td>
                 </tr>
                 <tr class="noop" title="Line 55" id="line55">
-                    <td>55</td><td></td><td></td><td><code>  final String baseUrl;</code></td>
+                    <td>55</td><td></td><td></td><td><code>        version = null;</code></td>
                 </tr>
                 <tr class="noop" title="Line 56" id="line56">
                     <td>56</td><td></td><td></td><td><code></code></td>
                 </tr>
                 <tr class="noop" title="Line 57" id="line57">
-                    <td>57</td><td></td><td></td><td><code>  /// For Web-based workers, indicates the Worker's [version]. When provided, this</code></td>
+                    <td>57</td><td></td><td></td><td><code>  /// Controls code generation of a [WorkerPool] exposing the target service</code></td>
                 </tr>
                 <tr class="noop" title="Line 58" id="line58">
-                    <td>58</td><td></td><td></td><td><code>  /// number will be included in the worker's URL as a query parameter.</code></td>
+                    <td>58</td><td></td><td></td><td><code>  /// class. `true` by default.</code></td>
                 </tr>
                 <tr class="noop" title="Line 59" id="line59">
-                    <td>59</td><td></td><td></td><td><code>  final int? version;</code></td>
+                    <td>59</td><td></td><td></td><td><code>  final bool pool;</code></td>
                 </tr>
                 <tr class="noop" title="Line 60" id="line60">
-                    <td>60</td><td></td><td></td><td><code>}</code></td>
+                    <td>60</td><td></td><td></td><td><code></code></td>
+                </tr>
+                <tr class="noop" title="Line 61" id="line61">
+                    <td>61</td><td></td><td></td><td><code>  /// Controls code generation of [Worker] and [WorkerPool]. When `true`, no</code></td>
+                </tr>
+                <tr class="noop" title="Line 62" id="line62">
+                    <td>62</td><td></td><td></td><td><code>  /// [Worker] and no [WorkerPool] will be generated but instances of the service</code></td>
+                </tr>
+                <tr class="noop" title="Line 63" id="line63">
+                    <td>63</td><td></td><td></td><td><code>  /// class can be shared with other workers.</code></td>
+                </tr>
+                <tr class="noop" title="Line 64" id="line64">
+                    <td>64</td><td></td><td></td><td><code>  final bool local;</code></td>
+                </tr>
+                <tr class="noop" title="Line 65" id="line65">
+                    <td>65</td><td></td><td></td><td><code></code></td>
+                </tr>
+                <tr class="noop" title="Line 66" id="line66">
+                    <td>66</td><td></td><td></td><td><code>  /// Controls code generation of a entry points for various platforms.</code></td>
+                </tr>
+                <tr class="noop" title="Line 67" id="line67">
+                    <td>67</td><td></td><td></td><td><code>  final int targetChannels;</code></td>
+                </tr>
+                <tr class="noop" title="Line 68" id="line68">
+                    <td>68</td><td></td><td></td><td><code></code></td>
+                </tr>
+                <tr class="noop" title="Line 69" id="line69">
+                    <td>69</td><td></td><td></td><td><code>  /// For Web-based workers, indicates the [baseUrl] where the Web Worker will</code></td>
+                </tr>
+                <tr class="noop" title="Line 70" id="line70">
+                    <td>70</td><td></td><td></td><td><code>  /// be exposed in production.</code></td>
+                </tr>
+                <tr class="noop" title="Line 71" id="line71">
+                    <td>71</td><td></td><td></td><td><code>  final String baseUrl;</code></td>
+                </tr>
+                <tr class="noop" title="Line 72" id="line72">
+                    <td>72</td><td></td><td></td><td><code></code></td>
+                </tr>
+                <tr class="noop" title="Line 73" id="line73">
+                    <td>73</td><td></td><td></td><td><code>  /// For Web-based workers, indicates the Worker's [version]. When provided, this</code></td>
+                </tr>
+                <tr class="noop" title="Line 74" id="line74">
+                    <td>74</td><td></td><td></td><td><code>  /// number will be included in the worker's URL as a query parameter.</code></td>
+                </tr>
+                <tr class="noop" title="Line 75" id="line75">
+                    <td>75</td><td></td><td></td><td><code>  final int? version;</code></td>
+                </tr>
+                <tr class="noop" title="Line 76" id="line76">
+                    <td>76</td><td></td><td></td><td><code></code></td>
+                </tr>
+                <tr class="noop" title="Line 77" id="line77">
+                    <td>77</td><td></td><td></td><td><code>  /// For process-based workers, indicates the process executable/command line.</code></td>
+                </tr>
+                <tr class="noop" title="Line 78" id="line78">
+                    <td>78</td><td></td><td></td><td><code>  /// When empty (default), the worker runs in-process (e.g. as an Isolate).</code></td>
+                </tr>
+                <tr class="noop" title="Line 79" id="line79">
+                    <td>79</td><td></td><td></td><td><code>  final String process;</code></td>
+                </tr>
+                <tr class="noop" title="Line 80" id="line80">
+                    <td>80</td><td></td><td></td><td><code>}</code></td>
                 </tr>
             </tbody>
         </table>

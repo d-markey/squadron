@@ -1,0 +1,651 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<?xml-stylesheet type="text/xsl" href="../../jgenhtml.xsl"?><coverage branch-rate="0.7" branches-covered="21" branches-valid="30" complexity="0" date="2026-12-06" filename="channel_multiplexer.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="0.81666666" lines-covered="49" lines-valid="60" package="src/transport" testname="lcov.info" version="1.6">
+    <lines>
+        <line number="1">
+            <code>import 'dart:async';</code>
+        </line>
+        <line number="2">
+            <code>import 'dart:typed_data';</code>
+        </line>
+        <line number="3">
+            <code/>
+        </line>
+        <line number="4">
+            <code>import '../converters/identity_aware_binary_converter.dart';</code>
+        </line>
+        <line number="5">
+            <code>import 'stream_transport.dart';</code>
+        </line>
+        <line number="6">
+            <code/>
+        </line>
+        <line number="7">
+            <code>enum MessageType {</code>
+        </line>
+        <line number="8">
+            <code>  request(0x00),</code>
+        </line>
+        <line number="9">
+            <code>  response(0x01),</code>
+        </line>
+        <line number="10">
+            <code>  streamItem(0x02),</code>
+        </line>
+        <line number="11">
+            <code>  controlSignal(0x03);</code>
+        </line>
+        <line number="12">
+            <code/>
+        </line>
+        <line number="13">
+            <code>  const MessageType(this.value);</code>
+        </line>
+        <line number="14">
+            <code>  final int value;</code>
+        </line>
+        <line number="15">
+            <code/>
+        </line>
+        <line hits="1" number="16">
+            <code>  static MessageType fromValue(int val) =&gt;</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="4" number="17">
+            <code>      values.firstWhere((t) =&gt; t.value == val,</code>
+            <hit count="4" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="0" number="18">
+            <code>          orElse: () =&gt; throw FormatException(</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="19">
+            <code>              'Unknown message type: 0x${val.toRadixString(16)}'));</code>
+        </line>
+        <line number="20">
+            <code>}</code>
+        </line>
+        <line number="21">
+            <code/>
+        </line>
+        <line number="22">
+            <code>enum ControlSignal {</code>
+        </line>
+        <line number="23">
+            <code>  endOfStream(0x01),</code>
+        </line>
+        <line number="24">
+            <code>  cancellation(0x02),</code>
+        </line>
+        <line number="25">
+            <code>  error(0x03),</code>
+        </line>
+        <line number="26">
+            <code>  log(0x04);</code>
+        </line>
+        <line number="27">
+            <code/>
+        </line>
+        <line number="28">
+            <code>  const ControlSignal(this.value);</code>
+        </line>
+        <line number="29">
+            <code>  final int value;</code>
+        </line>
+        <line number="30">
+            <code/>
+        </line>
+        <line hits="1" number="31">
+            <code>  static ControlSignal fromValue(int val) =&gt;</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="4" number="32">
+            <code>      values.firstWhere((t) =&gt; t.value == val,</code>
+            <hit count="4" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="0" number="33">
+            <code>          orElse: () =&gt; throw FormatException(</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="34">
+            <code>              'Unknown control signal: 0x${val.toRadixString(16)}'));</code>
+        </line>
+        <line number="35">
+            <code>}</code>
+        </line>
+        <line number="36">
+            <code/>
+        </line>
+        <line number="37">
+            <code>class MultiplexedMessage {</code>
+        </line>
+        <line hits="1" number="38">
+            <code>  MultiplexedMessage({</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="39">
+            <code>    required this.channelId,</code>
+        </line>
+        <line number="40">
+            <code>    required this.type,</code>
+        </line>
+        <line number="41">
+            <code>    this.controlSignal,</code>
+        </line>
+        <line number="42">
+            <code>    required this.payload,</code>
+        </line>
+        <line number="43">
+            <code>  });</code>
+        </line>
+        <line number="44">
+            <code/>
+        </line>
+        <line number="45">
+            <code>  final int channelId;</code>
+        </line>
+        <line number="46">
+            <code>  final MessageType type;</code>
+        </line>
+        <line number="47">
+            <code>  final ControlSignal? controlSignal;</code>
+        </line>
+        <line number="48">
+            <code>  final dynamic payload;</code>
+        </line>
+        <line number="49">
+            <code>}</code>
+        </line>
+        <line number="50">
+            <code/>
+        </line>
+        <line number="51">
+            <code>class ChannelMultiplexer {</code>
+        </line>
+        <line hits="1" number="52">
+            <code>  ChannelMultiplexer(this._transport) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="4" number="53">
+            <code>    _subscription = _transport.messages.listen(</code>
+            <hit count="4" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="54">
+            <code>      _handleIncomingMessage,</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="2" number="55">
+            <code>      onError: _messageController.addError,</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="56">
+            <code>    );</code>
+        </line>
+        <line number="57">
+            <code>  }</code>
+        </line>
+        <line number="58">
+            <code/>
+        </line>
+        <line number="59">
+            <code>  final StreamTransport _transport;</code>
+        </line>
+        <line number="60">
+            <code>  final IdentityAwareBinaryConverter _converter =</code>
+        </line>
+        <line number="61">
+            <code>      IdentityAwareBinaryConverter();</code>
+        </line>
+        <line number="62">
+            <code/>
+        </line>
+        <line number="63">
+            <code>  final _messageController =</code>
+        </line>
+        <line number="64">
+            <code>      StreamController&lt;MultiplexedMessage&gt;.broadcast(sync: true);</code>
+        </line>
+        <line number="65">
+            <code>  late final StreamSubscription&lt;Uint8List&gt; _subscription;</code>
+        </line>
+        <line number="66">
+            <code/>
+        </line>
+        <line hits="3" number="67">
+            <code>  Stream&lt;MultiplexedMessage&gt; get messages =&gt; _messageController.stream;</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="68">
+            <code/>
+        </line>
+        <line hits="1" number="69">
+            <code>  void _handleIncomingMessage(Uint8List frame) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="70">
+            <code>    try {</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="1" number="71">
+            <code>      if (frame.isEmpty) return;</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="72">
+            <code>      int offset = 0;</code>
+        </line>
+        <line number="73">
+            <code/>
+        </line>
+        <line number="74">
+            <code>      // Read ChannelID (ULEB128)</code>
+        </line>
+        <line number="75">
+            <code>      int channelId = 0;</code>
+        </line>
+        <line number="76">
+            <code>      int shift = 0;</code>
+        </line>
+        <line number="77">
+            <code>      int bytesRead = 0;</code>
+        </line>
+        <line hits="2" number="78">
+            <code>      while (offset &lt; frame.length) {</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="79">
+            <code>        int byte = frame[offset++];</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="80">
+            <code>        bytesRead++;</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="81">
+            <code>        if (bytesRead &gt; 9) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="82">
+            <code>          throw FormatException('ULEB128 integer too large or corrupt stream');</code>
+        </line>
+        <line number="83">
+            <code>        }</code>
+        </line>
+        <line hits="3" number="84">
+            <code>        channelId |= (byte &amp; 0x7F) &lt;&lt; shift;</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="2" number="85">
+            <code>        if ((byte &amp; 0x80) == 0) break;</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="0" number="86">
+            <code>        shift += 7;</code>
+        </line>
+        <line number="87">
+            <code>      }</code>
+        </line>
+        <line number="88">
+            <code/>
+        </line>
+        <line hits="1" number="89">
+            <code>      if (bytesRead == 0 ||</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="6" number="90">
+            <code>          (offset &lt;= frame.length &amp;&amp; (frame[offset - 1] &amp; 0x80) != 0)) {</code>
+            <hit count="6" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="91">
+            <code>        throw FormatException('Truncated or invalid ULEB128 integer');</code>
+        </line>
+        <line number="92">
+            <code>      }</code>
+        </line>
+        <line number="93">
+            <code/>
+        </line>
+        <line number="94">
+            <code>      // Read MessageType (1 byte)</code>
+        </line>
+        <line hits="2" number="95">
+            <code>      final typeValue = frame[offset++];</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="96">
+            <code>      final type = MessageType.fromValue(typeValue);</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="97">
+            <code/>
+        </line>
+        <line number="98">
+            <code>      ControlSignal? controlSignal;</code>
+        </line>
+        <line number="99">
+            <code>      Uint8List dataBytes;</code>
+        </line>
+        <line number="100">
+            <code/>
+        </line>
+        <line hits="1" number="101">
+            <code>      if (type == MessageType.controlSignal) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="102">
+            <code>        if (offset &gt;= frame.length) {</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="103">
+            <code>          throw FormatException('Truncated envelope: missing ControlSignal');</code>
+        </line>
+        <line number="104">
+            <code>        }</code>
+        </line>
+        <line hits="2" number="105">
+            <code>        final signalValue = frame[offset++];</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="106">
+            <code>        controlSignal = ControlSignal.fromValue(signalValue);</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="107">
+            <code>        dataBytes = Uint8List.sublistView(frame, offset);</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="108">
+            <code>      } else {</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="1" number="109">
+            <code>        dataBytes = Uint8List.sublistView(frame, offset);</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="110">
+            <code>      }</code>
+        </line>
+        <line number="111">
+            <code/>
+        </line>
+        <line number="112">
+            <code>      dynamic payload;</code>
+        </line>
+        <line hits="1" number="113">
+            <code>      if (dataBytes.isNotEmpty) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="114">
+            <code>        payload = _converter.deserialize(dataBytes);</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="115">
+            <code>      }</code>
+        </line>
+        <line number="116">
+            <code/>
+        </line>
+        <line hits="3" number="117">
+            <code>      _messageController.add(MultiplexedMessage(</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="118">
+            <code>        channelId: channelId,</code>
+        </line>
+        <line number="119">
+            <code>        type: type,</code>
+        </line>
+        <line number="120">
+            <code>        controlSignal: controlSignal,</code>
+        </line>
+        <line number="121">
+            <code>        payload: payload,</code>
+        </line>
+        <line number="122">
+            <code>      ));</code>
+        </line>
+        <line number="123">
+            <code>    } catch (err, st) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="124">
+            <code>      _messageController.addError(err, st);</code>
+        </line>
+        <line number="125">
+            <code>    }</code>
+        </line>
+        <line number="126">
+            <code>  }</code>
+        </line>
+        <line number="127">
+            <code/>
+        </line>
+        <line hits="1" number="128">
+            <code>  Future&lt;void&gt; send(int channelId, MessageType type,</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="129">
+            <code>      {ControlSignal? controlSignal, dynamic payload}) async {</code>
+        </line>
+        <line hits="1" number="130">
+            <code>    final builder = BytesBuilder();</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="131">
+            <code/>
+        </line>
+        <line number="132">
+            <code>    // Write ChannelID (ULEB128)</code>
+        </line>
+        <line hits="1" number="133">
+            <code>    _writeUleb128(builder, channelId);</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="134">
+            <code/>
+        </line>
+        <line number="135">
+            <code>    // Write MessageType (1 byte)</code>
+        </line>
+        <line hits="2" number="136">
+            <code>    builder.addByte(type.value);</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="137">
+            <code/>
+        </line>
+        <line number="138">
+            <code>    // Write ControlSignal if present</code>
+        </line>
+        <line hits="1" number="139">
+            <code>    if (type == MessageType.controlSignal) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="140">
+            <code>      if (controlSignal == null) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="141">
+            <code>        throw ArgumentError(</code>
+        </line>
+        <line number="142">
+            <code>            'ControlSignal must be provided for controlSignal message type');</code>
+        </line>
+        <line number="143">
+            <code>      }</code>
+        </line>
+        <line hits="2" number="144">
+            <code>      builder.addByte(controlSignal.value);</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="145">
+            <code>    }</code>
+        </line>
+        <line number="146">
+            <code/>
+        </line>
+        <line number="147">
+            <code>    // Write Payload data if present</code>
+        </line>
+        <line number="148">
+            <code>    if (payload != null) {</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="149">
+            <code>      final serializedData = _converter.serialize(payload);</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="150">
+            <code>      builder.add(serializedData);</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="151">
+            <code>    }</code>
+        </line>
+        <line number="152">
+            <code/>
+        </line>
+        <line hits="3" number="153">
+            <code>    await _transport.send(builder.toBytes());</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="154">
+            <code>  }</code>
+        </line>
+        <line number="155">
+            <code/>
+        </line>
+        <line hits="1" number="156">
+            <code>  static void _writeUleb128(BytesBuilder builder, int value) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="157">
+            <code>    while (true) {</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="1" number="158">
+            <code>      int byte = value &amp; 0x7F;</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="159">
+            <code>      value &gt;&gt;= 7;</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="160">
+            <code>      if (value == 0) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="1" number="161">
+            <code>        builder.addByte(byte);</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="162">
+            <code>        break;</code>
+        </line>
+        <line number="163">
+            <code>      } else {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="164">
+            <code>        builder.addByte(byte | 0x80);</code>
+        </line>
+        <line number="165">
+            <code>      }</code>
+        </line>
+        <line number="166">
+            <code>    }</code>
+        </line>
+        <line number="167">
+            <code>  }</code>
+        </line>
+        <line number="168">
+            <code/>
+        </line>
+        <line hits="1" number="169">
+            <code>  Future&lt;void&gt; close() async {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="170">
+            <code>    await _subscription.cancel();</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="2" number="171">
+            <code>    await _messageController.close();</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="2" number="172">
+            <code>    await _transport.close();</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="173">
+            <code>  }</code>
+        </line>
+        <line number="174">
+            <code>}</code>
+        </line>
+    </lines>
+    <config branch-coverage="true" description-file="false" function-coverage="true" genhtml_hi_limit="90" genhtml_med_limit="75" legend="false" no-sort="false" no-source="false" show-details="false"/>
+    <base href="../../"/>
+    <base href="../../"/>
+</coverage>

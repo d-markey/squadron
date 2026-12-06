@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<?xml-stylesheet type="text/xsl" href="../jgenhtml.xsl"?><coverage branch-rate="NaN" branches-covered="0" branches-valid="0" complexity="0" date="2026-11-07" filename="utils.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="1.0" lines-covered="9" lines-valid="9" package="src" testname="lcov.info" version="1.6">
+<?xml-stylesheet type="text/xsl" href="../jgenhtml.xsl"?><coverage branch-rate="1.0" branches-covered="10" branches-valid="10" complexity="0" date="2026-12-06" filename="utils.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="1.0" lines-covered="10" lines-valid="10" package="src" testname="lcov.info" version="1.6">
     <lines>
         <line number="1">
             <code>import 'dart:async';</code>
@@ -7,82 +7,119 @@
         <line number="2">
             <code/>
         </line>
-        <line number="3">
-            <code>extension HexExt on int {</code>
+        <line hits="3" number="3">
+            <code>final noopFuture = Future.value();</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="2">
+                <hit count="2" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
-        <line hits="4" number="4">
-            <code>  String get hex =&gt; '0x${toRadixString(16).padLeft(8, '0')}';</code>
-            <hit count="4" name="&lt;unnamed&gt;"/>
+        <line number="4">
+            <code/>
         </line>
         <line number="5">
-            <code>}</code>
+            <code>extension HexExt on int {</code>
         </line>
-        <line number="6">
-            <code/>
+        <line hits="4" number="6">
+            <code>  String get hex =&gt; '0x${toRadixString(16).padLeft(8, '0')}';</code>
+            <hit count="4" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="7">
-            <code>extension ControllerSafeExt&lt;T&gt; on StreamController&lt;T&gt; {</code>
-        </line>
-        <line hits="1" number="8">
-            <code>  void safeAdd(T data) {</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
-        </line>
-        <line hits="2" number="9">
-            <code>    if (!isClosed) add(data);</code>
-            <hit count="2" name="&lt;unnamed&gt;"/>
-        </line>
-        <line number="10">
-            <code>  }</code>
-        </line>
-        <line number="11">
-            <code/>
-        </line>
-        <line hits="1" number="12">
-            <code>  void safeAddError(Object error, [StackTrace? stackTrace]) {</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
-        </line>
-        <line hits="2" number="13">
-            <code>    if (!isClosed) addError(error, stackTrace);</code>
-            <hit count="2" name="&lt;unnamed&gt;"/>
-        </line>
-        <line number="14">
-            <code>  }</code>
-        </line>
-        <line number="15">
             <code>}</code>
         </line>
-        <line number="16">
+        <line number="8">
             <code/>
+        </line>
+        <line number="9">
+            <code>extension ControllerSafeExt&lt;T&gt; on StreamController&lt;T&gt; {</code>
+        </line>
+        <line hits="1" number="10">
+            <code>  void safeAdd(T data) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="11">
+            <code>    if (!isClosed) add(data);</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="12">
+            <code>  }</code>
+        </line>
+        <line number="13">
+            <code/>
+        </line>
+        <line hits="1" number="14">
+            <code>  void safeAddError(Object error, [StackTrace? stackTrace]) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="15">
+            <code>    if (!isClosed) addError(error, stackTrace);</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="16">
+            <code>  }</code>
         </line>
         <line number="17">
-            <code>extension CompleterSafeExt&lt;T&gt; on Completer&lt;T&gt; {</code>
+            <code>}</code>
         </line>
-        <line hits="1" number="18">
-            <code>  void safeComplete([FutureOr&lt;T&gt;? value]) {</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
-        </line>
-        <line hits="2" number="19">
-            <code>    if (!isCompleted) complete(value);</code>
-            <hit count="2" name="&lt;unnamed&gt;"/>
-        </line>
-        <line number="20">
-            <code>  }</code>
-        </line>
-        <line number="21">
+        <line number="18">
             <code/>
         </line>
-        <line hits="1" number="22">
-            <code>  void safeCompleteError(Object error, [StackTrace? stackTrace]) {</code>
+        <line number="19">
+            <code>extension CompleterSafeExt&lt;T&gt; on Completer&lt;T&gt; {</code>
+        </line>
+        <line hits="1" number="20">
+            <code>  void safeComplete([FutureOr&lt;T&gt;? value]) {</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
-        <line hits="2" number="23">
-            <code>    if (!isCompleted) completeError(error, stackTrace);</code>
+        <line hits="2" number="21">
+            <code>    if (!isCompleted) complete(value);</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
-        <line number="24">
+        <line number="22">
             <code>  }</code>
         </line>
-        <line number="25">
+        <line number="23">
+            <code/>
+        </line>
+        <line hits="1" number="24">
+            <code>  void safeCompleteError(Object error, [StackTrace? stackTrace]) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="25">
+            <code>    if (!isCompleted) completeError(error, stackTrace);</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="26">
+            <code>  }</code>
+        </line>
+        <line number="27">
             <code>}</code>
         </line>
     </lines>

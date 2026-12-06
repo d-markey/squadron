@@ -1,0 +1,722 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<?xml-stylesheet type="text/xsl" href="../../../../jgenhtml.xsl"?><coverage branch-rate="0.8055556" branches-covered="29" branches-valid="36" complexity="0" date="2026-12-06" filename="_channel_impl.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="0.91549295" lines-covered="65" lines-valid="71" package="src/_impl/native/inproc" testname="lcov.info" version="1.6">
+    <lines>
+        <line number="1">
+            <code>part of '_channel.dart';</code>
+        </line>
+        <line number="2">
+            <code/>
+        </line>
+        <line number="3">
+            <code>/// [Channel] implementation for the Native world.</code>
+        </line>
+        <line number="4">
+            <code>final class _VmChannel implements Channel {</code>
+        </line>
+        <line hits="1" number="5">
+            <code>  _VmChannel._(this._sendPort, this.logger, this.exceptionManager);</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="6">
+            <code/>
+        </line>
+        <line number="7">
+            <code>  /// [SendPort] to communicate with the [Isolate] if the channel is owned by</code>
+        </line>
+        <line number="8">
+            <code>  /// the worker owner. Otherwise, [SendPort] to return values to the client.</code>
+        </line>
+        <line number="9">
+            <code>  final SendPort _sendPort;</code>
+        </line>
+        <line number="10">
+            <code/>
+        </line>
+        <line number="11">
+            <code>  InProcPlatformThread? _thread;</code>
+        </line>
+        <line number="12">
+            <code>  final _activeConnections = &lt;ForwardStreamController&lt;WorkerResponse&gt;&gt;[];</code>
+        </line>
+        <line number="13">
+            <code/>
+        </line>
+        <line number="14">
+            <code>  @override</code>
+        </line>
+        <line number="15">
+            <code>  final ExceptionManager exceptionManager;</code>
+        </line>
+        <line number="16">
+            <code/>
+        </line>
+        <line number="17">
+            <code>  @override</code>
+        </line>
+        <line number="18">
+            <code>  final Logger? logger;</code>
+        </line>
+        <line number="19">
+            <code/>
+        </line>
+        <line hits="1" number="20">
+            <code>  @override</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="21">
+            <code>  bool get supportsSharedMemory =&gt; true;</code>
+        </line>
+        <line number="22">
+            <code/>
+        </line>
+        <line number="23">
+            <code>  final _closed = Completer&lt;void&gt;();</code>
+        </line>
+        <line number="24">
+            <code/>
+        </line>
+        <line hits="1" number="25">
+            <code>  @override</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="26">
+            <code>  Future&lt;void&gt; get closed =&gt; _closed.future;</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="27">
+            <code/>
+        </line>
+        <line number="28">
+            <code>  /// [Channel] serialization in Native world returns the [SendPort].</code>
+        </line>
+        <line hits="1" number="29">
+            <code>  @override</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="1" number="30">
+            <code>  InProcPlatformChannel serialize() =&gt; _sendPort;</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="31">
+            <code/>
+        </line>
+        <line number="32">
+            <code>  /// [Channel] sharing in native world returns a [_VmForwardChannel].</code>
+        </line>
+        <line hits="1" number="33">
+            <code>  @override</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="34">
+            <code>  Channel share() =&gt;</code>
+        </line>
+        <line hits="5" number="35">
+            <code>      _VmForwardChannel._(_sendPort, ReceivePort(), logger, exceptionManager);</code>
+            <hit count="5" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="36">
+            <code/>
+        </line>
+        <line hits="1" number="37">
+            <code>  void _postRequest(WorkerRequest req, {bool force = false}) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="38">
+            <code>    if (_closed.isCompleted &amp;&amp; !force) {</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="39">
+            <code>      throw SquadronErrorImpl.create('Channel is closed');</code>
+        </line>
+        <line number="40">
+            <code>    }</code>
+        </line>
+        <line number="41">
+            <code>    try {</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="42">
+            <code>      req.cancelToken?.ensureStarted();</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="43">
+            <code>      req.wrapInPlace();</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="2" number="44">
+            <code>      _sendPort.send(req);</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="45">
+            <code>    } catch (ex, st) {</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="1" number="46">
+            <code>      logger?.e(() =&gt; 'Failed to post request $req: $ex');</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="2" number="47">
+            <code>      throw SquadronErrorImpl.create('Failed to post request: $ex', st);</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="48">
+            <code>    }</code>
+        </line>
+        <line number="49">
+            <code>  }</code>
+        </line>
+        <line number="50">
+            <code/>
+        </line>
+        <line number="51">
+            <code>  /// Sends a termination [WorkerRequest] to the [Isolate].</code>
+        </line>
+        <line hits="1" number="52">
+            <code>  @override</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="53">
+            <code>  Future&lt;void&gt; close() {</code>
+        </line>
+        <line hits="2" number="54">
+            <code>    if (!_closed.isCompleted) {</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="55">
+            <code>      _postRequest(WorkerRequest.stop());</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="2" number="56">
+            <code>      _closed.complete();</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="57">
+            <code>    }</code>
+        </line>
+        <line hits="2" number="58">
+            <code>    return _closed.future;</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="59">
+            <code>  }</code>
+        </line>
+        <line number="60">
+            <code/>
+        </line>
+        <line number="61">
+            <code>  /// Sends a close stream [WorkerRequest] to the [Isolate].</code>
+        </line>
+        <line hits="1" number="62">
+            <code>  @override</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="63">
+            <code>  void cancelStream(StreamId streamId) {</code>
+        </line>
+        <line hits="2" number="64">
+            <code>    _postRequest(WorkerRequest.cancelStream(streamId), force: true);</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="65">
+            <code>  }</code>
+        </line>
+        <line number="66">
+            <code/>
+        </line>
+        <line number="67">
+            <code>  /// Sends a cancel token [WorkerRequest] to the [Isolate].</code>
+        </line>
+        <line hits="1" number="68">
+            <code>  @override</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="69">
+            <code>  void cancelToken(SquadronCancelationToken? token) {</code>
+        </line>
+        <line number="70">
+            <code>    if (token != null) {</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="71">
+            <code>      _postRequest(WorkerRequest.cancel(token), force: true);</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="72">
+            <code>    }</code>
+        </line>
+        <line number="73">
+            <code>  }</code>
+        </line>
+        <line number="74">
+            <code/>
+        </line>
+        <line hits="1" number="75">
+            <code>  void _enter(ForwardStreamController&lt;WorkerResponse&gt; controller) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="76">
+            <code>    _activeConnections.add(controller);</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="77">
+            <code>  }</code>
+        </line>
+        <line number="78">
+            <code/>
+        </line>
+        <line hits="1" number="79">
+            <code>  void _leave(ForwardStreamController&lt;WorkerResponse&gt; controller) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="80">
+            <code>    _activeConnections.remove(controller);</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="81">
+            <code>    controller.close();</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="82">
+            <code>  }</code>
+        </line>
+        <line number="83">
+            <code/>
+        </line>
+        <line hits="1" number="84">
+            <code>  Stream&lt;dynamic&gt; _getResponseStream(</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="85">
+            <code>    ReceivePort port,</code>
+        </line>
+        <line number="86">
+            <code>    WorkerRequest req,</code>
+        </line>
+        <line number="87">
+            <code>    void Function(WorkerRequest) post, {</code>
+        </line>
+        <line number="88">
+            <code>    required bool streaming,</code>
+        </line>
+        <line number="89">
+            <code>  }) {</code>
+        </line>
+        <line hits="1" number="90">
+            <code>    final command = req.command;</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="91">
+            <code/>
+        </line>
+        <line number="92">
+            <code>    // send the request, return a stream of responses</code>
+        </line>
+        <line hits="1" number="93">
+            <code>    Stream&lt;WorkerResponse&gt; $sendRequest() {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="94">
+            <code>      late final ForwardStreamController&lt;WorkerResponse&gt; controller;</code>
+        </line>
+        <line number="95">
+            <code/>
+        </line>
+        <line hits="1" number="96">
+            <code>      void $forwardError(Object error, [StackTrace? st]) =&gt;</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="97">
+            <code>          controller.safeAddError(SquadronException.from(error, st, command));</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="98">
+            <code/>
+        </line>
+        <line hits="2" number="99">
+            <code>      controller = ForwardStreamController(onListen: () {</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="100">
+            <code>        // do nothing if the controller is closed already</code>
+        </line>
+        <line hits="1" number="101">
+            <code>        if (controller.isClosed) return;</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="102">
+            <code/>
+        </line>
+        <line number="103">
+            <code>        // bind the controller</code>
+        </line>
+        <line hits="3" number="104">
+            <code>        controller.attachSubscription(port.cast&lt;WorkerResponse&gt;().listen(</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="105">
+            <code>              controller.safeAdd,</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="106">
+            <code>              onError: $forwardError,</code>
+        </line>
+        <line hits="0" number="107">
+            <code>              onDone: () =&gt; _leave(controller),</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="108">
+            <code>              cancelOnError: false,</code>
+        </line>
+        <line number="109">
+            <code>            ));</code>
+        </line>
+        <line number="110">
+            <code/>
+        </line>
+        <line number="111">
+            <code>        // send the request</code>
+        </line>
+        <line number="112">
+            <code>        try {</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="1" number="113">
+            <code>          _enter(controller);</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="114">
+            <code>          post(req);</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="115">
+            <code>        } catch (ex, st) {</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="1" number="116">
+            <code>          $forwardError(ex, st);</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="117">
+            <code>          _leave(controller);</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="118">
+            <code>        }</code>
+        </line>
+        <line hits="1" number="119">
+            <code>      }, onCancel: () {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="1" number="120">
+            <code>        _leave(controller);</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="121">
+            <code>      });</code>
+        </line>
+        <line hits="1" number="122">
+            <code>      return controller.stream;</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="123">
+            <code>    }</code>
+        </line>
+        <line number="124">
+            <code/>
+        </line>
+        <line number="125">
+            <code>    // return a stream of decoded responses</code>
+        </line>
+        <line hits="1" number="126">
+            <code>    final res = ResultStream(this, req, $sendRequest, streaming);</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="5" number="127">
+            <code>    res.done.whenComplete(() =&gt; port.close()).ignore();</code>
+            <hit count="5" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="1" number="128">
+            <code>    return res.stream;</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="129">
+            <code>  }</code>
+        </line>
+        <line number="130">
+            <code/>
+        </line>
+        <line number="131">
+            <code>  /// creates a [ReceivePort] and a [WorkerRequest] and sends it to the</code>
+        </line>
+        <line number="132">
+            <code>  /// [Isolate]. This method expects a single value from the [Isolate]</code>
+        </line>
+        <line hits="1" number="133">
+            <code>  @override</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="134">
+            <code>  Future&lt;dynamic&gt; sendRequest(</code>
+        </line>
+        <line number="135">
+            <code>    int command,</code>
+        </line>
+        <line number="136">
+            <code>    List args, {</code>
+        </line>
+        <line number="137">
+            <code>    SquadronCancelationToken? token,</code>
+        </line>
+        <line number="138">
+            <code>    bool inspectRequest = false,</code>
+        </line>
+        <line number="139">
+            <code>    bool inspectResponse = false,</code>
+        </line>
+        <line number="140">
+            <code>  }) {</code>
+        </line>
+        <line hits="1" number="141">
+            <code>    final completer = Completer();</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="142">
+            <code>    late final StreamSubscription sub;</code>
+        </line>
+        <line number="143">
+            <code/>
+        </line>
+        <line hits="1" number="144">
+            <code>    void $success(dynamic data) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="4" number="145">
+            <code>      sub.cancel().whenComplete(() =&gt; completer.safeComplete(data));</code>
+            <hit count="4" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="146">
+            <code>    }</code>
+        </line>
+        <line number="147">
+            <code/>
+        </line>
+        <line hits="1" number="148">
+            <code>    void $failure(Object ex, [StackTrace? st]) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="4" number="149">
+            <code>      sub.cancel().whenComplete(() =&gt; completer.safeCompleteError(ex, st));</code>
+            <hit count="4" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="150">
+            <code>    }</code>
+        </line>
+        <line number="151">
+            <code/>
+        </line>
+        <line hits="0" number="152">
+            <code>    void $done() {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="153">
+            <code>      sub.cancel().whenComplete(() {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="154">
+            <code>        if (!completer.isCompleted) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="155">
+            <code>          $failure(WorkerException('No response from worker', null, command));</code>
+        </line>
+        <line number="156">
+            <code>        }</code>
+        </line>
+        <line number="157">
+            <code>      });</code>
+        </line>
+        <line number="158">
+            <code>    }</code>
+        </line>
+        <line number="159">
+            <code/>
+        </line>
+        <line hits="1" number="160">
+            <code>    final receiver = ReceivePort();</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="161">
+            <code>    final req = WorkerRequest.userCommand(</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="162">
+            <code>        receiver.sendPort, command, args, token, inspectResponse);</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="2" number="163">
+            <code>    sub = _getResponseStream(receiver, req, _postRequest, streaming: false)</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="164">
+            <code>        .listen($success, onError: $failure, onDone: $done);</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="165">
+            <code>    return completer.future;</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="166">
+            <code>  }</code>
+        </line>
+        <line number="167">
+            <code/>
+        </line>
+        <line number="168">
+            <code>  /// Creates a [ReceivePort] and a [WorkerRequest] and sends it to the</code>
+        </line>
+        <line number="169">
+            <code>  /// [Isolate]. This method expects a stream of values from the [Isolate].</code>
+        </line>
+        <line number="170">
+            <code>  /// The [Isolate] must send a [WorkerResponse.endOfStream] to close the</code>
+        </line>
+        <line number="171">
+            <code>  /// [Stream].</code>
+        </line>
+        <line hits="1" number="172">
+            <code>  @override</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="173">
+            <code>  Stream&lt;dynamic&gt; sendStreamingRequest(</code>
+        </line>
+        <line number="174">
+            <code>    int command,</code>
+        </line>
+        <line number="175">
+            <code>    List args, {</code>
+        </line>
+        <line number="176">
+            <code>    SquadronCancelationToken? token,</code>
+        </line>
+        <line number="177">
+            <code>    bool inspectRequest = false,</code>
+        </line>
+        <line number="178">
+            <code>    bool inspectResponse = false,</code>
+        </line>
+        <line number="179">
+            <code>  }) {</code>
+        </line>
+        <line hits="1" number="180">
+            <code>    final receiver = ReceivePort();</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="181">
+            <code>    final req = WorkerRequest.userCommand(</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="182">
+            <code>        receiver.sendPort, command, args, token, inspectResponse);</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="2" number="183">
+            <code>    return _getResponseStream(receiver, req, _postRequest, streaming: true);</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="184">
+            <code>  }</code>
+        </line>
+        <line number="185">
+            <code>}</code>
+        </line>
+    </lines>
+    <config branch-coverage="true" description-file="false" function-coverage="true" genhtml_hi_limit="90" genhtml_med_limit="75" legend="false" no-sort="false" no-source="false" show-details="false"/>
+    <base href="../../../../"/>
+    <base href="../../../../"/>
+</coverage>

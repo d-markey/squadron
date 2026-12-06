@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<?xml-stylesheet type="text/xsl" href="../../../jgenhtml.xsl"?><coverage branch-rate="NaN" branches-covered="0" branches-valid="0" complexity="0" date="2026-11-07" filename="_result_stream.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="0.7037037" lines-covered="38" lines-valid="54" package="src/_impl/xplat" testname="lcov.info" version="1.6">
+<?xml-stylesheet type="text/xsl" href="../../../jgenhtml.xsl"?><coverage branch-rate="0.71428573" branches-covered="20" branches-valid="28" complexity="0" date="2026-12-06" filename="_result_stream.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="0.76086956" lines-covered="35" lines-valid="46" package="src/_impl/xplat" testname="lcov.info" version="1.6">
     <lines>
         <line number="1">
             <code>import 'dart:async';</code>
@@ -37,6 +37,9 @@
         <line hits="1" number="12">
             <code>  ResultStream(</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="13">
             <code>    Channel channel,</code>
@@ -67,10 +70,14 @@
         <line hits="1" number="21">
             <code>    void $decodeStreamOfResponses(WorkerResponse res) {</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="1" number="22">
             <code>      if (!res.unwrapInPlace(channel)) return;</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
         </line>
         <line number="23">
             <code/>
@@ -82,12 +89,16 @@
         <line hits="1" number="25">
             <code>      if (res.endOfStream) {</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="26">
             <code>        // handle endofStream</code>
         </line>
         <line number="27">
             <code>        if (!hasStreamId) {</code>
+            <branch block="0" number="0" taken="0"/>
         </line>
         <line hits="0" number="28">
             <code>          streamIdCompleter.complete(null);</code>
@@ -135,6 +146,9 @@
         </line>
         <line number="42">
             <code>      if (error == null &amp;&amp; !hasStreamId) {</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="43">
             <code>        // the first result from a streaming operation is the stream ID</code>
@@ -145,6 +159,9 @@
         </line>
         <line number="45">
             <code>      } else if (error != null) {</code>
+            <branch block="0" number="0" taken="2">
+                <hit count="2" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="46">
             <code>        _controller.safeAddError(error);</code>
@@ -152,6 +169,7 @@
         </line>
         <line number="47">
             <code>        if (!hasStreamId) {</code>
+            <branch block="0" number="0" taken="0"/>
         </line>
         <line number="48">
             <code>          // if any error comes before the stream ID, somethind bad happened</code>
@@ -170,9 +188,15 @@
         </line>
         <line number="53">
             <code>      } else {</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="54">
             <code>        try {</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="3" number="55">
             <code>          _controller.safeAdd(res.result);</code>
@@ -180,6 +204,7 @@
         </line>
         <line number="56">
             <code>        } catch (ex, st) {</code>
+            <branch block="0" number="0" taken="0"/>
         </line>
         <line hits="0" number="57">
             <code>          _controller.safeAddError(SquadronException.from(ex, st, command));</code>
@@ -199,6 +224,7 @@
         </line>
         <line number="62">
             <code>      if (canceled != null) {</code>
+            <branch block="0" number="0" taken="0"/>
         </line>
         <line hits="0" number="63">
             <code>        _controller.safeAddError(canceled);</code>
@@ -218,10 +244,14 @@
         <line hits="1" number="68">
             <code>    void $decodeSingleResponse(WorkerResponse res) {</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="1" number="69">
             <code>      if (!res.unwrapInPlace(channel)) return;</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
         </line>
         <line number="70">
             <code/>
@@ -232,6 +262,9 @@
         </line>
         <line number="72">
             <code>      if (error != null) {</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="73">
             <code>        _controller.safeAddError(error);</code>
@@ -239,9 +272,15 @@
         </line>
         <line number="74">
             <code>      } else {</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="75">
             <code>        try {</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="3" number="76">
             <code>          _controller.safeAdd(res.result);</code>
@@ -249,6 +288,7 @@
         </line>
         <line number="77">
             <code>        } catch (ex, st) {</code>
+            <branch block="0" number="0" taken="0"/>
         </line>
         <line hits="0" number="78">
             <code>          _controller.safeAddError(SquadronException.from(ex, st, command));</code>
@@ -273,226 +313,185 @@
             <code/>
         </line>
         <line hits="1" number="85">
-            <code>    Future&lt;StreamId?&gt; $getStreamId(StreamSubscription sub) {</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
-        </line>
-        <line number="86">
-            <code>      streamIdCompleter as Completer&lt;StreamId?&gt;;</code>
-        </line>
-        <line number="87">
-            <code>      var count = 0;</code>
-        </line>
-        <line hits="2" number="88">
-            <code>      if (sub.isPaused &amp;&amp; !streamIdCompleter.isCompleted) {</code>
-            <hit count="2" name="&lt;unnamed&gt;"/>
-        </line>
-        <line number="89">
-            <code>        // if the subscription was paused and the streamId is not available,</code>
-        </line>
-        <line number="90">
-            <code>        // resume to have the streamId eventually come through.</code>
-        </line>
-        <line hits="0" number="91">
-            <code>        while (sub.isPaused) {</code>
-        </line>
-        <line hits="0" number="92">
-            <code>          count++;</code>
-        </line>
-        <line hits="0" number="93">
-            <code>          sub.resume();</code>
-        </line>
-        <line number="94">
-            <code>        }</code>
-        </line>
-        <line number="95">
-            <code>      }</code>
-        </line>
-        <line number="96">
-            <code>      // wait for the streamId...</code>
-        </line>
-        <line hits="3" number="97">
-            <code>      return streamIdCompleter.future.then((streamId) {</code>
-            <hit count="3" name="&lt;unnamed&gt;"/>
-        </line>
-        <line hits="1" number="98">
-            <code>        while (count &gt; 0) {</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
-        </line>
-        <line hits="0" number="99">
-            <code>          count--;</code>
-        </line>
-        <line hits="0" number="100">
-            <code>          sub.pause();</code>
-        </line>
-        <line number="101">
-            <code>        }</code>
-        </line>
-        <line number="102">
-            <code>        return streamId;</code>
-        </line>
-        <line number="103">
-            <code>      });</code>
-        </line>
-        <line number="104">
-            <code>      // restore subscription pause</code>
-        </line>
-        <line number="105">
-            <code>    }</code>
-        </line>
-        <line number="106">
-            <code/>
-        </line>
-        <line hits="1" number="107">
             <code>    Future&lt;void&gt; $onCancel() async {</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
-        <line hits="2" number="108">
-            <code>      final sub = _controller.subscription;</code>
-            <hit count="2" name="&lt;unnamed&gt;"/>
+        <line number="86">
+            <code>      if (streamIdCompleter != null) {</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
-        <line number="109">
-            <code>      if (streamIdCompleter != null &amp;&amp; sub != null) {</code>
-        </line>
-        <line number="110">
-            <code>        // this is a streaming operation and the subscription is active, so</code>
-        </line>
-        <line number="111">
-            <code>        // we need to inform the worker that the stream has been canceled</code>
-        </line>
-        <line hits="1" number="112">
-            <code>        final streamId = await $getStreamId(sub);</code>
+        <line hits="1" number="87">
+            <code>        final streamId = await streamIdCompleter.future;</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
         </line>
-        <line number="113">
+        <line number="88">
             <code>        if (streamId != null) {</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
-        <line hits="1" number="114">
+        <line hits="1" number="89">
             <code>          channel.cancelStream(streamId);</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
         </line>
-        <line number="115">
+        <line number="90">
             <code>        }</code>
         </line>
-        <line number="116">
+        <line number="91">
             <code>      }</code>
         </line>
-        <line hits="1" number="117">
-            <code>      await sub?.cancel();</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
+        <line hits="3" number="92">
+            <code>      await _controller.subscription?.cancel();</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
         </line>
-        <line number="118">
+        <line number="93">
             <code>    }</code>
         </line>
-        <line number="119">
+        <line number="94">
             <code/>
         </line>
-        <line hits="1" number="120">
+        <line hits="1" number="95">
             <code>    void $closeWithError(Object error, [StackTrace? st]) {</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
-        <line hits="3" number="121">
+        <line hits="3" number="96">
             <code>      _controller.safeAddError(SquadronException.from(error, st, command));</code>
             <hit count="3" name="&lt;unnamed&gt;"/>
         </line>
-        <line hits="2" number="122">
+        <line hits="2" number="97">
             <code>      _controller.close();</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
         </line>
-        <line number="123">
+        <line number="98">
             <code>    }</code>
+        </line>
+        <line number="99">
+            <code/>
+        </line>
+        <line hits="1" number="100">
+            <code>    void $onListen() {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="101">
+            <code>      try {</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="102">
+            <code>        // do not send the request if the token is already canceled</code>
+        </line>
+        <line hits="1" number="103">
+            <code>        token?.throwIfCanceled();</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="104">
+            <code>        // send the request and start decoding responses</code>
+        </line>
+        <line hits="4" number="105">
+            <code>        _controller.attachSubscription(sendRequest().listen(</code>
+            <hit count="4" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="106">
+            <code>          streaming ? $decodeStreamOfResponses : $decodeSingleResponse,</code>
+        </line>
+        <line number="107">
+            <code>          onError: $closeWithError,</code>
+        </line>
+        <line hits="2" number="108">
+            <code>          onDone: _controller.close,</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="109">
+            <code>          cancelOnError: false,</code>
+        </line>
+        <line number="110">
+            <code>        ));</code>
+        </line>
+        <line number="111">
+            <code>      } catch (ex, st) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="112">
+            <code>        $closeWithError(ex, st);</code>
+        </line>
+        <line number="113">
+            <code>      }</code>
+        </line>
+        <line number="114">
+            <code>    }</code>
+        </line>
+        <line number="115">
+            <code/>
+        </line>
+        <line hits="2" number="116">
+            <code>    _controller = ForwardStreamController&lt;dynamic&gt;(</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="117">
+            <code>      onListen: $onListen,</code>
+        </line>
+        <line hits="3" number="118">
+            <code>      onCancel: () =&gt; _cancelFuture = $onCancel(),</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="119">
+            <code>    );</code>
+        </line>
+        <line number="120">
+            <code>  }</code>
+        </line>
+        <line number="121">
+            <code/>
+        </line>
+        <line number="122">
+            <code>  late final ForwardStreamController&lt;dynamic&gt; _controller;</code>
+        </line>
+        <line number="123">
+            <code>  Future&lt;void&gt;? _cancelFuture;</code>
         </line>
         <line number="124">
             <code/>
         </line>
-        <line hits="1" number="125">
-            <code>    void $onListen() {</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
+        <line hits="3" number="125">
+            <code>  Stream&lt;dynamic&gt; get stream =&gt; _controller.stream;</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="126">
-            <code>      try {</code>
+            <code/>
         </line>
-        <line number="127">
-            <code>        // do not send the request if the token is already canceled</code>
+        <line hits="5" number="127">
+            <code>  Future&lt;void&gt; get done =&gt; _controller.done.whenComplete(() async {</code>
+            <hit count="5" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="2">
+                <hit count="2" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="1" number="128">
-            <code>        token?.throwIfCanceled();</code>
+            <code>        await _cancelFuture;</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
         </line>
         <line number="129">
-            <code>        // send the request and start decoding responses</code>
+            <code>      });</code>
         </line>
-        <line hits="4" number="130">
-            <code>        _controller.attachSubscription(sendRequest().listen(</code>
-            <hit count="4" name="&lt;unnamed&gt;"/>
-        </line>
-        <line number="131">
-            <code>          streaming ? $decodeStreamOfResponses : $decodeSingleResponse,</code>
-        </line>
-        <line number="132">
-            <code>          onError: $closeWithError,</code>
-        </line>
-        <line hits="2" number="133">
-            <code>          onDone: _controller.close,</code>
-            <hit count="2" name="&lt;unnamed&gt;"/>
-        </line>
-        <line number="134">
-            <code>          cancelOnError: false,</code>
-        </line>
-        <line number="135">
-            <code>        ));</code>
-        </line>
-        <line number="136">
-            <code>      } catch (ex, st) {</code>
-        </line>
-        <line hits="0" number="137">
-            <code>        $closeWithError(ex, st);</code>
-        </line>
-        <line number="138">
-            <code>      }</code>
-        </line>
-        <line number="139">
-            <code>    }</code>
-        </line>
-        <line number="140">
-            <code/>
-        </line>
-        <line hits="2" number="141">
-            <code>    _controller = ForwardStreamController&lt;dynamic&gt;(</code>
-            <hit count="2" name="&lt;unnamed&gt;"/>
-        </line>
-        <line number="142">
-            <code>      onListen: $onListen,</code>
-        </line>
-        <line number="143">
-            <code>      onCancel: $onCancel,</code>
-        </line>
-        <line number="144">
-            <code>    );</code>
-        </line>
-        <line number="145">
-            <code>  }</code>
-        </line>
-        <line number="146">
-            <code/>
-        </line>
-        <line number="147">
-            <code>  late final ForwardStreamController&lt;dynamic&gt; _controller;</code>
-        </line>
-        <line number="148">
-            <code/>
-        </line>
-        <line hits="3" number="149">
-            <code>  Stream&lt;dynamic&gt; get stream =&gt; _controller.stream;</code>
-            <hit count="3" name="&lt;unnamed&gt;"/>
-        </line>
-        <line number="150">
-            <code/>
-        </line>
-        <line hits="3" number="151">
-            <code>  Future&lt;void&gt; get done =&gt; _controller.done;</code>
-            <hit count="3" name="&lt;unnamed&gt;"/>
-        </line>
-        <line number="152">
+        <line number="130">
             <code>}</code>
         </line>
     </lines>

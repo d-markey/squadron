@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<?xml-stylesheet type="text/xsl" href="../../../jgenhtml.xsl"?><coverage branch-rate="0.09090909" branches-covered="1" branches-valid="11" complexity="0" date="2026-12-06" filename="disconnected_channel.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="0.04761905" lines-covered="1" lines-valid="21" package="src/_impl/xplat" testname="lcov.info" version="1.6">
+    <lines>
+        <line number="1">
+            <code>import 'dart:async';</code>
+        </line>
+        <line number="2">
+            <code/>
+        </line>
+        <line number="3">
+            <code>import 'package:logger/web.dart';</code>
+        </line>
+        <line number="4">
+            <code/>
+        </line>
+        <line number="5">
+            <code>import '../../channel.dart';</code>
+        </line>
+        <line number="6">
+            <code>import '../../exceptions/exception_manager.dart';</code>
+        </line>
+        <line number="7">
+            <code>import '../../exceptions/squadron_error.dart';</code>
+        </line>
+        <line number="8">
+            <code>import '../../tokens/_squadron_cancelation_token.dart';</code>
+        </line>
+        <line number="9">
+            <code>import '../../typedefs.dart';</code>
+        </line>
+        <line number="10">
+            <code>import '../../worker/worker_message.dart';</code>
+        </line>
+        <line number="11">
+            <code/>
+        </line>
+        <line number="12">
+            <code>final class DisconnectedChannel implements Channel {</code>
+        </line>
+        <line hits="1" number="13">
+            <code>  DisconnectedChannel([ExceptionManager? exceptionManager, this.logger])</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="0" number="14">
+            <code>      : exceptionManager = exceptionManager ?? ExceptionManager();</code>
+        </line>
+        <line number="15">
+            <code/>
+        </line>
+        <line number="16">
+            <code>  @override</code>
+        </line>
+        <line number="17">
+            <code>  final ExceptionManager exceptionManager;</code>
+        </line>
+        <line number="18">
+            <code/>
+        </line>
+        <line number="19">
+            <code>  @override</code>
+        </line>
+        <line number="20">
+            <code>  final Logger? logger;</code>
+        </line>
+        <line number="21">
+            <code/>
+        </line>
+        <line hits="0" number="22">
+            <code>  @override</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="23">
+            <code>  bool get supportsSharedMemory =&gt; false;</code>
+        </line>
+        <line number="24">
+            <code/>
+        </line>
+        <line hits="0" number="25">
+            <code>  static Never _disconnectedError() =&gt;</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="26">
+            <code>      throw SquadronErrorImpl.create('Channel is not connected');</code>
+        </line>
+        <line number="27">
+            <code/>
+        </line>
+        <line hits="0" number="28">
+            <code>  @override</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="29">
+            <code>  void cancelStream(StreamId streamId) =&gt; _disconnectedError();</code>
+        </line>
+        <line number="30">
+            <code/>
+        </line>
+        <line hits="0" number="31">
+            <code>  @override</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="32">
+            <code>  void cancelToken(SquadronCancelationToken? token) =&gt; _disconnectedError();</code>
+        </line>
+        <line number="33">
+            <code/>
+        </line>
+        <line hits="0" number="34">
+            <code>  @override</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="35">
+            <code>  Future&lt;void&gt; get closed =&gt; _disconnectedError();</code>
+        </line>
+        <line number="36">
+            <code/>
+        </line>
+        <line hits="0" number="37">
+            <code>  @override</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="38">
+            <code>  Future&lt;void&gt; close() async =&gt; _disconnectedError();</code>
+        </line>
+        <line number="39">
+            <code/>
+        </line>
+        <line hits="0" number="40">
+            <code>  @override</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="41">
+            <code>  Future&lt;dynamic&gt; sendRequest(</code>
+        </line>
+        <line number="42">
+            <code>    int command,</code>
+        </line>
+        <line number="43">
+            <code>    List args, {</code>
+        </line>
+        <line number="44">
+            <code>    SquadronCancelationToken? token,</code>
+        </line>
+        <line number="45">
+            <code>    bool inspectRequest = false,</code>
+        </line>
+        <line number="46">
+            <code>    bool inspectResponse = false,</code>
+        </line>
+        <line number="47">
+            <code>  }) =&gt;</code>
+        </line>
+        <line hits="0" number="48">
+            <code>      _disconnectedError();</code>
+        </line>
+        <line number="49">
+            <code/>
+        </line>
+        <line hits="0" number="50">
+            <code>  @override</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="51">
+            <code>  Stream&lt;dynamic&gt; sendStreamingRequest(</code>
+        </line>
+        <line number="52">
+            <code>    int command,</code>
+        </line>
+        <line number="53">
+            <code>    List args, {</code>
+        </line>
+        <line number="54">
+            <code>    SquadronCancelationToken? token,</code>
+        </line>
+        <line number="55">
+            <code>    bool inspectRequest = false,</code>
+        </line>
+        <line number="56">
+            <code>    bool inspectResponse = false,</code>
+        </line>
+        <line number="57">
+            <code>  }) =&gt;</code>
+        </line>
+        <line hits="0" number="58">
+            <code>      _disconnectedError();</code>
+        </line>
+        <line number="59">
+            <code/>
+        </line>
+        <line hits="0" number="60">
+            <code>  @override</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="61">
+            <code>  PlatformChannel serialize() =&gt; _disconnectedError();</code>
+        </line>
+        <line number="62">
+            <code/>
+        </line>
+        <line hits="0" number="63">
+            <code>  @override</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="64">
+            <code>  Channel share() =&gt; _disconnectedError();</code>
+        </line>
+        <line number="65">
+            <code>}</code>
+        </line>
+    </lines>
+    <config branch-coverage="true" description-file="false" function-coverage="true" genhtml_hi_limit="90" genhtml_med_limit="75" legend="false" no-sort="false" no-source="false" show-details="false"/>
+    <base href="../../../"/>
+    <base href="../../../"/>
+</coverage>

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<?xml-stylesheet type="text/xsl" href="../../../jgenhtml.xsl"?><coverage branch-rate="0.0" branches-covered="0" branches-valid="2" complexity="0" date="2026-12-06" filename="_shared_memory.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="0.0" lines-covered="0" lines-valid="2" package="src/_impl/xplat" testname="lcov.info" version="1.6">
+    <lines>
+        <line number="1">
+            <code>/// Allocates shared memory for [capacity] 32-bit integer slots.</code>
+        </line>
+        <line hits="0" number="2">
+            <code>SharedMemory? allocateSharedMemory(int capacity) =&gt; null;</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="3">
+            <code/>
+        </line>
+        <line number="4">
+            <code>/// Reconstructs shared memory from serialized handle.</code>
+        </line>
+        <line hits="0" number="5">
+            <code>SharedMemory? createSharedMemoryFromHandle(Object? handle) =&gt; null;</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="6">
+            <code/>
+        </line>
+        <line number="7">
+            <code>/// Cross-platform abstraction for 32-bit integer shared memory storage.</code>
+        </line>
+        <line number="8">
+            <code>abstract class SharedMemory {</code>
+        </line>
+        <line number="9">
+            <code>  /// Whether shared memory is supported on the current platform.</code>
+        </line>
+        <line number="10">
+            <code>  bool get isSupported;</code>
+        </line>
+        <line number="11">
+            <code/>
+        </line>
+        <line number="12">
+            <code>  /// Total slot capacity.</code>
+        </line>
+        <line number="13">
+            <code>  int get capacity;</code>
+        </line>
+        <line number="14">
+            <code/>
+        </line>
+        <line number="15">
+            <code>  /// Reads raw 32-bit integer value at [index].</code>
+        </line>
+        <line number="16">
+            <code>  int operator [](int index);</code>
+        </line>
+        <line number="17">
+            <code/>
+        </line>
+        <line number="18">
+            <code>  /// Writes raw 32-bit integer value at [index].</code>
+        </line>
+        <line number="19">
+            <code>  void operator []=(int index, int value);</code>
+        </line>
+        <line number="20">
+            <code/>
+        </line>
+        <line number="21">
+            <code>  /// Atomically compares value at [index] with [expected] and replaces with [newValue] if equal.</code>
+        </line>
+        <line number="22">
+            <code>  /// Returns the original value stored at [index].</code>
+        </line>
+        <line number="23">
+            <code>  int compareExchange(int index, int expected, int newValue);</code>
+        </line>
+        <line number="24">
+            <code/>
+        </line>
+        <line number="25">
+            <code>  /// Serializes the shared memory handle.</code>
+        </line>
+        <line number="26">
+            <code>  Object? serialize();</code>
+        </line>
+        <line number="27">
+            <code/>
+        </line>
+        <line number="28">
+            <code>  /// Releases resources.</code>
+        </line>
+        <line number="29">
+            <code>  void dispose();</code>
+        </line>
+        <line number="30">
+            <code>}</code>
+        </line>
+    </lines>
+    <config branch-coverage="true" description-file="false" function-coverage="true" genhtml_hi_limit="90" genhtml_med_limit="75" legend="false" no-sort="false" no-source="false" show-details="false"/>
+    <base href="../../../"/>
+    <base href="../../../"/>
+</coverage>

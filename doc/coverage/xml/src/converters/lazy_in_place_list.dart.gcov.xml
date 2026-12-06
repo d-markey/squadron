@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<?xml-stylesheet type="text/xsl" href="../../jgenhtml.xsl"?><coverage branch-rate="NaN" branches-covered="0" branches-valid="0" complexity="0" date="2026-11-07" filename="lazy_in_place_list.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="0.99590164" lines-covered="243" lines-valid="244" package="src/converters" testname="lcov.info" version="1.6">
+<?xml-stylesheet type="text/xsl" href="../../jgenhtml.xsl"?><coverage branch-rate="0.97744364" branches-covered="130" branches-valid="133" complexity="0" date="2026-12-06" filename="lazy_in_place_list.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="0.99590164" lines-covered="243" lines-valid="244" package="src/converters" testname="lcov.info" version="1.6">
     <lines>
         <line number="1">
             <code>import 'dart:math' as math;</code>
@@ -40,6 +40,9 @@
         <line hits="1" number="13">
             <code>  LazyInPlaceList(this._data, this._cast);</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="14">
             <code/>
@@ -56,6 +59,9 @@
         <line hits="1" number="18">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="1" number="19">
             <code>  E get first =&gt; _get(0);</code>
@@ -67,6 +73,9 @@
         <line hits="1" number="21">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="22">
             <code>  set first(E value) =&gt; _data[0] = value;</code>
@@ -78,6 +87,9 @@
         <line hits="1" number="24">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="25">
             <code>  bool get isEmpty =&gt; _data.isEmpty;</code>
@@ -89,6 +101,9 @@
         <line hits="1" number="27">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="28">
             <code>  bool get isNotEmpty =&gt; _data.isNotEmpty;</code>
@@ -100,6 +115,9 @@
         <line hits="1" number="30">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="31">
             <code>  Iterator&lt;E&gt; get iterator =&gt; _iterate().iterator;</code>
@@ -111,6 +129,9 @@
         <line hits="1" number="33">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="3" number="34">
             <code>  E get last =&gt; _get(length - 1);</code>
@@ -122,6 +143,9 @@
         <line hits="1" number="36">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="4" number="37">
             <code>  set last(E value) =&gt; _data[length - 1] = value;</code>
@@ -133,6 +157,9 @@
         <line hits="1" number="39">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="40">
             <code>  int get length =&gt; _data.length;</code>
@@ -144,6 +171,9 @@
         <line hits="1" number="42">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="43">
             <code>  set length(int value) {</code>
@@ -165,6 +195,9 @@
         <line hits="1" number="48">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="49">
             <code>  Iterable&lt;E&gt; get reversed sync* {</code>
@@ -172,6 +205,9 @@
         <line hits="4" number="50">
             <code>    for (var i = length - 1; i &gt;= 0; i--) {</code>
             <hit count="4" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="1" number="51">
             <code>      yield _get(i);</code>
@@ -189,6 +225,9 @@
         <line hits="1" number="55">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="56">
             <code>  E get single {</code>
@@ -196,10 +235,14 @@
         <line hits="1" number="57">
             <code>    if (isEmpty) throw _ListError.noElement();</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
         </line>
         <line hits="3" number="58">
             <code>    if (length &gt; 1) throw _ListError.tooMany();</code>
             <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="0" number="59">
             <code>    return _get(0);</code>
@@ -213,6 +256,9 @@
         <line hits="1" number="62">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="63">
             <code>  List&lt;E&gt; operator +(List&lt;E&gt; other) {</code>
@@ -224,6 +270,9 @@
         <line hits="2" number="65">
             <code>    if (tl == l) return toList();</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="66">
             <code>    final r = List&lt;E&gt;.filled(tl, other[0]);</code>
@@ -232,6 +281,9 @@
         <line hits="2" number="67">
             <code>    for (var i = 0; i &lt; l; i++) {</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="68">
             <code>      r[i] = _get(i);</code>
@@ -256,6 +308,9 @@
         <line hits="1" number="74">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="1" number="75">
             <code>  E operator [](int index) =&gt; _get(index);</code>
@@ -267,6 +322,9 @@
         <line hits="1" number="77">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="78">
             <code>  void operator []=(int index, E value) =&gt; _data[index] = value;</code>
@@ -278,6 +336,9 @@
         <line hits="1" number="80">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="81">
             <code>  void add(E value) =&gt; _data.add(value);</code>
@@ -289,6 +350,9 @@
         <line hits="1" number="83">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="84">
             <code>  void addAll(Iterable&lt;E&gt; iterable) =&gt; _data.addAll(iterable);</code>
@@ -300,6 +364,9 @@
         <line hits="1" number="86">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="87">
             <code>  bool any(bool Function(E element) test) {</code>
@@ -311,10 +378,16 @@
         <line hits="2" number="89">
             <code>    for (var i = 0; i &lt; l; i++) {</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="90">
             <code>      if (test(_get(i))) return true;</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="91">
             <code>    }</code>
@@ -331,6 +404,9 @@
         <line hits="1" number="95">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="96">
             <code>  Map&lt;int, E&gt; asMap() {</code>
@@ -342,6 +418,9 @@
         <line hits="2" number="98">
             <code>    for (var i = 0; i &lt; l; i++) {</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="99">
             <code>      r[i] = _get(i);</code>
@@ -362,6 +441,9 @@
         <line hits="1" number="104">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="105">
             <code>  List&lt;R&gt; cast&lt;R&gt;() =&gt; _forceCast().cast&lt;R&gt;();</code>
@@ -373,6 +455,9 @@
         <line hits="1" number="107">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="108">
             <code>  void clear() =&gt; _data.clear();</code>
@@ -384,6 +469,9 @@
         <line hits="1" number="110">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="111">
             <code>  bool contains(Object? element) {</code>
@@ -395,10 +483,16 @@
         <line hits="2" number="113">
             <code>    for (var i = 0; i &lt; l; i++) {</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="114">
             <code>      if (element == _get(i)) return true;</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="115">
             <code>    }</code>
@@ -415,6 +509,9 @@
         <line hits="1" number="119">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="1" number="120">
             <code>  E elementAt(int index) =&gt; _get(index);</code>
@@ -426,6 +523,9 @@
         <line hits="1" number="122">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="123">
             <code>  bool every(bool Function(E element) test) {</code>
@@ -437,10 +537,16 @@
         <line hits="2" number="125">
             <code>    for (var i = 0; i &lt; l; i++) {</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="126">
             <code>      if (!test(_get(i))) return false;</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="127">
             <code>    }</code>
@@ -457,6 +563,9 @@
         <line hits="1" number="131">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="132">
             <code>  Iterable&lt;U&gt; expand&lt;U&gt;(Iterable&lt;U&gt; Function(E element) toElements) sync* {</code>
@@ -468,6 +577,9 @@
         <line hits="2" number="134">
             <code>    for (var i = 0; i &lt; l; i++) {</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="135">
             <code>      yield* toElements(_get(i));</code>
@@ -485,6 +597,9 @@
         <line hits="1" number="139">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="140">
             <code>  void fillRange(int start, int end, [E? fillValue]) =&gt;</code>
@@ -499,6 +614,9 @@
         <line hits="1" number="143">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="144">
             <code>  E firstWhere(bool Function(E element) test, {E Function()? orElse}) {</code>
@@ -510,6 +628,9 @@
         <line hits="2" number="146">
             <code>    for (var i = 0; i &lt; l; i++) {</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="1" number="147">
             <code>      final v = _get(i);</code>
@@ -518,6 +639,9 @@
         <line hits="1" number="148">
             <code>      if (test(v)) return v;</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="149">
             <code>    }</code>
@@ -525,6 +649,9 @@
         <line hits="1" number="150">
             <code>    if (orElse != null) return orElse();</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="1" number="151">
             <code>    throw _ListError.noElement();</code>
@@ -539,6 +666,9 @@
         <line hits="1" number="154">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="155">
             <code>  U fold&lt;U&gt;(U initialValue, U Function(U previousValue, E element) combine) {</code>
@@ -553,6 +683,9 @@
         <line hits="2" number="158">
             <code>    for (var i = 0; i &lt; l; i++) {</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="159">
             <code>      res = combine(res, _get(i));</code>
@@ -573,6 +706,9 @@
         <line hits="1" number="164">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="165">
             <code>  Iterable&lt;E&gt; followedBy(Iterable&lt;E&gt; other) sync* {</code>
@@ -584,6 +720,9 @@
         <line hits="2" number="167">
             <code>    for (var i = 0; i &lt; l; i++) {</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="1" number="168">
             <code>      yield _get(i);</code>
@@ -604,6 +743,9 @@
         <line hits="1" number="173">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="174">
             <code>  void forEach(void Function(E element) action) {</code>
@@ -615,6 +757,9 @@
         <line hits="2" number="176">
             <code>    for (var i = 0; i &lt; l; i++) {</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="177">
             <code>      action(_get(i));</code>
@@ -632,6 +777,9 @@
         <line hits="1" number="181">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="182">
             <code>  Iterable&lt;E&gt; getRange(int start, int end) sync* {</code>
@@ -643,6 +791,9 @@
         <line hits="2" number="184">
             <code>    for (var i = start; i &lt; end; i++) {</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="1" number="185">
             <code>      yield _get(i);</code>
@@ -660,6 +811,9 @@
         <line hits="1" number="189">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="190">
             <code>  int indexOf(E element, [int start = 0]) {</code>
@@ -671,10 +825,16 @@
         <line hits="2" number="192">
             <code>    for (var i = start; i &lt; l; i++) {</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="193">
             <code>      if (_get(i) == element) return i;</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="194">
             <code>    }</code>
@@ -692,6 +852,9 @@
         <line hits="1" number="198">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="199">
             <code>  int indexWhere(bool Function(E element) test, [int start = 0]) {</code>
@@ -703,10 +866,16 @@
         <line hits="2" number="201">
             <code>    for (var i = start; i &lt; l; i++) {</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="202">
             <code>      if (test(_get(i))) return i;</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="203">
             <code>    }</code>
@@ -724,6 +893,9 @@
         <line hits="1" number="207">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="208">
             <code>  void insert(int index, E element) =&gt; _data.insert(index, element);</code>
@@ -735,6 +907,9 @@
         <line hits="1" number="210">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="211">
             <code>  void insertAll(int index, Iterable&lt;E&gt; iterable) =&gt;</code>
@@ -749,6 +924,9 @@
         <line hits="1" number="214">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="215">
             <code>  String join([String separator = ""]) {</code>
@@ -764,6 +942,9 @@
         <line hits="1" number="218">
             <code>    if (l &gt; 0) {</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="3" number="219">
             <code>      buffer.write(_get(0).toString());</code>
@@ -772,6 +953,9 @@
         <line hits="2" number="220">
             <code>      for (var i = 1; i &lt; l; i++) {</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="1" number="221">
             <code>        buffer.write(separator);</code>
@@ -800,6 +984,9 @@
         <line hits="1" number="228">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="229">
             <code>  int lastIndexOf(E element, [int? start]) {</code>
@@ -807,10 +994,16 @@
         <line hits="4" number="230">
             <code>    for (var i = start ?? (length - 1); i &gt;= 0; i--) {</code>
             <hit count="4" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="231">
             <code>      if (element == _get(i)) return i;</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="232">
             <code>    }</code>
@@ -828,6 +1021,9 @@
         <line hits="1" number="236">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="237">
             <code>  int lastIndexWhere(bool Function(E element) test, [int? start]) {</code>
@@ -835,10 +1031,16 @@
         <line hits="4" number="238">
             <code>    for (var i = start ?? (length - 1); i &gt;= 0; i--) {</code>
             <hit count="4" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="239">
             <code>      if (test(_get(i))) return i;</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="240">
             <code>    }</code>
@@ -856,6 +1058,9 @@
         <line hits="1" number="244">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="245">
             <code>  E lastWhere(bool Function(E element) test, {E Function()? orElse}) {</code>
@@ -863,6 +1068,9 @@
         <line hits="4" number="246">
             <code>    for (var i = length - 1; i &gt;= 0; i--) {</code>
             <hit count="4" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="1" number="247">
             <code>      final v = _get(i);</code>
@@ -871,6 +1079,9 @@
         <line hits="1" number="248">
             <code>      if (test(v)) return v;</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="249">
             <code>    }</code>
@@ -878,6 +1089,9 @@
         <line hits="1" number="250">
             <code>    if (orElse != null) return orElse();</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="1" number="251">
             <code>    throw _ListError.noElement();</code>
@@ -892,6 +1106,9 @@
         <line hits="1" number="254">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="255">
             <code>  Iterable&lt;U&gt; map&lt;U&gt;(U Function(E e) toElement) sync* {</code>
@@ -903,6 +1120,9 @@
         <line hits="2" number="257">
             <code>    for (var i = 0; i &lt; l; i++) {</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="258">
             <code>      yield toElement(_get(i));</code>
@@ -920,6 +1140,9 @@
         <line hits="1" number="262">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="263">
             <code>  E reduce(E Function(E value, E element) combine) {</code>
@@ -931,6 +1154,7 @@
         <line hits="1" number="265">
             <code>    if (l == 0) throw _ListError.noElement();</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
         </line>
         <line hits="1" number="266">
             <code>    E res = _get(0);</code>
@@ -939,6 +1163,9 @@
         <line hits="2" number="267">
             <code>    for (var i = 1; i &lt; l; i++) {</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="268">
             <code>      res = combine(res, _get(i));</code>
@@ -959,6 +1186,9 @@
         <line hits="1" number="273">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="274">
             <code>  bool remove(Object? value) =&gt; _data.remove(value);</code>
@@ -970,6 +1200,9 @@
         <line hits="1" number="276">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="277">
             <code>  E removeAt(int index) {</code>
@@ -994,6 +1227,9 @@
         <line hits="1" number="283">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="284">
             <code>  E removeLast() {</code>
@@ -1018,6 +1254,9 @@
         <line hits="1" number="290">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="291">
             <code>  void removeRange(int start, int end) =&gt; _data.removeRange(start, end);</code>
@@ -1029,6 +1268,9 @@
         <line hits="1" number="293">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="294">
             <code>  void removeWhere(bool Function(E element) test) {</code>
@@ -1040,10 +1282,16 @@
         <line hits="1" number="296">
             <code>    while (i &gt;= 0) {</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="297">
             <code>      if (test(_get(i))) {</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="1" number="298">
             <code>        final e = i + 1;</code>
@@ -1056,6 +1304,9 @@
         <line hits="3" number="300">
             <code>        while (i &gt;= 0 &amp;&amp; test(_get(i))) {</code>
             <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="1" number="301">
             <code>          i--;</code>
@@ -1070,6 +1321,9 @@
         </line>
         <line number="304">
             <code>      } else {</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="1" number="305">
             <code>        i--;</code>
@@ -1090,6 +1344,9 @@
         <line hits="1" number="310">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="311">
             <code>  void replaceRange(int start, int end, Iterable&lt;E&gt; replacements) =&gt;</code>
@@ -1104,6 +1361,9 @@
         <line hits="1" number="314">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="315">
             <code>  void retainWhere(bool Function(E element) test) =&gt;</code>
@@ -1111,6 +1371,9 @@
         <line hits="3" number="316">
             <code>      removeWhere((e) =&gt; !test(e));</code>
             <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="317">
             <code/>
@@ -1118,6 +1381,9 @@
         <line hits="1" number="318">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="319">
             <code>  void setAll(int index, Iterable&lt;E&gt; iterable) =&gt; _data.setAll(index, iterable);</code>
@@ -1129,6 +1395,9 @@
         <line hits="1" number="321">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="322">
             <code>  void setRange(int start, int end, Iterable&lt;E&gt; iterable,</code>
@@ -1146,6 +1415,9 @@
         <line hits="1" number="326">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="327">
             <code>  void shuffle([math.Random? random]) =&gt; _data.shuffle(random);</code>
@@ -1157,6 +1429,9 @@
         <line hits="1" number="329">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="330">
             <code>  E singleWhere(bool Function(E element) test, {E Function()? orElse}) {</code>
@@ -1174,6 +1449,9 @@
         <line hits="2" number="334">
             <code>    for (var i = 0; i &lt; l; i++) {</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="1" number="335">
             <code>      final v = _get(i);</code>
@@ -1182,10 +1460,16 @@
         <line hits="1" number="336">
             <code>      if (test(v)) {</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="1" number="337">
             <code>        if (found) throw _ListError.tooMany();</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="338">
             <code>        found = true;</code>
@@ -1201,10 +1485,16 @@
         </line>
         <line number="342">
             <code>    if (found) return res;</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="1" number="343">
             <code>    if (orElse != null) return orElse();</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="1" number="344">
             <code>    throw _ListError.noElement();</code>
@@ -1219,6 +1509,9 @@
         <line hits="1" number="347">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="348">
             <code>  Iterable&lt;E&gt; skip(int count) sync* {</code>
@@ -1230,6 +1523,9 @@
         <line hits="2" number="350">
             <code>    for (var i = count; i &lt; l; i++) {</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="1" number="351">
             <code>      yield _get(i);</code>
@@ -1247,6 +1543,9 @@
         <line hits="1" number="355">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="356">
             <code>  Iterable&lt;E&gt; skipWhile(bool Function(E value) test) sync* {</code>
@@ -1261,6 +1560,9 @@
         <line hits="3" number="359">
             <code>    while (i &lt; l &amp;&amp; test(_get(i))) {</code>
             <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="1" number="360">
             <code>      i++;</code>
@@ -1272,6 +1574,9 @@
         <line hits="1" number="362">
             <code>    while (i &lt; l) {</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="1" number="363">
             <code>      yield _get(i);</code>
@@ -1293,6 +1598,9 @@
         <line hits="1" number="368">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="369">
             <code>  void sort([int Function(E a, E b)? compare]) {</code>
@@ -1303,6 +1611,9 @@
         </line>
         <line number="371">
             <code>    if (compare == null) {</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="372">
             <code>      final d = _data.cast&lt;E&gt;();</code>
@@ -1314,10 +1625,16 @@
         </line>
         <line number="374">
             <code>    } else {</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="4" number="375">
             <code>      _data.sort((a, b) =&gt; compare(a as E, b as E));</code>
             <hit count="4" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="376">
             <code>    }</code>
@@ -1331,6 +1648,9 @@
         <line hits="1" number="379">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="380">
             <code>  List&lt;E&gt; sublist(int start, [int? end]) =&gt;</code>
@@ -1345,6 +1665,9 @@
         <line hits="1" number="383">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="384">
             <code>  Iterable&lt;E&gt; take(int count) sync* {</code>
@@ -1356,6 +1679,9 @@
         <line hits="2" number="386">
             <code>    for (var i = 0; i &lt; c; i++) {</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="1" number="387">
             <code>      yield _get(i);</code>
@@ -1373,6 +1699,9 @@
         <line hits="1" number="391">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="392">
             <code>  Iterable&lt;E&gt; takeWhile(bool Function(E value) test) sync* {</code>
@@ -1384,6 +1713,9 @@
         <line hits="2" number="394">
             <code>    for (var i = 0; i &lt; l; i++) {</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="1" number="395">
             <code>      final v = _get(i);</code>
@@ -1392,6 +1724,9 @@
         <line hits="1" number="396">
             <code>      if (!test(v)) break;</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="397">
             <code>      yield v;</code>
@@ -1408,6 +1743,9 @@
         <line hits="1" number="401">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="402">
             <code>  List&lt;E&gt; toList({bool growable = true}) {</code>
@@ -1419,6 +1757,7 @@
         <line hits="1" number="404">
             <code>    if (l == 0) return growable ? [] : const [];</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
         </line>
         <line hits="2" number="405">
             <code>    final res = List.filled(l, _get(0), growable: growable);</code>
@@ -1427,6 +1766,9 @@
         <line hits="2" number="406">
             <code>    for (var i = 1; i &lt; l; i++) {</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="407">
             <code>      res[i] = _get(i);</code>
@@ -1447,6 +1789,9 @@
         <line hits="1" number="412">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="413">
             <code>  Set&lt;E&gt; toSet() {</code>
@@ -1458,6 +1803,9 @@
         <line hits="2" number="415">
             <code>    for (var i = 0; i &lt; l; i++) {</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="416">
             <code>      s.add(_get(i));</code>
@@ -1478,6 +1826,9 @@
         <line hits="1" number="421">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="422">
             <code>  String toString() {</code>
@@ -1499,6 +1850,9 @@
         <line hits="1" number="427">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="428">
             <code>  Iterable&lt;E&gt; where(bool Function(E element) test) sync* {</code>
@@ -1510,6 +1864,9 @@
         <line hits="2" number="430">
             <code>    for (var i = 0; i &lt; l; i++) {</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="1" number="431">
             <code>      final v = _get(i);</code>
@@ -1518,6 +1875,9 @@
         <line hits="1" number="432">
             <code>      if (test(v)) yield v;</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="433">
             <code>    }</code>
@@ -1531,6 +1891,9 @@
         <line hits="1" number="436">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="437">
             <code>  Iterable&lt;U&gt; whereType&lt;U&gt;() sync* {</code>
@@ -1542,6 +1905,9 @@
         <line hits="2" number="439">
             <code>    for (var i = 0; i &lt; l; i++) {</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="1" number="440">
             <code>      final v = _get(i);</code>
@@ -1550,6 +1916,9 @@
         <line hits="1" number="441">
             <code>      if (v is U) yield v;</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="442">
             <code>    }</code>
@@ -1563,6 +1932,9 @@
         <line hits="1" number="445">
             <code>  List&lt;dynamic&gt; _forceCast() {</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="1" number="446">
             <code>    final l = length;</code>
@@ -1571,6 +1943,9 @@
         <line hits="2" number="447">
             <code>    for (var i = 0; i &lt; l; i++) {</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="1" number="448">
             <code>      _get(i);</code>
@@ -1592,6 +1967,9 @@
         <line hits="1" number="453">
             <code>  E _get(int idx) {</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="454">
             <code>    dynamic v = _data[idx];</code>
@@ -1600,6 +1978,9 @@
         <line hits="1" number="455">
             <code>    if (v != null &amp;&amp; v is! E) {</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="456">
             <code>      v = _cast(v);</code>
@@ -1624,6 +2005,9 @@
         <line hits="1" number="462">
             <code>  Iterable&lt;E&gt; _iterate() sync* {</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="1" number="463">
             <code>    final l = length;</code>
@@ -1632,6 +2016,9 @@
         <line hits="2" number="464">
             <code>    for (var i = 0; i &lt; l; i++) {</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="1" number="465">
             <code>      yield _get(i);</code>
@@ -1658,10 +2045,16 @@
         <line hits="2" number="472">
             <code>  static StateError noElement() =&gt; StateError("No element");</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="473">
             <code>  static StateError tooMany() =&gt; StateError("Too many elements");</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="474">
             <code>}</code>

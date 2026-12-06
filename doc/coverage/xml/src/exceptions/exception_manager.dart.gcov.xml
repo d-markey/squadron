@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<?xml-stylesheet type="text/xsl" href="../../jgenhtml.xsl"?><coverage branch-rate="NaN" branches-covered="0" branches-valid="0" complexity="0" date="2026-11-07" filename="exception_manager.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="0.7368421" lines-covered="14" lines-valid="19" package="src/exceptions" testname="lcov.info" version="1.6">
+<?xml-stylesheet type="text/xsl" href="../../jgenhtml.xsl"?><coverage branch-rate="0.6666667" branches-covered="6" branches-valid="9" complexity="0" date="2026-12-06" filename="exception_manager.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="0.7368421" lines-covered="14" lines-valid="19" package="src/exceptions" testname="lcov.info" version="1.6">
     <lines>
         <line number="1">
             <code>import '_builtin_exceptions.dart';</code>
@@ -28,6 +28,9 @@
         <line hits="1" number="9">
             <code>  ExceptionManager();</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="10">
             <code/>
@@ -47,6 +50,9 @@
         <line hits="1" number="15">
             <code>  void register(</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="16">
             <code>      String exceptionTypeId, WorkerExceptionDeserializer deserializer) {</code>
@@ -54,6 +60,7 @@
         <line hits="2" number="17">
             <code>    if (builtinExceptions.containsKey(exceptionTypeId)) {</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
         </line>
         <line hits="0" number="18">
             <code>      throw SquadronErrorImpl.create(</code>
@@ -92,10 +99,14 @@
         <line hits="1" number="29">
             <code>  void unregister(String exceptionTypeId) {</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="30">
             <code>    if (builtinExceptions.containsKey(exceptionTypeId)) {</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
         </line>
         <line hits="0" number="31">
             <code>      throw SquadronErrorImpl.create(</code>
@@ -125,10 +136,16 @@
         <line hits="1" number="39">
             <code>  SquadronException? deserialize(List? data) {</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="1" number="40">
             <code>    if (data == null || data.isEmpty) {</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="41">
             <code>      return null;</code>
@@ -138,6 +155,9 @@
         </line>
         <line number="43">
             <code>    try {</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="1" number="44">
             <code>      final exceptionType = data[0];</code>
@@ -164,6 +184,7 @@
         </line>
         <line number="50">
             <code>    } catch (ex, st) {</code>
+            <branch block="0" number="0" taken="0"/>
         </line>
         <line hits="0" number="51">
             <code>      return SquadronException.from(ex, st);</code>

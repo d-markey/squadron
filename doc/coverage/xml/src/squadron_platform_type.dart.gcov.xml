@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<?xml-stylesheet type="text/xsl" href="../jgenhtml.xsl"?><coverage branch-rate="NaN" branches-covered="0" branches-valid="0" complexity="0" date="2026-11-07" filename="squadron_platform_type.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="0.90909094" lines-covered="10" lines-valid="11" package="src" testname="lcov.info" version="1.6">
+<?xml-stylesheet type="text/xsl" href="../jgenhtml.xsl"?><coverage branch-rate="0.7" branches-covered="7" branches-valid="10" complexity="0" date="2026-12-06" filename="squadron_platform_type.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="0.9166667" lines-covered="11" lines-valid="12" package="src" testname="lcov.info" version="1.6">
     <lines>
         <line number="1">
             <code>enum SquadronPlatformType {</code>
@@ -34,18 +34,30 @@
         <line hits="2" number="11">
             <code>  bool get isVm =&gt; this == vm;</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="12">
             <code>  bool get isJs =&gt; this == js;</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="13">
             <code>  bool get isWasm =&gt; this == wasm;</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="3" number="14">
             <code>  bool get isWeb =&gt; isJs || isWasm;</code>
             <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="15">
             <code/>
@@ -53,73 +65,89 @@
         <line hits="1" number="16">
             <code>  static SquadronPlatformType? tryParse(String label) {</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
-        <line hits="2" number="17">
-            <code>    if (label == js.label) return js;</code>
-            <hit count="2" name="&lt;unnamed&gt;"/>
-        </line>
-        <line hits="2" number="18">
-            <code>    if (label == wasm.label) return wasm;</code>
-            <hit count="2" name="&lt;unnamed&gt;"/>
-        </line>
-        <line hits="2" number="19">
-            <code>    if (label == vm.label) return vm;</code>
-            <hit count="2" name="&lt;unnamed&gt;"/>
-        </line>
-        <line hits="0" number="20">
-            <code>    if (label == unknown.label) return unknown;</code>
-        </line>
-        <line number="21">
-            <code>    return null;</code>
-        </line>
-        <line number="22">
-            <code>  }</code>
-        </line>
-        <line number="23">
-            <code/>
-        </line>
-        <line hits="1" number="24">
-            <code>  @override</code>
+        <line hits="1" number="17">
+            <code>    label = label.toLowerCase();</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
         </line>
+        <line hits="3" number="18">
+            <code>    if (label == js.label.toLowerCase()) return js;</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="3" number="19">
+            <code>    if (label == wasm.label.toLowerCase()) return wasm;</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="3" number="20">
+            <code>    if (label == vm.label.toLowerCase()) return vm;</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="0" number="21">
+            <code>    if (label == unknown.label.toLowerCase()) return unknown;</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="22">
+            <code>    return null;</code>
+        </line>
+        <line number="23">
+            <code>  }</code>
+        </line>
+        <line number="24">
+            <code/>
+        </line>
         <line hits="1" number="25">
+            <code>  @override</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="1" number="26">
             <code>  String toString() =&gt; label;</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
         </line>
-        <line number="26">
+        <line number="27">
             <code>}</code>
         </line>
-        <line number="27">
+        <line number="28">
             <code/>
         </line>
-        <line number="28">
+        <line number="29">
             <code>enum SquadronOSType {</code>
         </line>
-        <line number="29">
+        <line number="30">
             <code>  unknown,</code>
         </line>
-        <line number="30">
+        <line number="31">
             <code>  windows,</code>
         </line>
-        <line number="31">
+        <line number="32">
             <code>  linux,</code>
         </line>
-        <line number="32">
+        <line number="33">
             <code>  fuchsia,</code>
         </line>
-        <line number="33">
+        <line number="34">
             <code>  macos,</code>
         </line>
-        <line number="34">
+        <line number="35">
             <code>  android,</code>
         </line>
-        <line number="35">
+        <line number="36">
             <code>  ios,</code>
         </line>
-        <line number="36">
+        <line number="37">
             <code>  web</code>
         </line>
-        <line number="37">
+        <line number="38">
             <code>}</code>
         </line>
     </lines>

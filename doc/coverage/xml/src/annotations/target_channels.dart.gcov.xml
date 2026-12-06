@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<?xml-stylesheet type="text/xsl" href="../../jgenhtml.xsl"?><coverage branch-rate="1.0" branches-covered="6" branches-valid="6" complexity="0" date="2026-12-06" filename="target_channels.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="1.0" lines-covered="6" lines-valid="6" package="src/annotations" testname="lcov.info" version="1.6">
+    <lines>
+        <line number="1">
+            <code>sealed class TargetChannels {</code>
+        </line>
+        <line number="2">
+            <code>  static const none = 0;</code>
+        </line>
+        <line number="3">
+            <code/>
+        </line>
+        <line number="4">
+            <code>  @Deprecated('Use TargetChannels.inproc instead')</code>
+        </line>
+        <line number="5">
+            <code>  static const vm = 1;</code>
+        </line>
+        <line number="6">
+            <code>  static const inProc = 1;</code>
+        </line>
+        <line number="7">
+            <code>  static const ipc = 2;</code>
+        </line>
+        <line number="8">
+            <code>  static const js = 4;</code>
+        </line>
+        <line number="9">
+            <code>  static const wasm = 8;</code>
+        </line>
+        <line number="10">
+            <code/>
+        </line>
+        <line number="11">
+            <code>  static const web = js | wasm;</code>
+        </line>
+        <line number="12">
+            <code>  static const all = inProc | js | wasm;</code>
+        </line>
+        <line number="13">
+            <code>}</code>
+        </line>
+        <line number="14">
+            <code/>
+        </line>
+        <line number="15">
+            <code>extension TargetChannelsExt on int {</code>
+        </line>
+        <line hits="3" number="16">
+            <code>  bool get hasInProc =&gt; (this &amp; TargetChannels.inProc) != 0;</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="3" number="17">
+            <code>  bool get hasIpc =&gt; (this &amp; TargetChannels.ipc) != 0;</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="4" number="18">
+            <code>  bool get hasVm =&gt; (this &amp; (TargetChannels.inProc | TargetChannels.ipc)) != 0;</code>
+            <hit count="4" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="3" number="19">
+            <code>  bool get hasJs =&gt; (this &amp; TargetChannels.js) != 0;</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="3" number="20">
+            <code>  bool get hasWasm =&gt; (this &amp; TargetChannels.wasm) != 0;</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="4" number="21">
+            <code>  bool get hasWeb =&gt; (this &amp; (TargetChannels.js | TargetChannels.wasm)) != 0;</code>
+            <hit count="4" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="22">
+            <code>}</code>
+        </line>
+    </lines>
+    <config branch-coverage="true" description-file="false" function-coverage="true" genhtml_hi_limit="90" genhtml_med_limit="75" legend="false" no-sort="false" no-source="false" show-details="false"/>
+    <base href="../../"/>
+    <base href="../../"/>
+</coverage>

@@ -1,23 +1,29 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<?xml-stylesheet type="text/xsl" href="../../jgenhtml.xsl"?><coverage branch-rate="NaN" branches-covered="0" branches-valid="0" complexity="0" date="2026-11-07" filename="index" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="0.88617885" lines-covered="218" lines-valid="246" package="src/worker" testname="lcov.info" version="1.6">
+<?xml-stylesheet type="text/xsl" href="../../jgenhtml.xsl"?><coverage branch-rate="0.79856116" branches-covered="111" branches-valid="139" complexity="0" date="2026-12-06" filename="index" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="0.8679868" lines-covered="263" lines-valid="303" package="src/worker" testname="lcov.info" version="1.6">
     <sources>
-        <source branches-hit="0" branches-valid="0" filename="worker.stats.dart" functions-hit="0" functions-valid="0" lines-hit="39" lines-valid="39" prefix="/_Projects/github/squadron/lib/">
-            <testCase branches-hit="0" functions-hit="0" lines-hit="39" name="&lt;unnamed&gt;"/>
+        <source branches-hit="11" branches-valid="11" filename="worker.stats.dart" functions-hit="0" functions-valid="0" lines-hit="39" lines-valid="39" prefix="/_Projects/github/squadron/lib/">
+            <testCase branches-hit="11" functions-hit="0" lines-hit="39" name="&lt;unnamed&gt;"/>
         </source>
-        <source branches-hit="0" branches-valid="0" filename="worker_message.dart" functions-hit="0" functions-valid="0" lines-hit="7" lines-valid="10" prefix="/_Projects/github/squadron/lib/">
-            <testCase branches-hit="0" functions-hit="0" lines-hit="7" name="&lt;unnamed&gt;"/>
+        <source branches-hit="6" branches-valid="8" filename="worker_message.dart" functions-hit="0" functions-valid="0" lines-hit="7" lines-valid="10" prefix="/_Projects/github/squadron/lib/">
+            <testCase branches-hit="6" functions-hit="0" lines-hit="7" name="&lt;unnamed&gt;"/>
         </source>
-        <source branches-hit="0" branches-valid="0" filename="worker.dart" functions-hit="0" functions-valid="0" lines-hit="75" lines-valid="93" prefix="/_Projects/github/squadron/lib/">
-            <testCase branches-hit="0" functions-hit="0" lines-hit="75" name="&lt;unnamed&gt;"/>
+        <source branches-hit="36" branches-valid="44" filename="worker.dart" functions-hit="0" functions-valid="0" lines-hit="108" lines-valid="125" prefix="/_Projects/github/squadron/lib/">
+            <testCase branches-hit="36" functions-hit="0" lines-hit="108" name="&lt;unnamed&gt;"/>
         </source>
-        <source branches-hit="0" branches-valid="0" filename="worker_response.dart" functions-hit="0" functions-valid="0" lines-hit="52" lines-valid="56" prefix="/_Projects/github/squadron/lib/">
-            <testCase branches-hit="0" functions-hit="0" lines-hit="52" name="&lt;unnamed&gt;"/>
+        <source branches-hit="24" branches-valid="28" filename="worker_response.dart" functions-hit="0" functions-valid="0" lines-hit="52" lines-valid="56" prefix="/_Projects/github/squadron/lib/">
+            <testCase branches-hit="24" functions-hit="0" lines-hit="52" name="&lt;unnamed&gt;"/>
         </source>
-        <source branches-hit="0" branches-valid="0" filename="worker_request.dart" functions-hit="0" functions-valid="0" lines-hit="43" lines-valid="46" prefix="/_Projects/github/squadron/lib/">
-            <testCase branches-hit="0" functions-hit="0" lines-hit="43" name="&lt;unnamed&gt;"/>
+        <source branches-hit="7" branches-valid="19" filename="worker_channel_type.dart" functions-hit="0" functions-valid="0" lines-hit="7" lines-valid="21" prefix="/_Projects/github/squadron/lib/">
+            <testCase branches-hit="7" functions-hit="0" lines-hit="7" name="&lt;unnamed&gt;"/>
         </source>
-        <source branches-hit="0" branches-valid="0" filename="worker_channel.dart" functions-hit="0" functions-valid="0" lines-hit="2" lines-valid="2" prefix="/_Projects/github/squadron/lib/">
-            <testCase branches-hit="0" functions-hit="0" lines-hit="2" name="&lt;unnamed&gt;"/>
+        <source branches-hit="1" branches-valid="1" filename="entry_point.dart" functions-hit="0" functions-valid="0" lines-hit="1" lines-valid="1" prefix="/_Projects/github/squadron/lib/">
+            <testCase branches-hit="1" functions-hit="0" lines-hit="1" name="&lt;unnamed&gt;"/>
+        </source>
+        <source branches-hit="25" branches-valid="27" filename="worker_request.dart" functions-hit="0" functions-valid="0" lines-hit="47" lines-valid="49" prefix="/_Projects/github/squadron/lib/">
+            <testCase branches-hit="25" functions-hit="0" lines-hit="47" name="&lt;unnamed&gt;"/>
+        </source>
+        <source branches-hit="1" branches-valid="1" filename="worker_channel.dart" functions-hit="0" functions-valid="0" lines-hit="2" lines-valid="2" prefix="/_Projects/github/squadron/lib/">
+            <testCase branches-hit="1" functions-hit="0" lines-hit="2" name="&lt;unnamed&gt;"/>
         </source>
     </sources>
     <config branch-coverage="true" description-file="false" function-coverage="true" genhtml_hi_limit="90" genhtml_med_limit="75" legend="false" no-sort="false" no-source="false" show-details="false"/>

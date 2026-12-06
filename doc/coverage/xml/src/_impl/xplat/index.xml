@@ -1,30 +1,42 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<?xml-stylesheet type="text/xsl" href="../../../jgenhtml.xsl"?><coverage branch-rate="NaN" branches-covered="0" branches-valid="0" complexity="0" date="2026-11-07" filename="index" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="0.7867647" lines-covered="214" lines-valid="272" package="src/_impl/xplat" testname="lcov.info" version="1.6">
+<?xml-stylesheet type="text/xsl" href="../../../jgenhtml.xsl"?><coverage branch-rate="0.73224044" branches-covered="134" branches-valid="183" complexity="0" date="2026-12-06" filename="index" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="0.8055556" lines-covered="261" lines-valid="324" package="src/_impl/xplat" testname="lcov.info" version="1.6">
     <sources>
-        <source branches-hit="0" branches-valid="0" filename="_token_id.dart" functions-hit="0" functions-valid="0" lines-hit="1" lines-valid="1" prefix="/_Projects/github/squadron/lib/">
-            <testCase branches-hit="0" functions-hit="0" lines-hit="1" name="&lt;unnamed&gt;"/>
+        <source branches-hit="1" branches-valid="1" filename="_token_id.dart" functions-hit="0" functions-valid="0" lines-hit="1" lines-valid="1" prefix="/_Projects/github/squadron/lib/">
+            <testCase branches-hit="1" functions-hit="0" lines-hit="1" name="&lt;unnamed&gt;"/>
         </source>
-        <source branches-hit="0" branches-valid="0" filename="_worker_runner.dart" functions-hit="0" functions-valid="0" lines-hit="128" lines-valid="142" prefix="/_Projects/github/squadron/lib/">
-            <testCase branches-hit="0" functions-hit="0" lines-hit="128" name="&lt;unnamed&gt;"/>
+        <source branches-hit="66" branches-valid="79" filename="_worker_runner.dart" functions-hit="0" functions-valid="0" lines-hit="126" lines-valid="145" prefix="/_Projects/github/squadron/lib/">
+            <testCase branches-hit="66" functions-hit="0" lines-hit="126" name="&lt;unnamed&gt;"/>
         </source>
-        <source branches-hit="0" branches-valid="0" filename="_disconnected_channel.dart" functions-hit="0" functions-valid="0" lines-hit="1" lines-valid="20" prefix="/_Projects/github/squadron/lib/">
-            <testCase branches-hit="0" functions-hit="0" lines-hit="1" name="&lt;unnamed&gt;"/>
+        <source branches-hit="18" branches-valid="26" filename="_shared_memory_slots_base.dart" functions-hit="0" functions-valid="0" lines-hit="39" lines-valid="42" prefix="/_Projects/github/squadron/lib/">
+            <testCase branches-hit="18" functions-hit="0" lines-hit="39" name="&lt;unnamed&gt;"/>
         </source>
-        <source branches-hit="0" branches-valid="0" filename="_time_stamp.dart" functions-hit="0" functions-valid="0" lines-hit="8" lines-valid="10" prefix="/_Projects/github/squadron/lib/">
-            <testCase branches-hit="0" functions-hit="0" lines-hit="8" name="&lt;unnamed&gt;"/>
+        <source branches-hit="1" branches-valid="11" filename="disconnected_channel.dart" functions-hit="0" functions-valid="0" lines-hit="1" lines-valid="21" prefix="/_Projects/github/squadron/lib/">
+            <testCase branches-hit="1" functions-hit="0" lines-hit="1" name="&lt;unnamed&gt;"/>
         </source>
-        <source branches-hit="0" branches-valid="0" filename="_internal_logger.dart" functions-hit="0" functions-valid="0" lines-hit="8" lines-valid="8" prefix="/_Projects/github/squadron/lib/">
-            <testCase branches-hit="0" functions-hit="0" lines-hit="8" name="&lt;unnamed&gt;"/>
+        <source branches-hit="5" branches-valid="6" filename="_time_stamp.dart" functions-hit="0" functions-valid="0" lines-hit="8" lines-valid="10" prefix="/_Projects/github/squadron/lib/">
+            <testCase branches-hit="5" functions-hit="0" lines-hit="8" name="&lt;unnamed&gt;"/>
         </source>
-        <source branches-hit="0" branches-valid="0" filename="_platform.dart" functions-hit="0" functions-valid="0" lines-hit="1" lines-valid="4" prefix="/_Projects/github/squadron/lib/">
-            <testCase branches-hit="0" functions-hit="0" lines-hit="1" name="&lt;unnamed&gt;"/>
+        <source branches-hit="1" branches-valid="1" filename="_shared_memory_slots_rw.dart" functions-hit="0" functions-valid="0" lines-hit="4" lines-valid="4" prefix="/_Projects/github/squadron/lib/">
+            <testCase branches-hit="1" functions-hit="0" lines-hit="4" name="&lt;unnamed&gt;"/>
         </source>
-        <source branches-hit="0" branches-valid="0" filename="_forward_stream_controller.dart" functions-hit="0" functions-valid="0" lines-hit="29" lines-valid="30" prefix="/_Projects/github/squadron/lib/">
-            <testCase branches-hit="0" functions-hit="0" lines-hit="29" name="&lt;unnamed&gt;"/>
+        <source branches-hit="4" branches-valid="4" filename="_internal_logger.dart" functions-hit="0" functions-valid="0" lines-hit="8" lines-valid="8" prefix="/_Projects/github/squadron/lib/">
+            <testCase branches-hit="4" functions-hit="0" lines-hit="8" name="&lt;unnamed&gt;"/>
         </source>
-        <source branches-hit="0" branches-valid="0" filename="_forward_completer.dart" functions-hit="0" functions-valid="0" lines-hit="0" lines-valid="3" prefix="/_Projects/github/squadron/lib/"/>
-        <source branches-hit="0" branches-valid="0" filename="_result_stream.dart" functions-hit="0" functions-valid="0" lines-hit="38" lines-valid="54" prefix="/_Projects/github/squadron/lib/">
-            <testCase branches-hit="0" functions-hit="0" lines-hit="38" name="&lt;unnamed&gt;"/>
+        <source branches-hit="0" branches-valid="2" filename="_shared_memory.dart" functions-hit="0" functions-valid="0" lines-hit="0" lines-valid="2" prefix="/_Projects/github/squadron/lib/"/>
+        <source branches-hit="1" branches-valid="1" filename="_shared_memory_slots_ro.dart" functions-hit="0" functions-valid="0" lines-hit="4" lines-valid="4" prefix="/_Projects/github/squadron/lib/">
+            <testCase branches-hit="1" functions-hit="0" lines-hit="4" name="&lt;unnamed&gt;"/>
+        </source>
+        <source branches-hit="1" branches-valid="4" filename="_platform.dart" functions-hit="0" functions-valid="0" lines-hit="1" lines-valid="4" prefix="/_Projects/github/squadron/lib/">
+            <testCase branches-hit="1" functions-hit="0" lines-hit="1" name="&lt;unnamed&gt;"/>
+        </source>
+        <source branches-hit="14" branches-valid="17" filename="_forward_stream_controller.dart" functions-hit="0" functions-valid="0" lines-hit="32" lines-valid="34" prefix="/_Projects/github/squadron/lib/">
+            <testCase branches-hit="14" functions-hit="0" lines-hit="32" name="&lt;unnamed&gt;"/>
+        </source>
+        <source branches-hit="2" branches-valid="3" filename="_forward_completer.dart" functions-hit="0" functions-valid="0" lines-hit="2" lines-valid="3" prefix="/_Projects/github/squadron/lib/">
+            <testCase branches-hit="2" functions-hit="0" lines-hit="2" name="&lt;unnamed&gt;"/>
+        </source>
+        <source branches-hit="20" branches-valid="28" filename="_result_stream.dart" functions-hit="0" functions-valid="0" lines-hit="35" lines-valid="46" prefix="/_Projects/github/squadron/lib/">
+            <testCase branches-hit="20" functions-hit="0" lines-hit="35" name="&lt;unnamed&gt;"/>
         </source>
     </sources>
     <config branch-coverage="true" description-file="false" function-coverage="true" genhtml_hi_limit="90" genhtml_med_limit="75" legend="false" no-sort="false" no-source="false" show-details="false"/>

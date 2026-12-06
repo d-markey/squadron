@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<?xml-stylesheet type="text/xsl" href="../../jgenhtml.xsl"?><coverage branch-rate="NaN" branches-covered="0" branches-valid="0" complexity="0" date="2026-11-07" filename="_squadron_cancelation_token.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="1.0" lines-covered="28" lines-valid="28" package="src/tokens" testname="lcov.info" version="1.6">
+<?xml-stylesheet type="text/xsl" href="../../jgenhtml.xsl"?><coverage branch-rate="0.6666667" branches-covered="36" branches-valid="54" complexity="0" date="2026-12-06" filename="_squadron_cancelation_token.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="0.7741935" lines-covered="72" lines-valid="93" package="src/tokens" testname="lcov.info" version="1.6">
     <lines>
         <line number="1">
             <code>import 'dart:async';</code>
@@ -11,10 +11,10 @@
             <code>import 'package:cancelation_token/cancelation_token.dart';</code>
         </line>
         <line number="4">
-            <code>import 'package:meta/meta.dart';</code>
+            <code/>
         </line>
         <line number="5">
-            <code/>
+            <code>import '../_impl/xplat/_shared_memory_slots_base.dart';</code>
         </line>
         <line number="6">
             <code>import '../_impl/xplat/_token_id.dart';</code>
@@ -23,241 +23,1032 @@
             <code>import '../exceptions/squadron_canceled_exception.dart';</code>
         </line>
         <line number="8">
-            <code/>
+            <code>import '../exceptions/squadron_error.dart';</code>
         </line>
         <line number="9">
-            <code>class SquadronCancelationToken extends CancelationToken {</code>
+            <code>import '../worker/worker_request.dart';</code>
         </line>
-        <line hits="1" number="10">
-            <code>  SquadronCancelationToken._(this.token, this.id) {</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
-        </line>
-        <line hits="4" number="11">
-            <code>    token?.onCanceled.then(_checkToken);</code>
-            <hit count="4" name="&lt;unnamed&gt;"/>
-        </line>
-        <line number="12">
-            <code>  }</code>
-        </line>
-        <line number="13">
+        <line number="10">
             <code/>
         </line>
-        <line hits="1" number="14">
-            <code>  List serialize() {</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
+        <line number="11">
+            <code>/// Unified internal cancellation token used across client and worker boundaries.</code>
         </line>
-        <line hits="1" number="15">
+        <line number="12">
+            <code>class SquadronCancelationToken extends CancelationToken {</code>
+        </line>
+        <line hits="1" number="13">
+            <code>  SquadronCancelationToken._({</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="14">
+            <code>    required this.id,</code>
+        </line>
+        <line number="15">
+            <code>    this.token,</code>
+        </line>
+        <line number="16">
+            <code>    this.slot = 0,</code>
+        </line>
+        <line number="17">
+            <code>    this.generation = 1,</code>
+        </line>
+        <line number="18">
+            <code>    int refCount = 0,</code>
+        </line>
+        <line number="19">
+            <code>    required SharedMemorySlots slots,</code>
+        </line>
+        <line number="20">
+            <code>  })  : _refCount = refCount,</code>
+        </line>
+        <line number="21">
+            <code>        _slots = slots {</code>
+        </line>
+        <line hits="1" number="22">
             <code>    _checkToken();</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
         </line>
-        <line hits="2" number="16">
-            <code>    return List.unmodifiable([</code>
-            <hit count="2" name="&lt;unnamed&gt;"/>
+        <line hits="4" number="23">
+            <code>    token?.onCanceled.then(_checkToken);</code>
+            <hit count="4" name="&lt;unnamed&gt;"/>
         </line>
-        <line hits="1" number="17">
-            <code>      id,</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
-        </line>
-        <line hits="2" number="18">
-            <code>      exception?.serialize(),</code>
-            <hit count="2" name="&lt;unnamed&gt;"/>
-        </line>
-        <line number="19">
-            <code>    ]);</code>
-        </line>
-        <line number="20">
+        <line number="24">
             <code>  }</code>
         </line>
-        <line number="21">
+        <line number="25">
             <code/>
         </line>
-        <line hits="1" number="22">
-            <code>  static SquadronCancelationToken? deserialize(List? props) {</code>
+        <line number="26">
+            <code>  /// Creates a new [SquadronCancelationToken] wrapping [userToken].</code>
+        </line>
+        <line hits="1" number="27">
+            <code>  factory SquadronCancelationToken.wrapToken(</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
-        <line number="23">
-            <code>    if (props == null) return null;</code>
+        <line number="28">
+            <code>    CancelationToken userToken,</code>
         </line>
-        <line hits="1" number="24">
-            <code>    final id = props[_$id];</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
-        </line>
-        <line hits="2" number="25">
-            <code>    final ex = SquadronCanceledExceptionExt.deserialize(props[_$ex]);</code>
-            <hit count="2" name="&lt;unnamed&gt;"/>
-        </line>
-        <line hits="1" number="26">
-            <code>    final token = SquadronCancelationToken._(null, id);</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
-        </line>
-        <line number="27">
-            <code>    if (ex != null) {</code>
-        </line>
-        <line hits="1" number="28">
-            <code>      token._exception = ex;</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
-        </line>
-        <line hits="2" number="29">
-            <code>      token._completer.complete(ex);</code>
-            <hit count="2" name="&lt;unnamed&gt;"/>
+        <line number="29">
+            <code>    ReadWriteSharedMemorySlots slots, {</code>
         </line>
         <line number="30">
-            <code>    }</code>
+            <code>    int slot = 0,</code>
         </line>
         <line number="31">
-            <code>    return token;</code>
+            <code>    int generation = 1,</code>
         </line>
         <line number="32">
-            <code>  }</code>
+            <code>  }) {</code>
         </line>
-        <line number="33">
-            <code/>
+        <line hits="1" number="33">
+            <code>    final token = (userToken is SquadronCancelationToken)</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
         </line>
         <line number="34">
-            <code>  // cancelation token ID</code>
+            <code>        ? userToken</code>
         </line>
-        <line number="35">
-            <code>  final String id;</code>
+        <line hits="1" number="35">
+            <code>        : SquadronCancelationToken._(</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
         </line>
-        <line number="36">
-            <code/>
+        <line hits="1" number="36">
+            <code>            id: TokenId.next(),</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
         </line>
         <line number="37">
-            <code>  // reference to the real cancelation token (only set on the caller side, will</code>
+            <code>            token: userToken,</code>
         </line>
         <line number="38">
-            <code>  // be `null` in worker threads)</code>
+            <code>            slot: slot,</code>
         </line>
         <line number="39">
-            <code>  final CancelationToken? token;</code>
+            <code>            generation: generation,</code>
         </line>
         <line number="40">
-            <code/>
+            <code>            refCount: 1,</code>
         </line>
-        <line hits="1" number="41">
-            <code>  @override</code>
+        <line number="41">
+            <code>            slots: slots,</code>
+        </line>
+        <line number="42">
+            <code>          );</code>
+        </line>
+        <line hits="1" number="43">
+            <code>    if (slot &gt;= 0) {</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
-        <line hits="1" number="42">
-            <code>  SquadronCanceledException? get exception =&gt; _exception;</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
-        </line>
-        <line number="43">
-            <code>  SquadronCanceledException? _exception;</code>
-        </line>
-        <line number="44">
-            <code/>
-        </line>
-        <line hits="1" number="45">
-            <code>  @override</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
-        </line>
-        <line number="46">
-            <code>  void ensureStarted() {</code>
-        </line>
-        <line hits="2" number="47">
-            <code>    token?.ensureStarted();</code>
+        <line hits="2" number="44">
+            <code>      void $cancelTokenSlot([_]) =&gt; slots.setCanceled(slot, generation);</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="45">
+            <code>      if (userToken.isCanceled) $cancelTokenSlot();</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="46">
+            <code>      userToken.onCanceled.then($cancelTokenSlot);</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="47">
+            <code>    }</code>
         </line>
         <line number="48">
-            <code>  }</code>
+            <code>    return token;</code>
         </line>
         <line number="49">
+            <code>  }</code>
+        </line>
+        <line number="50">
             <code/>
         </line>
-        <line hits="1" number="50">
-            <code>  @override</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
+        <line number="51">
+            <code>  /// Special token instance representing requests without a cancellation token.</code>
         </line>
-        <line hits="2" number="51">
-            <code>  Future&lt;CanceledException&gt; get onCanceled =&gt; _completer.future;</code>
-            <hit count="2" name="&lt;unnamed&gt;"/>
-        </line>
-        <line number="52">
-            <code>  final _completer = Completer&lt;CanceledException&gt;();</code>
+        <line hits="3" number="52">
+            <code>  static final SquadronCancelationToken noToken = _NonCancelableToken._();</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="2">
+                <hit count="2" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="53">
             <code/>
         </line>
-        <line hits="1" number="54">
-            <code>  void _checkToken([dynamic _]) {</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
+        <line number="54">
+            <code>  /// Unique cancellation token ID across threads/workers.</code>
         </line>
-        <line hits="2" number="55">
-            <code>    final ex = token?.exception;</code>
-            <hit count="2" name="&lt;unnamed&gt;"/>
+        <line number="55">
+            <code>  final String id;</code>
         </line>
         <line number="56">
-            <code>    if (ex != null) {</code>
+            <code/>
         </line>
-        <line hits="3" number="57">
-            <code>      _exception ??= SquadronCanceledException.from(id, ex);</code>
-            <hit count="3" name="&lt;unnamed&gt;"/>
+        <line number="57">
+            <code>  /// Reference to the underlying user-provided [CancelationToken] (set on caller side, `null` on worker side).</code>
         </line>
-        <line hits="2" number="58">
-            <code>      if (!_completer.isCompleted) {</code>
-            <hit count="2" name="&lt;unnamed&gt;"/>
+        <line number="58">
+            <code>  final CancelationToken? token;</code>
         </line>
-        <line hits="3" number="59">
-            <code>        _completer.complete(_exception);</code>
-            <hit count="3" name="&lt;unnamed&gt;"/>
+        <line number="59">
+            <code/>
         </line>
         <line number="60">
-            <code>      }</code>
+            <code>  /// Assigned shared memory slot index.</code>
         </line>
         <line number="61">
-            <code>    }</code>
+            <code>  final int slot;</code>
         </line>
         <line number="62">
-            <code>  }</code>
+            <code/>
         </line>
         <line number="63">
-            <code>}</code>
+            <code>  /// Assigned slot generation counter.</code>
         </line>
         <line number="64">
-            <code/>
+            <code>  final int generation;</code>
         </line>
         <line number="65">
-            <code>const _$id = 0;</code>
-        </line>
-        <line number="66">
-            <code>const _$ex = 1;</code>
-        </line>
-        <line number="67">
             <code/>
         </line>
+        <line number="66">
+            <code>  /// Worker-side read-only shared memory slots view.</code>
+        </line>
+        <line number="67">
+            <code>  final SharedMemorySlots _slots;</code>
+        </line>
         <line number="68">
-            <code>@internal</code>
+            <code/>
         </line>
         <line number="69">
-            <code>extension SquadronCancelationTokenExt on CancelationToken {</code>
+            <code>  /// In-flight reference counter.</code>
         </line>
-        <line hits="1" number="70">
-            <code>  SquadronCancelationToken wrap() {</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
+        <line hits="2" number="70">
+            <code>  int get refCount =&gt; _refCount;</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="71">
-            <code>    final self = this;</code>
+            <code>  int _refCount;</code>
         </line>
-        <line hits="1" number="72">
-            <code>    if (self is SquadronCancelationToken) return self;</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
+        <line number="72">
+            <code/>
         </line>
-        <line hits="2" number="73">
-            <code>    final token = SquadronCancelationToken._(self, TokenId.next());</code>
-            <hit count="2" name="&lt;unnamed&gt;"/>
+        <line number="73">
+            <code>  /// Increments reference counter.</code>
         </line>
         <line hits="1" number="74">
-            <code>    token._checkToken();</code>
+            <code>  void retain() {</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
-        <line number="75">
-            <code>    return token;</code>
+        <line hits="2" number="75">
+            <code>    _refCount++;</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
         </line>
         <line number="76">
             <code>  }</code>
         </line>
         <line number="77">
+            <code/>
+        </line>
+        <line hits="1" number="78">
+            <code>  @override</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="1" number="79">
+            <code>  SquadronCanceledException? get exception =&gt; _exception;</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="80">
+            <code>  SquadronCanceledException? _exception;</code>
+        </line>
+        <line number="81">
+            <code/>
+        </line>
+        <line hits="1" number="82">
+            <code>  @override</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="83">
+            <code>  bool get isCanceled {</code>
+        </line>
+        <line hits="3" number="84">
+            <code>    final ex = token?.exception ?? _exception;</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="85">
+            <code>    if (ex != null) return true;</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="4" number="86">
+            <code>    if (_slots.isCanceled(slot, generation)) {</code>
+            <hit count="4" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="87">
+            <code>      _exception ??= SquadronCanceledException.from(</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="88">
+            <code>        id,</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="89">
+            <code>        CanceledException('Canceled via shared memory'),</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="90">
+            <code>      );</code>
+        </line>
+        <line number="91">
+            <code>      return true;</code>
+        </line>
+        <line number="92">
+            <code>    }</code>
+        </line>
+        <line number="93">
+            <code>    return false;</code>
+        </line>
+        <line number="94">
+            <code>  }</code>
+        </line>
+        <line number="95">
+            <code/>
+        </line>
+        <line hits="1" number="96">
+            <code>  @override</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="97">
+            <code>  Future&lt;CanceledException&gt; get onCanceled =&gt; _completer.future;</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="98">
+            <code>  final _completer = Completer&lt;SquadronCanceledException&gt;();</code>
+        </line>
+        <line number="99">
+            <code/>
+        </line>
+        <line hits="1" number="100">
+            <code>  @override</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="101">
+            <code>  void ensureStarted() {</code>
+        </line>
+        <line hits="2" number="102">
+            <code>    token?.ensureStarted();</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="103">
+            <code>  }</code>
+        </line>
+        <line number="104">
+            <code/>
+        </line>
+        <line hits="1" number="105">
+            <code>  @override</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="106">
+            <code>  void throwIfCanceled() {</code>
+        </line>
+        <line hits="1" number="107">
+            <code>    _checkToken();</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="3" number="108">
+            <code>    final ex = token?.exception ?? _exception;</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="109">
+            <code>    if (ex != null) {</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="110">
+            <code>      throw ex;</code>
+        </line>
+        <line number="111">
+            <code>    }</code>
+        </line>
+        <line number="112">
+            <code>  }</code>
+        </line>
+        <line number="113">
+            <code/>
+        </line>
+        <line hits="1" number="114">
+            <code>  @override</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="115">
+            <code>  Future&lt;void&gt; refreshAndThrowIfCanceled() =&gt; Future(throwIfCanceled);</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="116">
+            <code/>
+        </line>
+        <line hits="1" number="117">
+            <code>  void _checkToken([dynamic _]) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="4" number="118">
+            <code>    final ex = isCanceled ? (token?.exception ?? _exception) : null;</code>
+            <hit count="4" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="119">
+            <code>    if (ex != null) {</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="3" number="120">
+            <code>      _exception ??= SquadronCanceledException.from(id, ex);</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="2" number="121">
+            <code>      if (!_completer.isCompleted) {</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="3" number="122">
+            <code>        _completer.complete(_exception!);</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="123">
+            <code>      }</code>
+        </line>
+        <line number="124">
+            <code>    }</code>
+        </line>
+        <line number="125">
+            <code>  }</code>
+        </line>
+        <line number="126">
+            <code/>
+        </line>
+        <line number="127">
+            <code>  /// Uses this cancellation token for [request]. Increments reference count and attaches token to request.</code>
+        </line>
+        <line hits="1" number="128">
+            <code>  void usedBy(WorkerRequest request) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="129">
+            <code>    if (id.isNotEmpty) {</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="130">
+            <code>      _refCount++;</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="131">
+            <code>      request.overrideCancelToken(this);</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="0" number="132">
+            <code>    } else if (request.cancelToken != null &amp;&amp;</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="133">
+            <code>        request.cancelToken!.id.isNotEmpty) {</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="134">
+            <code>      throw SquadronErrorImpl.create('Cancelation token mismatch');</code>
+        </line>
+        <line number="135">
+            <code>    }</code>
+        </line>
+        <line number="136">
+            <code>  }</code>
+        </line>
+        <line number="137">
+            <code/>
+        </line>
+        <line number="138">
+            <code>  /// Decrements the reference counter.</code>
+        </line>
+        <line hits="1" number="139">
+            <code>  void release() {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="140">
+            <code>    if (_refCount &gt; 0) {</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="141">
+            <code>      _refCount--;</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="142">
+            <code>    }</code>
+        </line>
+        <line number="143">
+            <code>  }</code>
+        </line>
+        <line number="144">
+            <code/>
+        </line>
+        <line number="145">
+            <code>  /// Updates token status from incoming cancelation message [other].</code>
+        </line>
+        <line hits="1" number="146">
+            <code>  void update(SquadronCancelationToken other) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="1" number="147">
+            <code>    final ex = other.exception;</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="148">
+            <code>    if (ex != null) {</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="1" number="149">
+            <code>      cancel(ex);</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="150">
+            <code>    }</code>
+        </line>
+        <line number="151">
+            <code>  }</code>
+        </line>
+        <line number="152">
+            <code/>
+        </line>
+        <line number="153">
+            <code>  /// Cancels this token with the given [ex].</code>
+        </line>
+        <line hits="1" number="154">
+            <code>  void cancel(SquadronCanceledException ex) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="1" number="155">
+            <code>    _exception ??= ex;</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="2" number="156">
+            <code>    if (!_completer.isCompleted) {</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="157">
+            <code>      _completer.complete(_exception!);</code>
+        </line>
+        <line number="158">
+            <code>    }</code>
+        </line>
+        <line number="159">
+            <code>  }</code>
+        </line>
+        <line number="160">
+            <code/>
+        </line>
+        <line number="161">
+            <code>  /// Serializes token to list representation.</code>
+        </line>
+        <line hits="1" number="162">
+            <code>  List serialize() {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="1" number="163">
+            <code>    _checkToken();</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="2" number="164">
+            <code>    return List.unmodifiable([</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="165">
+            <code>      id,</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="2" number="166">
+            <code>      _exception?.serialize(),</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="167">
+            <code>      slot,</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="168">
+            <code>      generation,</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="169">
+            <code>    ]);</code>
+        </line>
+        <line number="170">
+            <code>  }</code>
+        </line>
+        <line number="171">
+            <code/>
+        </line>
+        <line number="172">
+            <code>  /// Deserializes token from list representation.</code>
+        </line>
+        <line hits="1" number="173">
+            <code>  static SquadronCancelationToken? deserialize(</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="174">
+            <code>      List? props, SharedMemorySlots slots) {</code>
+        </line>
+        <line number="175">
+            <code>    if (props == null) return null;</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="1" number="176">
+            <code>    final id = props[_$id] as String;</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="177">
+            <code>    if (id.isEmpty) return SquadronCancelationToken.noToken;</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="2" number="178">
+            <code>    final ex = SquadronCanceledExceptionExt.deserialize(props[_$ex]);</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="2" number="179">
+            <code>    final slot = (props[_$slot] as num).toInt();</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="2" number="180">
+            <code>    final generation = (props[_$gen] as num).toInt();</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="181">
+            <code/>
+        </line>
+        <line hits="1" number="182">
+            <code>    final token = SquadronCancelationToken._(</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="183">
+            <code>      id: id,</code>
+        </line>
+        <line number="184">
+            <code>      slot: slot,</code>
+        </line>
+        <line number="185">
+            <code>      generation: generation,</code>
+        </line>
+        <line number="186">
+            <code>      slots: slots,</code>
+        </line>
+        <line number="187">
+            <code>    );</code>
+        </line>
+        <line number="188">
+            <code>    if (ex != null) {</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="1" number="189">
+            <code>      token.cancel(ex);</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="190">
+            <code>    }</code>
+        </line>
+        <line number="191">
+            <code>    return token;</code>
+        </line>
+        <line number="192">
+            <code>  }</code>
+        </line>
+        <line number="193">
+            <code>}</code>
+        </line>
+        <line number="194">
+            <code/>
+        </line>
+        <line number="195">
+            <code>const _$id = 0;</code>
+        </line>
+        <line number="196">
+            <code>const _$ex = 1;</code>
+        </line>
+        <line number="197">
+            <code>const _$slot = 2;</code>
+        </line>
+        <line number="198">
+            <code>const _$gen = 3;</code>
+        </line>
+        <line number="199">
+            <code/>
+        </line>
+        <line number="200">
+            <code>class _NonCancelableToken implements SquadronCancelationToken {</code>
+        </line>
+        <line hits="1" number="201">
+            <code>  _NonCancelableToken._();</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="202">
+            <code/>
+        </line>
+        <line number="203">
+            <code>  @override</code>
+        </line>
+        <line number="204">
+            <code>  final String id = '';</code>
+        </line>
+        <line number="205">
+            <code/>
+        </line>
+        <line number="206">
+            <code>  @override</code>
+        </line>
+        <line number="207">
+            <code>  final CancelationToken? token = null;</code>
+        </line>
+        <line number="208">
+            <code/>
+        </line>
+        <line number="209">
+            <code>  @override</code>
+        </line>
+        <line number="210">
+            <code>  final int slot = 0;</code>
+        </line>
+        <line number="211">
+            <code/>
+        </line>
+        <line number="212">
+            <code>  @override</code>
+        </line>
+        <line number="213">
+            <code>  final int generation = 1;</code>
+        </line>
+        <line number="214">
+            <code/>
+        </line>
+        <line number="215">
+            <code>  @override</code>
+        </line>
+        <line number="216">
+            <code>  final SharedMemorySlots _slots = SharedMemorySlots.fallback;</code>
+        </line>
+        <line number="217">
+            <code/>
+        </line>
+        <line hits="1" number="218">
+            <code>  @override</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="1" number="219">
+            <code>  int get refCount =&gt; _refCount;</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="220">
+            <code/>
+        </line>
+        <line hits="1" number="221">
+            <code>  @override</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="222">
+            <code>  int get _refCount =&gt; 0;</code>
+        </line>
+        <line number="223">
+            <code/>
+        </line>
+        <line hits="0" number="224">
+            <code>  @override</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="225">
+            <code>  set _refCount(int _) {}</code>
+        </line>
+        <line number="226">
+            <code/>
+        </line>
+        <line hits="0" number="227">
+            <code>  @override</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="228">
+            <code>  void retain() {}</code>
+        </line>
+        <line number="229">
+            <code/>
+        </line>
+        <line hits="0" number="230">
+            <code>  @override</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="231">
+            <code>  SquadronCanceledException? get exception =&gt; _exception;</code>
+        </line>
+        <line number="232">
+            <code/>
+        </line>
+        <line hits="0" number="233">
+            <code>  @override</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="234">
+            <code>  SquadronCanceledException? get _exception =&gt; null;</code>
+        </line>
+        <line number="235">
+            <code/>
+        </line>
+        <line hits="0" number="236">
+            <code>  @override</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="237">
+            <code>  set _exception(SquadronCanceledException? _) {}</code>
+        </line>
+        <line number="238">
+            <code/>
+        </line>
+        <line hits="0" number="239">
+            <code>  @override</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="240">
+            <code>  bool get isCanceled =&gt; false;</code>
+        </line>
+        <line number="241">
+            <code/>
+        </line>
+        <line number="242">
+            <code>  // will never complete</code>
+        </line>
+        <line hits="0" number="243">
+            <code>  @override</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="244">
+            <code>  Future&lt;CanceledException&gt; get onCanceled =&gt; _completer.future;</code>
+        </line>
+        <line number="245">
+            <code/>
+        </line>
+        <line number="246">
+            <code>  @override</code>
+        </line>
+        <line number="247">
+            <code>  final _completer = Completer&lt;SquadronCanceledException&gt;();</code>
+        </line>
+        <line number="248">
+            <code/>
+        </line>
+        <line hits="0" number="249">
+            <code>  @override</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="250">
+            <code>  void ensureStarted() {}</code>
+        </line>
+        <line number="251">
+            <code/>
+        </line>
+        <line hits="0" number="252">
+            <code>  @override</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="253">
+            <code>  void throwIfCanceled() {}</code>
+        </line>
+        <line number="254">
+            <code/>
+        </line>
+        <line hits="0" number="255">
+            <code>  @override</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="256">
+            <code>  Future&lt;void&gt; refreshAndThrowIfCanceled() =&gt; Future(throwIfCanceled);</code>
+        </line>
+        <line number="257">
+            <code/>
+        </line>
+        <line hits="0" number="258">
+            <code>  @override</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="259">
+            <code>  void _checkToken([dynamic _]) {}</code>
+        </line>
+        <line number="260">
+            <code/>
+        </line>
+        <line number="261">
+            <code>  /// Uses this cancellation token for [request]. Increments reference count and attaches token to request.</code>
+        </line>
+        <line hits="1" number="262">
+            <code>  @override</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="263">
+            <code>  void usedBy(WorkerRequest request) {</code>
+        </line>
+        <line hits="1" number="264">
+            <code>    request.overrideCancelToken(this);</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="265">
+            <code>  }</code>
+        </line>
+        <line number="266">
+            <code/>
+        </line>
+        <line number="267">
+            <code>  /// Decrements the reference counter.</code>
+        </line>
+        <line hits="1" number="268">
+            <code>  @override</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="269">
+            <code>  void release() {}</code>
+        </line>
+        <line number="270">
+            <code/>
+        </line>
+        <line number="271">
+            <code>  /// Updates token status from incoming cancelation message [other].</code>
+        </line>
+        <line hits="0" number="272">
+            <code>  @override</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="273">
+            <code>  void update(SquadronCancelationToken other) {}</code>
+        </line>
+        <line number="274">
+            <code/>
+        </line>
+        <line number="275">
+            <code>  /// Cancels this token with the given [ex].</code>
+        </line>
+        <line hits="0" number="276">
+            <code>  @override</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="277">
+            <code>  void cancel(SquadronCanceledException ex) {}</code>
+        </line>
+        <line number="278">
+            <code/>
+        </line>
+        <line number="279">
+            <code>  /// Serializes token to list representation.</code>
+        </line>
+        <line hits="0" number="280">
+            <code>  @override</code>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="281">
+            <code>  List serialize() {</code>
+        </line>
+        <line number="282">
+            <code>    return const ['', null, 0, 1];</code>
+        </line>
+        <line number="283">
+            <code>  }</code>
+        </line>
+        <line number="284">
             <code>}</code>
         </line>
     </lines>

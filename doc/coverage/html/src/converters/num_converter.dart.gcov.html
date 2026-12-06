@@ -18,7 +18,7 @@
                     <dt>Test</dt>
                     <dd>lcov.info</dd>
                     <dt>Date</dt>
-                    <dd>2026-11-07</dd>
+                    <dd>2026-12-06</dd>
                     <dt class="legend">Legend</dt>
                     <dd class="legend">
                         <dl class="legend">
@@ -46,7 +46,7 @@
                             <th scope="row">Functions</th><td>0</td><td>0</td><td class="high">-</td>
                         </tr>
                         <tr>
-                            <th scope="row">Branches</th><td>0</td><td>0</td><td class="high">-</td>
+                            <th scope="row">Branches</th><td>9</td><td>9</td><td class="high">100.0%</td>
                         </tr>
                     </tbody>
                 </table>
@@ -73,7 +73,7 @@
                     <td>4</td><td></td><td></td><td><code>final class NumConverter extends Converter {</code></td>
                 </tr>
                 <tr class="lineCov" title="Line 5" id="line5">
-                    <td>5</td><td></td><td>1</td><td><code>  const NumConverter();</code></td>
+                    <td>5</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td>1</td><td><code>  const NumConverter();</code></td>
                 </tr>
                 <tr class="noop" title="Line 6" id="line6">
                     <td>6</td><td></td><td></td><td><code></code></td>
@@ -85,16 +85,16 @@
                     <td>8</td><td></td><td></td><td><code></code></td>
                 </tr>
                 <tr class="lineCov" title="Line 9" id="line9">
-                    <td>9</td><td></td><td>1</td><td><code>  @override</code></td>
+                    <td>9</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td>1</td><td><code>  @override</code></td>
                 </tr>
                 <tr class="noop" title="Line 10" id="line10">
                     <td>10</td><td></td><td></td><td><code>  Cast&lt;T&gt; value&lt;T extends Object&gt;() {</code></td>
                 </tr>
                 <tr class="lineCov" title="Line 11" id="line11">
-                    <td>11</td><td></td><td>1</td><td><code>    if (T == int) return _toInt as Cast&lt;T&gt;;</code></td>
+                    <td>11</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td>1</td><td><code>    if (T == int) return _toInt as Cast&lt;T&gt;;</code></td>
                 </tr>
                 <tr class="lineCov" title="Line 12" id="line12">
-                    <td>12</td><td></td><td>1</td><td><code>    if (T == double) return _toDbl as Cast&lt;T&gt;;</code></td>
+                    <td>12</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td>1</td><td><code>    if (T == double) return _toDbl as Cast&lt;T&gt;;</code></td>
                 </tr>
                 <tr class="noop" title="Line 13" id="line13">
                     <td>13</td><td></td><td></td><td><code>    return Converter.identity&lt;T&gt;;</code></td>
@@ -106,25 +106,25 @@
                     <td>15</td><td></td><td></td><td><code></code></td>
                 </tr>
                 <tr class="lineCov" title="Line 16" id="line16">
-                    <td>16</td><td></td><td>1</td><td><code>  static int _toInt(dynamic x) {</code></td>
+                    <td>16</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td>1</td><td><code>  static int _toInt(dynamic x) {</code></td>
                 </tr>
                 <tr class="noop" title="Line 17" id="line17">
                     <td>17</td><td></td><td></td><td><code>    x as num;</code></td>
                 </tr>
                 <tr class="lineCov" title="Line 18" id="line18">
-                    <td>18</td><td></td><td>2</td><td><code>    if (x is int &amp;&amp; x.isFinite) return x;</code></td>
+                    <td>18</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td>2</td><td><code>    if (x is int &amp;&amp; x.isFinite) return x;</code></td>
                 </tr>
                 <tr class="lineCov" title="Line 19" id="line19">
                     <td>19</td><td></td><td>1</td><td><code>    double y = x.toDouble();</code></td>
                 </tr>
                 <tr class="lineCov" title="Line 20" id="line20">
-                    <td>20</td><td></td><td>1</td><td><code>    if (!y.isFinite) return double.nan as int; // intended type error</code></td>
+                    <td>20</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td>1</td><td><code>    if (!y.isFinite) return double.nan as int; // intended type error</code></td>
                 </tr>
                 <tr class="lineCov" title="Line 21" id="line21">
                     <td>21</td><td></td><td>2</td><td><code>    final z = y.toInt(), d = y - z;</code></td>
                 </tr>
                 <tr class="lineCov" title="Line 22" id="line22">
-                    <td>22</td><td></td><td>1</td><td><code>    if (d != 0) return double.nan as int; // intended type error</code></td>
+                    <td>22</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td>1</td><td><code>    if (d != 0) return double.nan as int; // intended type error</code></td>
                 </tr>
                 <tr class="noop" title="Line 23" id="line23">
                     <td>23</td><td></td><td></td><td><code>    return z;</code></td>
@@ -136,7 +136,7 @@
                     <td>25</td><td></td><td></td><td><code></code></td>
                 </tr>
                 <tr class="lineCov" title="Line 26" id="line26">
-                    <td>26</td><td></td><td>2</td><td><code>  static double _toDbl(dynamic x) =&gt; (x as num).toDouble();</code></td>
+                    <td>26</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td>2</td><td><code>  static double _toDbl(dynamic x) =&gt; (x as num).toDouble();</code></td>
                 </tr>
                 <tr class="noop" title="Line 27" id="line27">
                     <td>27</td><td></td><td></td><td><code>}</code></td>

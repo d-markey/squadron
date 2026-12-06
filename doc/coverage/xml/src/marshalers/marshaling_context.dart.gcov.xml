@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<?xml-stylesheet type="text/xsl" href="../../jgenhtml.xsl"?><coverage branch-rate="NaN" branches-covered="0" branches-valid="0" complexity="0" date="2026-11-07" filename="marshaling_context.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="0.6" lines-covered="12" lines-valid="20" package="src/marshalers" testname="lcov.info" version="1.6">
+<?xml-stylesheet type="text/xsl" href="../../jgenhtml.xsl"?><coverage branch-rate="1.0" branches-covered="14" branches-valid="14" complexity="0" date="2026-12-06" filename="marshaling_context.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="1.0" lines-covered="24" lines-valid="24" package="src/marshalers" testname="lcov.info" version="1.6">
     <lines>
         <line number="1">
             <code>import '../converters/context_aware_converter.dart';</code>
@@ -43,6 +43,9 @@
         <line hits="1" number="14">
             <code>  MarshalingContext({bool contextAware = true})</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="15">
             <code>      : _converter =</code>
@@ -83,126 +86,207 @@
             <code/>
         </line>
         <line number="27">
-            <code>  final SerializationContext? _objects;</code>
+            <code>  /// Serialization context that contains the payloads to be serialized</code>
         </line>
         <line number="28">
-            <code/>
+            <code>  final SerializationContext? _objects;</code>
         </line>
         <line number="29">
-            <code>  /// Whether this context is context-aware.</code>
-        </line>
-        <line hits="2" number="30">
-            <code>  bool get isContextAware =&gt; _objects != null;</code>
-            <hit count="2" name="&lt;unnamed&gt;"/>
-        </line>
-        <line number="31">
             <code/>
         </line>
+        <line number="30">
+            <code>  /// Whether this context is context-aware.</code>
+        </line>
+        <line hits="2" number="31">
+            <code>  bool get isContextAware =&gt; _objects != null;</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
         <line number="32">
+            <code/>
+        </line>
+        <line number="33">
+            <code>  // Clears the context so the marshaler can be reused for a different</code>
+        </line>
+        <line number="34">
+            <code>  // "session", eg. marshal-in / clear-context / marshal-out.</code>
+        </line>
+        <line hits="1" number="35">
+            <code>  void clearContext() {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="36">
+            <code>    if (_converter is ContextAwareConverter) {</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="37">
+            <code>      _converter.clearContext();</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="38">
+            <code>    }</code>
+        </line>
+        <line hits="2" number="39">
+            <code>    _objects?.clearContext();</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="40">
+            <code>  }</code>
+        </line>
+        <line number="41">
+            <code/>
+        </line>
+        <line number="42">
             <code>  /// Get the instance that was registered for the same [data].</code>
         </line>
-        <line hits="1" number="33">
+        <line hits="1" number="43">
             <code>  T? getReference&lt;T extends Object&gt;(dynamic data) =&gt;</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
-        <line hits="2" number="34">
+        <line hits="2" number="44">
             <code>      _objects?.getReference(data);</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
         </line>
-        <line number="35">
+        <line number="45">
             <code/>
         </line>
-        <line number="36">
+        <line number="46">
             <code>  /// Register [instance] for this [data].</code>
         </line>
-        <line hits="1" number="37">
+        <line hits="1" number="47">
             <code>  void setReference&lt;T extends Object&gt;(dynamic data, T instance) =&gt;</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
-        <line hits="2" number="38">
+        <line hits="2" number="48">
             <code>      _objects?.setReference(data, instance);</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
         </line>
-        <line number="39">
+        <line number="49">
             <code>}</code>
         </line>
-        <line number="40">
+        <line number="50">
             <code/>
         </line>
-        <line number="41">
+        <line number="51">
             <code>/// Make MarshalingContext? a converter</code>
         </line>
-        <line number="42">
+        <line number="52">
             <code>extension ConverterExt on MarshalingContext? {</code>
         </line>
-        <line hits="2" number="43">
+        <line hits="3" number="53">
             <code>  Converter get converter =&gt; this?._converter ?? Squadron.converter;</code>
-            <hit count="2" name="&lt;unnamed&gt;"/>
-        </line>
-        <line number="44">
-            <code/>
-        </line>
-        <line hits="3" number="45">
-            <code>  Cast&lt;T&gt; value&lt;T extends Object&gt;() =&gt; converter.value&lt;T&gt;();</code>
             <hit count="3" name="&lt;unnamed&gt;"/>
-        </line>
-        <line number="46">
-            <code/>
-        </line>
-        <line hits="1" number="47">
-            <code>  Cast&lt;List&lt;T&gt;&gt; list&lt;T extends Object&gt;([Cast&lt;T&gt;? cast]) =&gt;</code>
-            <hit count="1" name="&lt;unnamed&gt;"/>
-        </line>
-        <line hits="2" number="48">
-            <code>      converter.list&lt;T&gt;(cast);</code>
-            <hit count="2" name="&lt;unnamed&gt;"/>
-        </line>
-        <line number="49">
-            <code/>
-        </line>
-        <line hits="0" number="50">
-            <code>  Cast&lt;List&lt;T?&gt;&gt; nlist&lt;T extends Object&gt;([Cast&lt;T&gt;? cast]) =&gt;</code>
-        </line>
-        <line hits="0" number="51">
-            <code>      converter.nlist(cast);</code>
-        </line>
-        <line number="52">
-            <code/>
-        </line>
-        <line hits="0" number="53">
-            <code>  Cast&lt;Set&lt;T&gt;&gt; set&lt;T extends Object&gt;([Cast&lt;T&gt;? cast]) =&gt; converter.set&lt;T&gt;(cast);</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="54">
             <code/>
         </line>
-        <line hits="0" number="55">
-            <code>  Cast&lt;Set&lt;T?&gt;&gt; nset&lt;T extends Object&gt;([Cast&lt;T&gt;? cast]) =&gt; converter.nset(cast);</code>
+        <line hits="3" number="55">
+            <code>  Cast&lt;T&gt; value&lt;T extends Object&gt;() =&gt; converter.value&lt;T&gt;();</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="56">
             <code/>
         </line>
-        <line hits="0" number="57">
-            <code>  Cast&lt;Map&lt;K, V&gt;&gt; map&lt;K extends Object, V extends Object&gt;(</code>
+        <line hits="1" number="57">
+            <code>  Cast&lt;List&lt;T&gt;&gt; list&lt;T extends Object&gt;([Cast&lt;T&gt;? cast]) =&gt;</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
-        <line number="58">
-            <code>          {Cast&lt;K&gt;? kcast, Cast&lt;V&gt;? vcast}) =&gt;</code>
+        <line hits="2" number="58">
+            <code>      converter.list&lt;T&gt;(cast);</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
         </line>
-        <line hits="0" number="59">
-            <code>      converter.map&lt;K, V&gt;(kcast: kcast, vcast: vcast);</code>
-        </line>
-        <line number="60">
+        <line number="59">
             <code/>
         </line>
-        <line hits="0" number="61">
-            <code>  Cast&lt;Map&lt;K, V?&gt;&gt; nmap&lt;K extends Object, V extends Object&gt;(</code>
+        <line hits="1" number="60">
+            <code>  Cast&lt;List&lt;T?&gt;&gt; nlist&lt;T extends Object&gt;([Cast&lt;T&gt;? cast]) =&gt;</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="61">
+            <code>      converter.nlist(cast);</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
         </line>
         <line number="62">
-            <code>          {Cast&lt;K&gt;? kcast, Cast&lt;V&gt;? vcast}) =&gt;</code>
+            <code/>
         </line>
-        <line hits="0" number="63">
-            <code>      converter.nmap&lt;K, V&gt;(kcast: kcast, vcast: vcast);</code>
+        <line hits="3" number="63">
+            <code>  Cast&lt;Set&lt;T&gt;&gt; set&lt;T extends Object&gt;([Cast&lt;T&gt;? cast]) =&gt; converter.set&lt;T&gt;(cast);</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="64">
+            <code/>
+        </line>
+        <line hits="3" number="65">
+            <code>  Cast&lt;Set&lt;T?&gt;&gt; nset&lt;T extends Object&gt;([Cast&lt;T&gt;? cast]) =&gt; converter.nset(cast);</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="66">
+            <code/>
+        </line>
+        <line hits="1" number="67">
+            <code>  Cast&lt;Map&lt;K, V&gt;&gt; map&lt;K extends Object, V extends Object&gt;(</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="68">
+            <code>          {Cast&lt;K&gt;? kcast, Cast&lt;V&gt;? vcast}) =&gt;</code>
+        </line>
+        <line hits="2" number="69">
+            <code>      converter.map&lt;K, V&gt;(kcast: kcast, vcast: vcast);</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="70">
+            <code/>
+        </line>
+        <line hits="1" number="71">
+            <code>  Cast&lt;Map&lt;K, V?&gt;&gt; nmap&lt;K extends Object, V extends Object&gt;(</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="72">
+            <code>          {Cast&lt;K&gt;? kcast, Cast&lt;V&gt;? vcast}) =&gt;</code>
+        </line>
+        <line hits="2" number="73">
+            <code>      converter.nmap&lt;K, V&gt;(kcast: kcast, vcast: vcast);</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="74">
             <code>}</code>
         </line>
     </lines>

@@ -18,7 +18,7 @@
                     <dt>Test</dt>
                     <dd>lcov.info</dd>
                     <dt>Date</dt>
-                    <dd>2026-11-07</dd>
+                    <dd>2026-12-06</dd>
                     <dt class="legend">Legend</dt>
                     <dd class="legend">
                         <dl class="legend">
@@ -40,13 +40,13 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <th scope="row">Lines</th><td>10</td><td>11</td><td class="high">90.9%</td>
+                            <th scope="row">Lines</th><td>11</td><td>12</td><td class="high">91.7%</td>
                         </tr>
                         <tr>
                             <th scope="row">Functions</th><td>0</td><td>0</td><td class="high">-</td>
                         </tr>
                         <tr>
-                            <th scope="row">Branches</th><td>0</td><td>0</td><td class="high">-</td>
+                            <th scope="row">Branches</th><td>7</td><td>10</td><td class="low">70.0%</td>
                         </tr>
                     </tbody>
                 </table>
@@ -91,85 +91,88 @@
                     <td>10</td><td></td><td></td><td><code></code></td>
                 </tr>
                 <tr class="lineCov" title="Line 11" id="line11">
-                    <td>11</td><td></td><td>2</td><td><code>  bool get isVm =&gt; this == vm;</code></td>
+                    <td>11</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td>2</td><td><code>  bool get isVm =&gt; this == vm;</code></td>
                 </tr>
                 <tr class="lineCov" title="Line 12" id="line12">
-                    <td>12</td><td></td><td>2</td><td><code>  bool get isJs =&gt; this == js;</code></td>
+                    <td>12</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td>2</td><td><code>  bool get isJs =&gt; this == js;</code></td>
                 </tr>
                 <tr class="lineCov" title="Line 13" id="line13">
-                    <td>13</td><td></td><td>2</td><td><code>  bool get isWasm =&gt; this == wasm;</code></td>
+                    <td>13</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td>2</td><td><code>  bool get isWasm =&gt; this == wasm;</code></td>
                 </tr>
                 <tr class="lineCov" title="Line 14" id="line14">
-                    <td>14</td><td></td><td>3</td><td><code>  bool get isWeb =&gt; isJs || isWasm;</code></td>
+                    <td>14</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td>3</td><td><code>  bool get isWeb =&gt; isJs || isWasm;</code></td>
                 </tr>
                 <tr class="noop" title="Line 15" id="line15">
                     <td>15</td><td></td><td></td><td><code></code></td>
                 </tr>
                 <tr class="lineCov" title="Line 16" id="line16">
-                    <td>16</td><td></td><td>1</td><td><code>  static SquadronPlatformType? tryParse(String label) {</code></td>
+                    <td>16</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td>1</td><td><code>  static SquadronPlatformType? tryParse(String label) {</code></td>
                 </tr>
                 <tr class="lineCov" title="Line 17" id="line17">
-                    <td>17</td><td></td><td>2</td><td><code>    if (label == js.label) return js;</code></td>
+                    <td>17</td><td></td><td>1</td><td><code>    label = label.toLowerCase();</code></td>
                 </tr>
                 <tr class="lineCov" title="Line 18" id="line18">
-                    <td>18</td><td></td><td>2</td><td><code>    if (label == wasm.label) return wasm;</code></td>
+                    <td>18</td><td><span title="Branch 0 was not taken" class="branch noTaken"></span></td><td>3</td><td><code>    if (label == js.label.toLowerCase()) return js;</code></td>
                 </tr>
                 <tr class="lineCov" title="Line 19" id="line19">
-                    <td>19</td><td></td><td>2</td><td><code>    if (label == vm.label) return vm;</code></td>
+                    <td>19</td><td><span title="Branch 0 was not taken" class="branch noTaken"></span></td><td>3</td><td><code>    if (label == wasm.label.toLowerCase()) return wasm;</code></td>
                 </tr>
-                <tr class="lineNoCov" title="Line 20" id="line20">
-                    <td>20</td><td></td><td>0</td><td><code>    if (label == unknown.label) return unknown;</code></td>
+                <tr class="lineCov" title="Line 20" id="line20">
+                    <td>20</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td>3</td><td><code>    if (label == vm.label.toLowerCase()) return vm;</code></td>
                 </tr>
-                <tr class="noop" title="Line 21" id="line21">
-                    <td>21</td><td></td><td></td><td><code>    return null;</code></td>
+                <tr class="lineNoCov" title="Line 21" id="line21">
+                    <td>21</td><td><span title="Branch 0 was not taken" class="branch noTaken"></span></td><td>0</td><td><code>    if (label == unknown.label.toLowerCase()) return unknown;</code></td>
                 </tr>
                 <tr class="noop" title="Line 22" id="line22">
-                    <td>22</td><td></td><td></td><td><code>  }</code></td>
+                    <td>22</td><td></td><td></td><td><code>    return null;</code></td>
                 </tr>
                 <tr class="noop" title="Line 23" id="line23">
-                    <td>23</td><td></td><td></td><td><code></code></td>
+                    <td>23</td><td></td><td></td><td><code>  }</code></td>
                 </tr>
-                <tr class="lineCov" title="Line 24" id="line24">
-                    <td>24</td><td></td><td>1</td><td><code>  @override</code></td>
+                <tr class="noop" title="Line 24" id="line24">
+                    <td>24</td><td></td><td></td><td><code></code></td>
                 </tr>
                 <tr class="lineCov" title="Line 25" id="line25">
-                    <td>25</td><td></td><td>1</td><td><code>  String toString() =&gt; label;</code></td>
+                    <td>25</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td>1</td><td><code>  @override</code></td>
                 </tr>
-                <tr class="noop" title="Line 26" id="line26">
-                    <td>26</td><td></td><td></td><td><code>}</code></td>
+                <tr class="lineCov" title="Line 26" id="line26">
+                    <td>26</td><td></td><td>1</td><td><code>  String toString() =&gt; label;</code></td>
                 </tr>
                 <tr class="noop" title="Line 27" id="line27">
-                    <td>27</td><td></td><td></td><td><code></code></td>
+                    <td>27</td><td></td><td></td><td><code>}</code></td>
                 </tr>
                 <tr class="noop" title="Line 28" id="line28">
-                    <td>28</td><td></td><td></td><td><code>enum SquadronOSType {</code></td>
+                    <td>28</td><td></td><td></td><td><code></code></td>
                 </tr>
                 <tr class="noop" title="Line 29" id="line29">
-                    <td>29</td><td></td><td></td><td><code>  unknown,</code></td>
+                    <td>29</td><td></td><td></td><td><code>enum SquadronOSType {</code></td>
                 </tr>
                 <tr class="noop" title="Line 30" id="line30">
-                    <td>30</td><td></td><td></td><td><code>  windows,</code></td>
+                    <td>30</td><td></td><td></td><td><code>  unknown,</code></td>
                 </tr>
                 <tr class="noop" title="Line 31" id="line31">
-                    <td>31</td><td></td><td></td><td><code>  linux,</code></td>
+                    <td>31</td><td></td><td></td><td><code>  windows,</code></td>
                 </tr>
                 <tr class="noop" title="Line 32" id="line32">
-                    <td>32</td><td></td><td></td><td><code>  fuchsia,</code></td>
+                    <td>32</td><td></td><td></td><td><code>  linux,</code></td>
                 </tr>
                 <tr class="noop" title="Line 33" id="line33">
-                    <td>33</td><td></td><td></td><td><code>  macos,</code></td>
+                    <td>33</td><td></td><td></td><td><code>  fuchsia,</code></td>
                 </tr>
                 <tr class="noop" title="Line 34" id="line34">
-                    <td>34</td><td></td><td></td><td><code>  android,</code></td>
+                    <td>34</td><td></td><td></td><td><code>  macos,</code></td>
                 </tr>
                 <tr class="noop" title="Line 35" id="line35">
-                    <td>35</td><td></td><td></td><td><code>  ios,</code></td>
+                    <td>35</td><td></td><td></td><td><code>  android,</code></td>
                 </tr>
                 <tr class="noop" title="Line 36" id="line36">
-                    <td>36</td><td></td><td></td><td><code>  web</code></td>
+                    <td>36</td><td></td><td></td><td><code>  ios,</code></td>
                 </tr>
                 <tr class="noop" title="Line 37" id="line37">
-                    <td>37</td><td></td><td></td><td><code>}</code></td>
+                    <td>37</td><td></td><td></td><td><code>  web</code></td>
+                </tr>
+                <tr class="noop" title="Line 38" id="line38">
+                    <td>38</td><td></td><td></td><td><code>}</code></td>
                 </tr>
             </tbody>
         </table>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<?xml-stylesheet type="text/xsl" href="../../jgenhtml.xsl"?><coverage branch-rate="0.5" branches-covered="1" branches-valid="2" complexity="0" date="2026-12-06" filename="_flushable_vm.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="0.6666667" lines-covered="2" lines-valid="3" package="src/transport" testname="lcov.info" version="1.6">
+    <lines>
+        <line number="1">
+            <code>import 'dart:io';</code>
+        </line>
+        <line number="2">
+            <code/>
+        </line>
+        <line hits="1" number="3">
+            <code>Future&lt;void&gt; flush(Object o) async {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="1" number="4">
+            <code>  if (o is IOSink) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="0" number="5">
+            <code>    await o.flush();</code>
+        </line>
+        <line number="6">
+            <code>  }</code>
+        </line>
+        <line number="7">
+            <code>}</code>
+        </line>
+    </lines>
+    <config branch-coverage="true" description-file="false" function-coverage="true" genhtml_hi_limit="90" genhtml_med_limit="75" legend="false" no-sort="false" no-source="false" show-details="false"/>
+    <base href="../../"/>
+    <base href="../../"/>
+</coverage>

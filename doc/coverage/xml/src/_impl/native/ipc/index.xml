@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<?xml-stylesheet type="text/xsl" href="../../../../jgenhtml.xsl"?><coverage branch-rate="0.013888889" branches-covered="1" branches-valid="72" complexity="0" date="2026-12-06" filename="index" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="0.006802721" lines-covered="1" lines-valid="147" package="src/_impl/native/ipc" testname="lcov.info" version="1.6">
+    <sources>
+        <source branches-hit="1" branches-valid="32" filename="_channel.dart" functions-hit="0" functions-valid="0" lines-hit="1" lines-valid="59" prefix="/_Projects/github/squadron/lib/">
+            <testCase branches-hit="1" functions-hit="0" lines-hit="1" name="&lt;unnamed&gt;"/>
+        </source>
+        <source branches-hit="0" branches-valid="1" filename="entry_point.dart" functions-hit="0" functions-valid="0" lines-hit="0" lines-valid="1" prefix="/_Projects/github/squadron/lib/"/>
+        <source branches-hit="0" branches-valid="39" filename="_channel_impl.dart" functions-hit="0" functions-valid="0" lines-hit="0" lines-valid="87" prefix="/_Projects/github/squadron/lib/"/>
+    </sources>
+    <config branch-coverage="true" description-file="false" function-coverage="true" genhtml_hi_limit="90" genhtml_med_limit="75" legend="false" no-sort="false" no-source="false" show-details="false"/>
+    <base href="../../../../"/>
+    <base href="../../../../"/>
+</coverage>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<?xml-stylesheet type="text/xsl" href="../../jgenhtml.xsl"?><coverage branch-rate="NaN" branches-covered="0" branches-valid="0" complexity="0" date="2026-11-07" filename="task_terminated_exception.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="0.09090909" lines-covered="1" lines-valid="11" package="src/exceptions" testname="lcov.info" version="1.6">
+<?xml-stylesheet type="text/xsl" href="../../jgenhtml.xsl"?><coverage branch-rate="0.16666667" branches-covered="1" branches-valid="6" complexity="0" date="2026-12-06" filename="task_terminated_exception.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="0.09090909" lines-covered="1" lines-valid="11" package="src/exceptions" testname="lcov.info" version="1.6">
     <lines>
         <line number="1">
             <code>import 'dart:convert';</code>
@@ -34,6 +34,9 @@
         <line hits="1" number="11">
             <code>  TaskTerminatedException(this.message, [this.stackTrace]);</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="12">
             <code/>
@@ -58,6 +61,7 @@
         </line>
         <line hits="0" number="19">
             <code>  @override</code>
+            <branch block="0" number="0" taken="0"/>
         </line>
         <line hits="0" number="20">
             <code>  String toString() =&gt; jsonEncode(serialize());</code>
@@ -67,6 +71,7 @@
         </line>
         <line hits="0" number="22">
             <code>  @override</code>
+            <branch block="0" number="0" taken="0"/>
         </line>
         <line hits="0" number="23">
             <code>  List serialize() =&gt; List.unmodifiable(</code>
@@ -100,12 +105,15 @@
         </line>
         <line hits="0" number="33">
             <code>  static TaskTerminatedException? deserialize(List? props) {</code>
+            <branch block="0" number="0" taken="0"/>
         </line>
         <line number="34">
             <code>    if (props == null) return null;</code>
+            <branch block="0" number="0" taken="0"/>
         </line>
         <line hits="0" number="35">
             <code>    if (props[_$type] != $taskTerminatedExceptionType) return null;</code>
+            <branch block="0" number="0" taken="0"/>
         </line>
         <line hits="0" number="36">
             <code>    return TaskTerminatedException(</code>

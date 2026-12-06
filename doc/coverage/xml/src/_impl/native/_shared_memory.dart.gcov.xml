@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<?xml-stylesheet type="text/xsl" href="../../../jgenhtml.xsl"?><coverage branch-rate="0.625" branches-covered="10" branches-valid="16" complexity="0" date="2026-12-06" filename="_shared_memory.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="1.0" lines-covered="23" lines-valid="23" package="src/_impl/native" testname="lcov.info" version="1.6">
+    <lines>
+        <line number="1">
+            <code>import 'dart:ffi';</code>
+        </line>
+        <line number="2">
+            <code/>
+        </line>
+        <line number="3">
+            <code>import 'package:ffi/ffi.dart';</code>
+        </line>
+        <line number="4">
+            <code/>
+        </line>
+        <line number="5">
+            <code>import '../xplat/_shared_memory.dart';</code>
+        </line>
+        <line number="6">
+            <code/>
+        </line>
+        <line number="7">
+            <code>/// Allocates native memory for [capacity] 32-bit integer slots.</code>
+        </line>
+        <line hits="1" number="8">
+            <code>SharedMemory? allocateSharedMemory(int capacity) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="1" number="9">
+            <code>  if (capacity &lt;= 0) return null;</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line number="10">
+            <code>  final pointer = calloc&lt;Int32&gt;(capacity);</code>
+        </line>
+        <line hits="2" number="11">
+            <code>  if (pointer.address == 0) return null;</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="1" number="12">
+            <code>  return NativeSharedMemory._(pointer, capacity);</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="13">
+            <code>}</code>
+        </line>
+        <line number="14">
+            <code/>
+        </line>
+        <line number="15">
+            <code>/// Reconstructs a worker-side shared memory view from a native memory pointer address.</code>
+        </line>
+        <line hits="1" number="16">
+            <code>SharedMemory? createSharedMemoryFromHandle(Object? handle) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="17">
+            <code>  if (handle is! int || handle == 0) return null;</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="2" number="18">
+            <code>  return NativeSharedMemory._(Pointer&lt;Int32&gt;.fromAddress(handle), 0x7FFFFFFF);</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="19">
+            <code>}</code>
+        </line>
+        <line number="20">
+            <code/>
+        </line>
+        <line number="21">
+            <code>/// Native implementation of [SharedMemory] backed by `dart:ffi` [Pointer&lt;Int32&gt;].</code>
+        </line>
+        <line number="22">
+            <code>class NativeSharedMemory implements SharedMemory {</code>
+        </line>
+        <line hits="1" number="23">
+            <code>  NativeSharedMemory._(this._pointer, this.capacity);</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="24">
+            <code/>
+        </line>
+        <line number="25">
+            <code>  final Pointer&lt;Int32&gt; _pointer;</code>
+        </line>
+        <line number="26">
+            <code/>
+        </line>
+        <line hits="1" number="27">
+            <code>  @override</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="28">
+            <code>  bool get isSupported =&gt; true;</code>
+        </line>
+        <line number="29">
+            <code/>
+        </line>
+        <line number="30">
+            <code>  @override</code>
+        </line>
+        <line number="31">
+            <code>  final int capacity;</code>
+        </line>
+        <line number="32">
+            <code/>
+        </line>
+        <line hits="1" number="33">
+            <code>  @override</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="34">
+            <code>  int operator [](int index) {</code>
+        </line>
+        <line hits="3" number="35">
+            <code>    if (index &lt; 0 || index &gt;= capacity) return 0;</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="2" number="36">
+            <code>    return _pointer[index];</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="37">
+            <code>  }</code>
+        </line>
+        <line number="38">
+            <code/>
+        </line>
+        <line hits="1" number="39">
+            <code>  @override</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="40">
+            <code>  void operator []=(int index, int value) {</code>
+        </line>
+        <line hits="3" number="41">
+            <code>    if (index &lt; 0 || index &gt;= capacity) return;</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="2" number="42">
+            <code>    _pointer[index] = value;</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="43">
+            <code>  }</code>
+        </line>
+        <line number="44">
+            <code/>
+        </line>
+        <line hits="1" number="45">
+            <code>  @override</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="46">
+            <code>  int compareExchange(int index, int expected, int newValue) {</code>
+        </line>
+        <line hits="3" number="47">
+            <code>    if (index &lt; 0 || index &gt;= capacity) return 0;</code>
+            <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
+        </line>
+        <line hits="2" number="48">
+            <code>    final current = _pointer[index];</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line hits="1" number="49">
+            <code>    if (current == expected) {</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="50">
+            <code>      _pointer[index] = newValue;</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="51">
+            <code>    }</code>
+        </line>
+        <line number="52">
+            <code>    return current;</code>
+        </line>
+        <line number="53">
+            <code>  }</code>
+        </line>
+        <line number="54">
+            <code/>
+        </line>
+        <line hits="1" number="55">
+            <code>  @override</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line hits="2" number="56">
+            <code>  Object? serialize() =&gt; _pointer.address;</code>
+            <hit count="2" name="&lt;unnamed&gt;"/>
+        </line>
+        <line number="57">
+            <code/>
+        </line>
+        <line hits="1" number="58">
+            <code>  @override</code>
+            <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
+        </line>
+        <line number="59">
+            <code>  void dispose() {}</code>
+        </line>
+        <line number="60">
+            <code>}</code>
+        </line>
+    </lines>
+    <config branch-coverage="true" description-file="false" function-coverage="true" genhtml_hi_limit="90" genhtml_med_limit="75" legend="false" no-sort="false" no-source="false" show-details="false"/>
+    <base href="../../../"/>
+    <base href="../../../"/>
+</coverage>

@@ -18,7 +18,7 @@
                     <dt>Test</dt>
                     <dd>lcov.info</dd>
                     <dt>Date</dt>
-                    <dd>2026-11-07</dd>
+                    <dd>2026-12-06</dd>
                     <dt class="legend">Legend</dt>
                     <dd class="legend">
                         <dl class="legend">
@@ -40,13 +40,13 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <th scope="row">Lines</th><td>3</td><td>6</td><td class="low">50.0%</td>
+                            <th scope="row">Lines</th><td>6</td><td>6</td><td class="high">100.0%</td>
                         </tr>
                         <tr>
                             <th scope="row">Functions</th><td>0</td><td>0</td><td class="high">-</td>
                         </tr>
                         <tr>
-                            <th scope="row">Branches</th><td>0</td><td>0</td><td class="high">-</td>
+                            <th scope="row">Branches</th><td>5</td><td>5</td><td class="high">100.0%</td>
                         </tr>
                     </tbody>
                 </table>
@@ -79,7 +79,7 @@
                     <td>6</td><td></td><td></td><td><code>class WorkerStat {</code></td>
                 </tr>
                 <tr class="lineCov" title="Line 7" id="line7">
-                    <td>7</td><td></td><td>1</td><td><code>  WorkerStat._(</code></td>
+                    <td>7</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td>1</td><td><code>  WorkerStat._(</code></td>
                 </tr>
                 <tr class="noop" title="Line 8" id="line8">
                     <td>8</td><td></td><td></td><td><code>    this.workerType,</code></td>
@@ -237,8 +237,8 @@
                 <tr class="noop" title="Line 59" id="line59">
                     <td>59</td><td></td><td></td><td><code>  /// Gets the total workload from a collection of worker stats.</code></td>
                 </tr>
-                <tr class="lineNoCov" title="Line 60" id="line60">
-                    <td>60</td><td></td><td>0</td><td><code>  int get workload =&gt; fold&lt;int&gt;(0, (p, s) =&gt; p + s.workload);</code></td>
+                <tr class="lineCov" title="Line 60" id="line60">
+                    <td>60</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td>2</td><td><code>  int get workload =&gt; fold&lt;int&gt;(0, (p, s) =&gt; p + s.workload);</code></td>
                 </tr>
                 <tr class="noop" title="Line 61" id="line61">
                     <td>61</td><td></td><td></td><td><code></code></td>
@@ -246,8 +246,8 @@
                 <tr class="noop" title="Line 62" id="line62">
                     <td>62</td><td></td><td></td><td><code>  /// Gets the grand total of workloads from a collection of worker stats.</code></td>
                 </tr>
-                <tr class="lineNoCov" title="Line 63" id="line63">
-                    <td>63</td><td></td><td>0</td><td><code>  int get totalWorkload =&gt; fold&lt;int&gt;(0, (p, s) =&gt; p + s.totalWorkload);</code></td>
+                <tr class="lineCov" title="Line 63" id="line63">
+                    <td>63</td><td><span title="Branch 0 was taken 2 times" class="branch taken"></span></td><td>5</td><td><code>  int get totalWorkload =&gt; fold&lt;int&gt;(0, (p, s) =&gt; p + s.totalWorkload);</code></td>
                 </tr>
                 <tr class="noop" title="Line 64" id="line64">
                     <td>64</td><td></td><td></td><td><code></code></td>
@@ -255,8 +255,8 @@
                 <tr class="noop" title="Line 65" id="line65">
                     <td>65</td><td></td><td></td><td><code>  /// Gets the grand total of errors from a collection of worker stats.</code></td>
                 </tr>
-                <tr class="lineNoCov" title="Line 66" id="line66">
-                    <td>66</td><td></td><td>0</td><td><code>  int get totalErrors =&gt; fold&lt;int&gt;(0, (p, s) =&gt; p + s.totalErrors);</code></td>
+                <tr class="lineCov" title="Line 66" id="line66">
+                    <td>66</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td>2</td><td><code>  int get totalErrors =&gt; fold&lt;int&gt;(0, (p, s) =&gt; p + s.totalErrors);</code></td>
                 </tr>
                 <tr class="noop" title="Line 67" id="line67">
                     <td>67</td><td></td><td></td><td><code>}</code></td>
@@ -271,7 +271,7 @@
                     <td>70</td><td></td><td></td><td><code>extension WorkerStatImpl on WorkerStat {</code></td>
                 </tr>
                 <tr class="lineCov" title="Line 71" id="line71">
-                    <td>71</td><td></td><td>1</td><td><code>  static WorkerStat create(</code></td>
+                    <td>71</td><td><span title="Branch 0 was taken 1 times" class="branch taken"></span></td><td>1</td><td><code>  static WorkerStat create(</code></td>
                 </tr>
                 <tr class="noop" title="Line 72" id="line72">
                     <td>72</td><td></td><td></td><td><code>          Type workerType,</code></td>

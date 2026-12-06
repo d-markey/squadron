@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<?xml-stylesheet type="text/xsl" href="../../jgenhtml.xsl"?><coverage branch-rate="NaN" branches-covered="0" branches-valid="0" complexity="0" date="2026-11-07" filename="worker_message.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="0.7" lines-covered="7" lines-valid="10" package="src/worker" testname="lcov.info" version="1.6">
+<?xml-stylesheet type="text/xsl" href="../../jgenhtml.xsl"?><coverage branch-rate="0.75" branches-covered="6" branches-valid="8" complexity="0" date="2026-12-06" filename="worker_message.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="0.7" lines-covered="7" lines-valid="10" package="src/worker" testname="lcov.info" version="1.6">
     <lines>
         <line number="1">
             <code>import '../build_options.dart';</code>
@@ -13,6 +13,9 @@
         <line hits="1" number="4">
             <code>extension type StreamId._(int handle) {</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="5">
             <code>  static int _nextId = 1;</code>
@@ -23,6 +26,9 @@
         <line hits="3" number="7">
             <code>  factory StreamId.next() =&gt; StreamId._(_nextId++);</code>
             <hit count="3" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="8">
             <code/>
@@ -30,6 +36,9 @@
         <line hits="1" number="9">
             <code>  static StreamId? from(dynamic value) =&gt;</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="3" number="10">
             <code>      (value is num) ? StreamId._(value.toInt()) : null;</code>
@@ -46,6 +55,7 @@
         </line>
         <line hits="0" number="14">
             <code>extension type WorkerMessage(List data) implements Object {</code>
+            <branch block="0" number="0" taken="0"/>
         </line>
         <line number="15">
             <code>  /// [travelTime] is set by the receiving end and measures the time (in</code>
@@ -58,6 +68,7 @@
         </line>
         <line hits="0" number="18">
             <code>  int? get travelTime =&gt;</code>
+            <branch block="0" number="0" taken="0"/>
         </line>
         <line hits="0" number="19">
             <code>      BuildOptions.withTravelTime ? data[_$traveltime] : null;</code>
@@ -68,9 +79,15 @@
         <line hits="1" number="21">
             <code>  void unwrapTravelTime() {</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="22">
             <code>    if (BuildOptions.withTravelTime) {</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="23">
             <code>      final ts = Timestamp.from(data[_$traveltime]);</code>
@@ -78,6 +95,9 @@
         </line>
         <line number="24">
             <code>      if (ts != null) {</code>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="3" number="25">
             <code>        data[_$traveltime] = Timestamp.now()! - ts;</code>

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<?xml-stylesheet type="text/xsl" href="../jgenhtml.xsl"?><coverage branch-rate="NaN" branches-covered="0" branches-valid="0" complexity="0" date="2026-11-07" filename="bootstrapper.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="1.0" lines-covered="2" lines-valid="2" package="src" testname="lcov.info" version="1.6">
+<?xml-stylesheet type="text/xsl" href="../jgenhtml.xsl"?><coverage branch-rate="1.0" branches-covered="1" branches-valid="1" complexity="0" date="2026-12-06" filename="bootstrapper.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="1.0" lines-covered="2" lines-valid="2" package="src" testname="lcov.info" version="1.6">
     <lines>
         <line number="1">
             <code>import '_impl/xplat/_bootstrapper.dart'</code>
         </line>
         <line number="2">
-            <code>    if (dart.library.io) '_impl/native/_bootstrapper.dart'</code>
+            <code>    if (dart.library.io) '_impl/native/inproc/_bootstrapper.dart'</code>
         </line>
         <line number="3">
             <code>    if (dart.library.html) '_impl/web/_bootstrapper.dart'</code>
@@ -38,10 +38,22 @@
             <code>/// be** set to the [Isolate]'s startup parameter.</code>
         </line>
         <line hits="1" number="13">
-            <code>void run(WorkerInitializer initializer, [WorkerRequest? command]) =&gt;</code>
+            <code>void runWorkerService(</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
-        <line hits="1" number="14">
+        <line number="14">
+            <code>  WorkerInitializer initializer, [</code>
+        </line>
+        <line number="15">
+            <code>  WorkerRequest? command,</code>
+        </line>
+        <line number="16">
+            <code>]) =&gt;</code>
+        </line>
+        <line hits="1" number="17">
             <code>    impl.bootstrap(initializer, command);</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
         </line>

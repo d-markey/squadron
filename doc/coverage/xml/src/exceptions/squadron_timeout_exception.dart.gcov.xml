@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<?xml-stylesheet type="text/xsl" href="../../jgenhtml.xsl"?><coverage branch-rate="NaN" branches-covered="0" branches-valid="0" complexity="0" date="2026-11-07" filename="squadron_timeout_exception.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="0.9375" lines-covered="15" lines-valid="16" package="src/exceptions" testname="lcov.info" version="1.6">
+<?xml-stylesheet type="text/xsl" href="../../jgenhtml.xsl"?><coverage branch-rate="0.6" branches-covered="3" branches-valid="5" complexity="0" date="2026-12-06" filename="squadron_timeout_exception.dart" function-rate="NaN" functions-covered="0" functions-valid="0" line-rate="0.9375" lines-covered="15" lines-valid="16" package="src/exceptions" testname="lcov.info" version="1.6">
     <lines>
         <line number="1">
             <code>import 'package:cancelation_token/cancelation_token.dart';</code>
@@ -31,6 +31,9 @@
         <line hits="1" number="10">
             <code>  SquadronTimeoutException(String tokenId, String message, this.duration,</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="11">
             <code>      [StackTrace? stackTrace])</code>
@@ -54,6 +57,9 @@
         <line hits="1" number="17">
             <code>  @override</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line hits="2" number="18">
             <code>  List serialize() =&gt; List.unmodifiable([</code>
@@ -114,13 +120,18 @@
         <line hits="1" number="35">
             <code>  static SquadronTimeoutException? deserialize(List? props) {</code>
             <hit count="1" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="1">
+                <hit count="1" name="&lt;unnamed&gt;"/>
+            </branch>
         </line>
         <line number="36">
             <code>    if (props == null) return null;</code>
+            <branch block="0" number="0" taken="0"/>
         </line>
         <line hits="2" number="37">
             <code>    if (props[_$type] != $timeoutExceptionType) return null;</code>
             <hit count="2" name="&lt;unnamed&gt;"/>
+            <branch block="0" number="0" taken="0"/>
         </line>
         <line hits="1" number="38">
             <code>    final microSecs = (props[_$duration] as num?)?.toInt();</code>
