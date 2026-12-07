@@ -2,7 +2,6 @@
 
 # initialize variables
 __ARGS__=()
-__REBUILD__=0
 __COV__=0
 
 # parse arguments
@@ -10,10 +9,6 @@ while [[ $# -gt 0 ]]; do
   case "$1" in
     /cov|--cov|-c|/c)
       __COV__=1
-      shift
-      ;;
-    /rebuild|--rebuild|-b|/b)
-      __REBUILD__=1
       shift
       ;;
     *)
@@ -25,12 +20,8 @@ done
 
 pushd "$(dirname "$0")/.." > /dev/null
 
-# rebuild workers if requested
-#if [[ "$__REBUILD__" == "1" ]]; then
-  # now useless with build hooks
-  #dart run squadron_build_hook:standalone_build
-  #dart run ./tool/compile_tests.dart js wasm
-#fi
+dart compile js -O4 ./test/workers/js/not_a_worker.dart -o ./test/workers/js/not_a_worker.dart.js
+dart compile wasm -O4 ./test/workers/js/not_a_worker.dart -o ./test/workers/wasm/not_a_worker.dart.wasm
 
 # run tests
 if [[ "$__COV__" == "1" ]]; then
