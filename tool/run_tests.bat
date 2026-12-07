@@ -1,6 +1,5 @@
 @ECHO OFF
 SET __ARGS__=
-SET __REBUILD__=0
 SET __COV__=0
 
 PUSHD "%~dp0.."
@@ -21,20 +20,6 @@ IF "%~1"=="/cov" (
     SET __COV__=1
     GOTO nextarg
 ) 
-REM rebuild flag
-IF "%~1"=="/rebuild" (
-    SET __REBUILD__=1
-    GOTO nextarg
-) ELSE IF "%~1"=="--rebuild" (
-    SET __REBUILD__=1
-    GOTO nextarg
-) ELSE IF "%~1"=="-b" (
-    SET __REBUILD__=1
-    GOTO nextarg
-) ELSE IF "%~1"=="/b" (
-    SET __REBUILD__=1
-    GOTO nextarg
-)
 REM arg for dart test
 SET __ARGS__=%__ARGS__% "%~1"
 
@@ -43,11 +28,8 @@ SHIFT
 GOTO parse
 :endparse
 
-REM IF "%__REBUILD__%" == "1" (
-    REM now useless with build hooks
-    REM CALL dart run squadron_build_hook:standalone_build
-    REM CALL dart run .\tool\compile_tests.dart js wasm --parallel=2
-REM )
+CALL dart compile js -O4 .\test\workers\js\not_a_worker.dart -o .\test\workers\js\not_a_worker.dart.js
+CALL dart compile wasm -O4 .\test\workers\js\not_a_worker.dart -o .\test\workers\wasm\not_a_worker.dart.wasm
 
 IF "%__COV__%" == "1" (
     RMDIR .\test\coverage /s /q
