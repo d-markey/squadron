@@ -63,6 +63,12 @@ workers:
     targets:
       - compiler: js
       - compiler: wasm
+  - source: test/worker_services/shared_memory/shared_mem_service.dart
+    optimization-level: safe
+    outputs: test
+    targets:
+      - compiler: js
+      - compiler: wasm
   - source: test/worker_services/streaming_service.dart
     optimization-level: aggressive
     outputs: test

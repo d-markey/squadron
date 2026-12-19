@@ -19,6 +19,9 @@ void _start(WorkerRequest command) => runWorkerService(
 const ipcEntryPoint = IpcEntryPoint(
     'example/process_worker/hello_world_worker_process_entrypoint.exe');
 
+const ipcDartEntryPoint =
+    IpcEntryPoint('example/hello_world/hello_world_worker_vm_entrypoint.dart');
+
 void main() async {
   runWorkerProcess((_) => HelloWorldWorkerService());
 }

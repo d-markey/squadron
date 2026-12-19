@@ -30,6 +30,14 @@ dependency_overrides:
   squadron_build_hook:
     git:
        url: https://github.com/d-markey/squadron_build_hook
+  test:
+    path: "C:\\_Projects\\oss\\dma-test\\pkgs\\test"
+  test_core:
+    path: "C:\\_Projects\\oss\\dma-test\\pkgs\\test_core"
+  test_api:
+    path: "C:\\_Projects\\oss\\dma-test\\pkgs\\test_api"
+  matcher:
+    path: "C:\\_Projects\\oss\\dma-test\\pkgs\\matcher"
 
 topics:
   - concurrency

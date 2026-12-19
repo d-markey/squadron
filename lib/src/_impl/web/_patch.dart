@@ -67,8 +67,8 @@ void $transferify(JSAny? message, JSArray transfer) {
     // nothing to do if already visited
     if (!registered.add(js)) return;
 
-    // array buffer are transfered as is
-    if (js.isA<JSArrayBuffer>()) {
+    // array buffers are transfered as is
+    if (js.isA<JSArrayBuffer>() || js.isA<$JSSharedArrayBuffer>()) {
       transfer.$add(js);
       return;
     }
@@ -130,15 +130,17 @@ JSAny? _toJSDate(Object? value) => (value == null)
 
 void _noRegistration(JSAny? js) {}
 
-JSAny? _getJSValue(Object dart) {
-  if (dart is num) return dart.toJS;
-  if (dart is String) return dart.toJS;
-  if (dart is bool) return dart.toJS;
-  // support BigInt & DateTime objects
-  if (dart is BigInt) return _toJSBigInt(dart);
-  if (dart is DateTime) return _toJSDate(dart);
-  return null;
-}
+JSAny? _getJSValue(Object dart) => switch (dart) {
+      num() => dart.toJS,
+      String() => dart.toJS,
+      bool() => dart.toJS,
+      // support BigInt & DateTime objects
+      BigInt() => _toJSBigInt(dart),
+      DateTime() => _toJSDate(dart),
+      // SharedArrayBuffer
+      _ when dart.isA<$JSSharedArrayBuffer>() => dart as $JSSharedArrayBuffer,
+      _ => null,
+    };
 
 JSArray $jsify(WorkerMessage message, JSArray? transfer) {
   final cache = HashMap<Object, JSAny>(equals: Squadron.identical);
@@ -174,20 +176,14 @@ JSArray $jsify(WorkerMessage message, JSArray? transfer) {
 
     // process non-TypedData List object recursively
     if (dart is List && dart is! TypedData) {
-      ToJsFunc jsifier;
-      if (dart is List<String?>) {
-        jsifier = _toJSStr;
-      } else if (dart is List<bool?>) {
-        jsifier = _toJSBool;
-      } else if (dart is List<num?>) {
-        jsifier = _toJSNum;
-      } else if (dart is List<BigInt?>) {
-        jsifier = _toJSBigInt;
-      } else if (dart is List<DateTime?>) {
-        jsifier = _toJSDate;
-      } else {
-        jsifier = squadronJsify;
-      }
+      final jsifier = switch (dart) {
+        List<String?>() => _toJSStr,
+        List<bool?>() => _toJSBool,
+        List<num?>() => _toJSNum,
+        List<BigInt?>() => _toJSBigInt,
+        List<DateTime?>() => _toJSDate,
+        _ => squadronJsify,
+      };
 
       final jsArray = JSArray(), len = dart.length;
       cache[dart] = jsArray;
@@ -199,35 +195,23 @@ JSArray $jsify(WorkerMessage message, JSArray? transfer) {
 
     // process Map object recursively
     if (dart is Map) {
-      ToJsFunc kjsifier;
-      if (dart is Map<String?, dynamic>) {
-        kjsifier = _toJSStr;
-      } else if (dart is Map<bool?, dynamic>) {
-        kjsifier = _toJSBool;
-      } else if (dart is Map<num?, dynamic>) {
-        kjsifier = _toJSNum;
-      } else if (dart is Map<BigInt?, dynamic>) {
-        kjsifier = _toJSBigInt;
-      } else if (dart is Map<DateTime?, dynamic>) {
-        kjsifier = _toJSDate;
-      } else {
-        kjsifier = squadronJsify;
-      }
+      final kjsifier = switch (dart) {
+        Map<String?, dynamic>() => _toJSStr,
+        Map<bool?, dynamic>() => _toJSBool,
+        Map<num?, dynamic>() => _toJSNum,
+        Map<BigInt?, dynamic>() => _toJSBigInt,
+        Map<DateTime?, dynamic>() => _toJSDate,
+        _ => squadronJsify,
+      };
 
-      ToJsFunc vjsifier;
-      if (dart is Map<dynamic, String?>) {
-        vjsifier = _toJSStr;
-      } else if (dart is Map<dynamic, bool?>) {
-        vjsifier = _toJSBool;
-      } else if (dart is Map<dynamic, num?>) {
-        vjsifier = _toJSNum;
-      } else if (dart is Map<dynamic, BigInt?>) {
-        vjsifier = _toJSBigInt;
-      } else if (dart is Map<dynamic, DateTime?>) {
-        vjsifier = _toJSDate;
-      } else {
-        vjsifier = squadronJsify;
-      }
+      final vjsifier = switch (dart) {
+        Map<dynamic, String?>() => _toJSStr,
+        Map<dynamic, bool?>() => _toJSBool,
+        Map<dynamic, num?>() => _toJSNum,
+        Map<dynamic, BigInt?>() => _toJSBigInt,
+        Map<dynamic, DateTime?>() => _toJSDate,
+        _ => squadronJsify,
+      };
 
       final jsMap = $JSMap();
       cache[dart] = jsMap;
@@ -239,20 +223,14 @@ JSArray $jsify(WorkerMessage message, JSArray? transfer) {
 
     // process Set object recursively
     if (dart is Set) {
-      ToJsFunc jsifier;
-      if (dart is Set<String?>) {
-        jsifier = _toJSStr;
-      } else if (dart is Set<bool?>) {
-        jsifier = _toJSBool;
-      } else if (dart is Set<num?>) {
-        jsifier = _toJSNum;
-      } else if (dart is Set<BigInt?>) {
-        jsifier = _toJSBigInt;
-      } else if (dart is Set<DateTime?>) {
-        jsifier = _toJSDate;
-      } else {
-        jsifier = squadronJsify;
-      }
+      final jsifier = switch (dart) {
+        Set<String?>() => _toJSStr,
+        Set<bool?>() => _toJSBool,
+        Set<num?>() => _toJSNum,
+        Set<BigInt?>() => _toJSBigInt,
+        Set<DateTime?>() => _toJSDate,
+        _ => squadronJsify,
+      };
 
       final jsSet = $JSSet();
       cache[dart] = jsSet;
@@ -278,19 +256,18 @@ JSArray $jsify(WorkerMessage message, JSArray? transfer) {
   return squadronJsify(message.data) as JSArray;
 }
 
-Object? _getDartValue(JSAny js) {
-  if (js.isA<JSNumber>()) return (js as JSNumber).dartify();
-  if (js.isA<JSString>()) return (js as JSString).toDart;
-  if (js.isA<JSBoolean>()) return (js as JSBoolean).toDart;
-  // support JS BigInt & Date objects
-  if (js.isA<JSBigInt>()) {
-    return BigInt.parse((js as JSBigInt).$toString().toDart);
-  }
-  if (js.isA<$JSDate>()) {
-    return DateTime.fromMillisecondsSinceEpoch((js as $JSDate).$getTime());
-  }
-  return null;
-}
+Object? _getDartValue(JSAny js) => switch (js) {
+      _ when js.isA<JSNumber>() => (js as JSNumber).dartify(),
+      _ when js.isA<JSString>() => (js as JSString).toDart,
+      _ when js.isA<JSBoolean>() => (js as JSBoolean).toDart,
+      // support JS BigInt & Date objects
+      _ when js.isA<JSBigInt>() =>
+        BigInt.parse((js as JSBigInt).$toString().toDart),
+      _ when js.isA<$JSDate>() =>
+        DateTime.fromMillisecondsSinceEpoch((js as $JSDate).$getTime()),
+      _ when js.isA<$JSSharedArrayBuffer>() => js as $JSSharedArrayBuffer,
+      _ => null,
+    };
 
 Object? $dartify(JSAny? message) {
   // fast path
@@ -466,37 +443,45 @@ final _$kValue = 'value'.toJS;
 
 // SharedArrayBuffer & Atomics Interop
 @JS('SharedArrayBuffer')
-extension type JSSharedArrayBuffer._(JSObject _) implements JSObject {
-  external JSSharedArrayBuffer(int byteLength);
+extension type $JSSharedArrayBuffer._(JSObject _) implements JSObject {
+  external $JSSharedArrayBuffer(int byteLength);
   external int get byteLength;
 }
 
 @JS('Int32Array')
-extension type JSInt32Array._(JSObject _) implements JSObject {
-  external JSInt32Array(JSObject buffer);
+extension type $JSInt32Array._(JSObject _) implements JSObject {
+  external $JSInt32Array(JSObject buffer);
   external int get length;
   external int operator [](int index);
   external void operator []=(int index, int value);
 }
 
 @JS('Atomics')
-extension type JSAtomics._(JSObject _) implements JSObject {
-  external static int load(JSInt32Array typedArray, int index);
-  external static int store(JSInt32Array typedArray, int index, int value);
-  external static int exchange(JSInt32Array typedArray, int index, int value);
-  external static int compareExchange(JSInt32Array typedArray, int index,
+extension type $JSAtomics._(JSObject _) implements JSObject {
+  external static int load($JSInt32Array typedArray, int index);
+  external static int store($JSInt32Array typedArray, int index, int value);
+  external static int exchange($JSInt32Array typedArray, int index, int value);
+  external static int compareExchange($JSInt32Array typedArray, int index,
       int expectedValue, int replacementValue);
 }
 
 @JS('crossOriginIsolated')
 external bool get $isCrossOriginIsolated;
 
+bool? _checkResult;
+
 bool $checkSharedMemorySupport() {
+  var res = _checkResult;
   try {
-    return $isCrossOriginIsolated &&
-        web.window.has('SharedArrayBuffer') &&
-        web.window.has('Atomics');
+    if (res == null) {
+      res = $isCrossOriginIsolated &&
+          web.window.has('SharedArrayBuffer') &&
+          web.window.has('Atomics');
+      if (res) final _ = $JSSharedArrayBuffer(1);
+    }
   } catch (_) {
-    return false;
+    res = false;
   }
+  _checkResult ??= res;
+  return res;
 }

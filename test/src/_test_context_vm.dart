@@ -9,6 +9,7 @@ import '../workers/vm/issues_worker.dart' as entrypoint_issues;
 import '../workers/vm/local_client_worker.dart' as entrypoint_local_client;
 import '../workers/vm/log_worker.dart' as entrypoint_log;
 import '../workers/vm/not_a_worker.dart' as entrypoint_not_a_worker;
+import '../workers/vm/shared_mem_worker.dart' as entrypoint_shared_mem;
 import '../workers/vm/person_worker.dart' as entrypoint_person;
 import '../workers/vm/prime_worker.dart' as entrypoint_prime;
 import '../workers/vm/streaming_worker.dart' as entrypoint_streaming;
@@ -33,6 +34,7 @@ extension TestEntryPointsExt on TestEntryPoints {
     }
 
     notAWorker = entrypoint_not_a_worker.entryPoint;
+    sharedMemory = entrypoint_shared_mem.entryPoint;
 
     cache = entrypoint_cache.entryPoint;
     installable = entrypoint_installable.entryPoint;

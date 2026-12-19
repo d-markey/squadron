@@ -48,6 +48,15 @@ void execute(TestContext tc) {
         expect(Squadron.platformType.isVm, isFalse);
         expect(Squadron.platformType.isWeb, isTrue);
       }, skip: !tc.runnerPlatform.isWeb);
+
+      tc.test('- Parsing', () {
+        final tryParse = SquadronPlatformType.tryParse;
+        expect(tryParse('DART VM'), SquadronPlatformType.vm);
+        expect(tryParse('JAVASCRIPT'), SquadronPlatformType.js);
+        expect(tryParse('WEB ASSEMBLY'), SquadronPlatformType.wasm);
+        expect(tryParse('UNKNOWN'), SquadronPlatformType.unknown);
+        expect(tryParse('UNDEFINED'), isNull);
+      });
     });
 
     tc.group('- SQUADRON CHANNEL TYPES', () {

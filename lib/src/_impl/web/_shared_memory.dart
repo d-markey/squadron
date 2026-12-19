@@ -3,29 +3,26 @@ import 'dart:js_interop';
 import '../xplat/_shared_memory.dart';
 import '_patch.dart';
 
-final bool _supported = $checkSharedMemorySupport();
+final _supported = $checkSharedMemorySupport();
 
 /// Allocates JS `SharedArrayBuffer` for [capacity] 32-bit integer slots.
-SharedMemory? allocateSharedMemory(int capacity) {
-  if (!_supported || capacity <= 0) return null;
-  return WebSharedMemory._(JSSharedArrayBuffer(capacity * 4));
-}
+SharedMemory? allocateSharedMemory(int capacity) =>
+    (!_supported || capacity <= 0)
+        ? null
+        : WebSharedMemory._($JSSharedArrayBuffer(capacity * 4));
 
 /// Reconstructs a worker-side shared memory view from JS `SharedArrayBuffer` handle.
-SharedMemory? createSharedMemoryFromHandle(Object? handle) {
-  if (!_supported || handle == null) return null;
-  final sab = handle.isA<JSSharedArrayBuffer>()
-      ? (handle as JSSharedArrayBuffer)
-      : null;
-  return (sab != null) ? WebSharedMemory._(sab) : null;
-}
+SharedMemory? createSharedMemoryFromHandle(Object? handle) =>
+    handle.isA<$JSSharedArrayBuffer>()
+        ? WebSharedMemory._(handle as $JSSharedArrayBuffer)
+        : null;
 
 /// Web implementation of [SharedMemory] backed by JS [SharedArrayBuffer] & [Atomics].
 class WebSharedMemory implements SharedMemory {
-  WebSharedMemory._(this._sab) : _view = JSInt32Array(_sab);
+  WebSharedMemory._(this._sab) : _view = $JSInt32Array(_sab);
 
-  final JSSharedArrayBuffer _sab;
-  final JSInt32Array _view;
+  final $JSSharedArrayBuffer _sab;
+  final $JSInt32Array _view;
 
   @override
   bool get isSupported => _supported;
@@ -36,23 +33,23 @@ class WebSharedMemory implements SharedMemory {
   @override
   int operator [](int index) {
     if (index < 0 || index >= _view.length) return 0;
-    return JSAtomics.load(_view, index);
+    return $JSAtomics.load(_view, index);
   }
 
   @override
   void operator []=(int index, int value) {
     if (index < 0 || index >= _view.length) return;
-    JSAtomics.store(_view, index, value);
+    $JSAtomics.store(_view, index, value);
   }
 
   @override
   int compareExchange(int index, int expected, int newValue) {
     if (index < 0 || index >= _view.length) return 0;
-    return JSAtomics.compareExchange(_view, index, expected, newValue);
+    return $JSAtomics.compareExchange(_view, index, expected, newValue);
   }
 
   @override
-  Object? serialize() => _sab;
+  $JSSharedArrayBuffer serialize() => _sab;
 
   @override
   void dispose() {}

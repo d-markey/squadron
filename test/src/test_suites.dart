@@ -9,7 +9,7 @@ import '../06_worker_streaming_suite.dart' as streaming;
 import '../07_local_worker_suite.dart' as local_worker;
 import '../08_shared_channel_suite.dart' as shared_channel;
 import '../09_cancelation_suite.dart' as cancelation;
-import '../09_shared_memory_slots_suite.dart' as shared_memory_slots;
+import '../09_shared_memory_suite.dart' as shared_memory_slots;
 import '../10_marshaler_suite.dart' as marshalers;
 import '../11_worker_pool_suite.dart' as worker_pool;
 import '../12_issues_suite.dart' as issues;

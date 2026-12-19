@@ -1,9 +1,11 @@
 import 'package:squadron/squadron.dart';
 
 abstract class TestDelay {
-  static final tick = (Squadron.osType == SquadronOSType.windows)
+  static final tick = resolution *
+          2 /*(Squadron.osType == SquadronOSType.windows)
       ? Duration(microseconds: 18500)
-      : Duration(microseconds: 12875);
+      : Duration(microseconds: 12875)*/
+      ;
 
   static final resolution = (Squadron.osType == SquadronOSType.windows)
       ? Duration(microseconds: 15625)

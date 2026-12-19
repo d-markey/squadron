@@ -7,6 +7,8 @@ class TestEntryPoints {
   EntryPoint? notAWorker;
   EntryPoint? missingWorker;
 
+  EntryPoint? sharedMemory;
+
   EntryPoint? cache;
   EntryPoint? installable;
   EntryPoint? issues;
@@ -26,6 +28,7 @@ class TestEntryPoints {
         inMemory,
         native,
         notAWorker,
+        sharedMemory,
         cache,
         installable,
         issues,

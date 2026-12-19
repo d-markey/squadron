@@ -39,7 +39,8 @@ Future<Channel> openChannel(
   }
 
   final (executable, args) = _resolveEntryPoint(entryPoint.process);
-  final process = await Process.start(executable, args);
+  final startProcess = entryPoint.startProcess ?? Process.start;
+  final process = await startProcess(executable, args);
 
   try {
     process.stderr

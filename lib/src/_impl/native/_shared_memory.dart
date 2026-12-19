@@ -13,10 +13,10 @@ SharedMemory? allocateSharedMemory(int capacity) {
 }
 
 /// Reconstructs a worker-side shared memory view from a native memory pointer address.
-SharedMemory? createSharedMemoryFromHandle(Object? handle) {
-  if (handle is! int || handle == 0) return null;
-  return NativeSharedMemory._(Pointer<Int32>.fromAddress(handle), 0x7FFFFFFF);
-}
+SharedMemory? createSharedMemoryFromHandle(Object? handle) =>
+    (handle is int && handle != 0)
+        ? NativeSharedMemory._(Pointer<Int32>.fromAddress(handle), 0x7FFFFFFF)
+        : null;
 
 /// Native implementation of [SharedMemory] backed by `dart:ffi` [Pointer<Int32>].
 class NativeSharedMemory implements SharedMemory {
@@ -53,7 +53,7 @@ class NativeSharedMemory implements SharedMemory {
   }
 
   @override
-  Object? serialize() => _pointer.address;
+  int serialize() => _pointer.address;
 
   @override
   void dispose() {}

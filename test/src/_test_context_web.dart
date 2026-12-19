@@ -54,6 +54,7 @@ extension TestEntryPointsExt on TestEntryPoints {
     native = WebEntryPoint('$root/native_worker.js');
 
     notAWorker = WebEntryPoint('$root/not_a_worker.dart.$ext');
+    sharedMemory = WebEntryPoint('$root/shared_mem_worker.dart.$ext');
     echo = WebEntryPoint('$root/echo_worker.dart.$ext?v=1');
     cache = WebEntryPoint('$root/cache_worker.dart.$ext?v=1');
     installable = WebEntryPoint('$root/installable_worker.dart.$ext');
