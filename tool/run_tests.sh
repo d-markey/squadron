@@ -1,46 +1,59 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -euo pipefail
 
-# initialize variables
-__ARGS__=()
-__COV__=0
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd -- "$SCRIPT_DIR/.." && pwd)"
 
-# parse arguments
-while [[ $# -gt 0 ]]; do
+pushd "$REPO_ROOT" > /dev/null
+trap 'popd > /dev/null' EXIT
+
+cov=0
+coverage_base="./test/coverage/squadron"
+sab_headers=(
+  "--custom-header=Cross-Origin-Opener-Policy: same-origin"
+  "--custom-header=Cross-Origin-Embedder-Policy: require-corp"
+)
+use_sab=0
+args=()
+
+while (($# > 0)); do
   case "$1" in
-    /cov|--cov|-c|/c)
-      __COV__=1
-      shift
+    /cov|--cov)
+      cov=1
+      ;;
+    /sab|--sab)
+      use_sab=1
       ;;
     *)
-      __ARGS__+=("$1")
-      shift
+      args+=("$1")
       ;;
   esac
+  shift
 done
-
-pushd "$(dirname "$0")/.." > /dev/null
 
 dart compile js -O4 ./test/workers/js/not_a_worker.dart -o ./test/workers/js/not_a_worker.dart.js
 dart compile wasm -O4 ./test/workers/js/not_a_worker.dart -o ./test/workers/wasm/not_a_worker.dart.wasm
 
-# run tests
-if [[ "$__COV__" == "1" ]]; then
+if ((cov == 1)); then
   rm -rf ./test/coverage
   mkdir -p ./test/coverage
-  dart test -j 1 --coverage=./test/coverage "${__ARGS__[@]}"
-  test_status=$?
-  
-  if [[ $test_status -eq 0 ]]; then
-    dart run coverage:format_coverage --packages=./.dart_tool/package_config.json --report-on=lib --lcov -o ./test/coverage/lcov.info -i ./test/coverage
-    rm -rf ./doc/coverage
-    java -jar ./tool/jgenhtml/jgenhtml-1.6.jar ./test/coverage/lcov.info --output-directory ./doc/coverage
-    dart run ./tool/xtractcov/main.dart
-  fi
+
+  dart run test -j 1 --branch-coverage --coverage-path="${coverage_base}.vm.lcov"       -p vm                  "${args[@]}"
+  dart run test -j 1 --branch-coverage --coverage-path="${coverage_base}.js.lcov"       -p chrome -c dart2js   "${args[@]}"
+  dart run test -j 1 --branch-coverage --coverage-path="${coverage_base}.wasm.lcov"     -p chrome -c dart2wasm "${args[@]}"
+  dart run test -j 1 --branch-coverage --coverage-path="${coverage_base}.js.sab.lcov"   -p chrome -c dart2js   "${args[@]}" "${sab_headers[@]}"
+  dart run test -j 1 --branch-coverage --coverage-path="${coverage_base}.wasm.sab.lcov" -p chrome -c dart2wasm "${args[@]}" "${sab_headers[@]}"
+
+  dart run ./tool/merge_lcov.dart
+
+  rm -rf ./doc/coverage
+  java -jar ./tool/jgenhtml/jgenhtml-1.6.jar ./test/coverage/squadron.lcov --output-directory ./doc/coverage
+
+  dart run ./tool/xtractcov/main.dart
 else
-  dart test -j 1 "${__ARGS__[@]}"
-  test_status=$?
+  if ((use_sab == 1)); then
+    dart run test -j 1 "${sab_headers[@]}" "${args[@]}"
+  else
+    dart run test -j 1 "${args[@]}"
+  fi
 fi
-
-popd > /dev/null
-
-exit $test_status

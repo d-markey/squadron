@@ -4,6 +4,7 @@ import 'package:squadron/squadron.dart';
 
 import '../workers/vm/cache_worker.dart' as entrypoint_cache;
 import '../workers/vm/error_worker.dart' as entrypoint_error;
+import '../workers/vm/hello_world_worker.dart' as entrypoint_hello_world;
 import '../workers/vm/installable_worker.dart' as entrypoint_installable;
 import '../workers/vm/issues_worker.dart' as entrypoint_issues;
 import '../workers/vm/local_client_worker.dart' as entrypoint_local_client;
@@ -35,6 +36,7 @@ extension TestEntryPointsExt on TestEntryPoints {
 
     notAWorker = entrypoint_not_a_worker.entryPoint;
     sharedMemory = entrypoint_shared_mem.entryPoint;
+    helloWorld = entrypoint_hello_world.entryPoint;
 
     cache = entrypoint_cache.entryPoint;
     installable = entrypoint_installable.entryPoint;
