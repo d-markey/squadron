@@ -91,15 +91,17 @@ class TestIpcEntryPoint implements IpcEntryPoint {
     return _TestProcess(await process);
   }
 
-  Future<Map<String, dynamic>> collectCoverage() async {
+  Future<Map<String, dynamic>> collectCoverage(
+      Map<String, Set<int>> coverableLineCache) async {
     final data = await cov.collect(
       _vmServiceUri!,
       true, // resume isolates after collection
       true, // wait for isolate to pause at exit
       false, // include stdlib
+      null,
       functionCoverage: true,
       branchCoverage: true,
-      <String>{},
+      coverableLineCache: coverableLineCache,
     );
     return data;
   }

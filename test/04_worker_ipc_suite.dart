@@ -5,6 +5,7 @@ library;
 
 import 'dart:async';
 
+import 'package:coverage/coverage.dart';
 import 'package:test/test.dart';
 
 import 'src/test_context.dart';
@@ -18,6 +19,16 @@ const testScript = '04_worker_ipc_suite.dart';
 void execute(TestContext tc) {
   tc.launch(() {
     tc.group('- WORKER IPC (PROCESS)', () {
+      Resolver? resolver;
+      final coverableLineCache = <String, Set<int>>{};
+
+      setUpAll(() async {
+        resolver = await Resolver.create();
+      });
+      tearDownAll(() {
+        resolver = null;
+      });
+
       tc.test('- HelloWorldWorker with ipcDartEntryPoint', () async {
         final testEntryPoint =
             TestIpcEntryPoint.from(tc.entryPoints.helloWorld!);
@@ -34,16 +45,17 @@ void execute(TestContext tc) {
         expect(defaultGreeting, contains('Hello, World from process'));
 
         Map<String, dynamic>? hitmap;
-        final hitmapFuture =
-            testEntryPoint.collectCoverage().then((hm) => hitmap = hm);
+        final hitmapFuture = testEntryPoint
+            .collectCoverage(coverableLineCache)
+            .then((hm) => hitmap = hm);
 
         worker.stop();
         expect(worker.isConnected, isFalse);
 
         await hitmapFuture;
-
-        //worker.terminate();
-        print(hitmap);
+        final hm = await HitMap.parseJson(hitmap!['coverage']);
+        print(hm.formatLcov(resolver!));
+        print('failed: ${resolver!.failed}');
       });
 
       tc.test('- HelloWorldWorker delay option', () async {
@@ -62,15 +74,18 @@ void execute(TestContext tc) {
         expect(elapsed.inMilliseconds, greaterThanOrEqualTo(900));
 
         Map<String, dynamic>? hitmap;
-        final hitmapFuture =
-            testEntryPoint.collectCoverage().then((hm) => hitmap = hm);
+        final hitmapFuture = testEntryPoint
+            .collectCoverage(coverableLineCache)
+            .then((hm) => hitmap = hm);
 
         worker.stop();
         expect(worker.isConnected, isFalse);
 
         await hitmapFuture;
-        //worker.terminate();
-        //print(hitmap);
+        print('hitmap -> $hitmap');
+        final hm = await HitMap.parseJson(hitmap!['coverage']);
+        print('lcov -> ${hm.formatLcov(resolver!)}');
+        print('failed: ${resolver!.failed}');
       });
     }, skip: !tc.runnerPlatform.isVm);
   });
