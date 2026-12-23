@@ -183,7 +183,7 @@ class TestService with SquadronVersion implements WorkerService {
           ? fractionMarshaler.marshal(res, marshaler)
           : toFraction(res);
     },
-    platformTypeCommand: (r) => getPlatformType().toString(),
+    platformTypeCommand: (r) async => (await getPlatformType()).label,
     mapCommand: (r) => map(squadron.converter.map<String, BigInt>()(r.args[0])),
     setCommand: (r) => set(squadron.converter.set<BigInt>()(r.args[0])),
     checkBufferCommand: (r) => checkBuffers(r.args[0], r.args[1]),
