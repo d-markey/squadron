@@ -40,7 +40,7 @@ class ClockWorker extends Worker implements Clock {
       ).map(_toInt);
 }
 
-Cast<int> get _toInt => Squadron.converter.value<int>();
+Cast<int> get _toInt => squadron.converter.value<int>();
 
 const entryPoint = InProcEntryPoint(_start);
 

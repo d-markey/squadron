@@ -45,7 +45,7 @@ void execute(TestContext tc) {
         expect(1.1, isA<double>());
         dynamic one = 1.0;
         expect(one, isA<double>());
-        if (Squadron.platformType.isJs) {
+        if (squadron.platformType.isJs) {
           expect(one, isA<int>());
           expect(one as int, 1);
         } else {
@@ -64,7 +64,7 @@ void execute(TestContext tc) {
       testIdentityAwareBinaryConverter(tc);
 
       tc.test('- Change default converter', () {
-        final defaultConverter = Squadron.converter;
+        final defaultConverter = squadron.converter;
 
         final converter = NumConverter();
 
@@ -72,53 +72,53 @@ void execute(TestContext tc) {
 
         void check() {
           called++;
-          success = (Squadron.converter == converter);
+          success = (squadron.converter == converter);
         }
 
-        final key = Squadron.onConverterChanged(check);
+        final key = squadron.onConverterChanged(check);
         try {
           expect(success, isFalse);
 
           // update
-          Squadron.converter = converter;
+          squadron.converter = converter;
           expect(success, isTrue);
           expect(called, 1);
-          expect(Squadron.converter, converter);
+          expect(squadron.converter, converter);
 
           // no change
-          Squadron.converter = converter;
+          squadron.converter = converter;
           expect(success, isTrue);
           expect(called, 1);
-          expect(Squadron.converter, converter);
+          expect(squadron.converter, converter);
 
           // restore
-          Squadron.converter = defaultConverter;
+          squadron.converter = defaultConverter;
           expect(success, isFalse);
           expect(called, 2);
-          expect(Squadron.converter, defaultConverter);
+          expect(squadron.converter, defaultConverter);
 
           // update again
-          Squadron.converter = CastConverter();
+          squadron.converter = CastConverter();
           expect(success, isFalse);
           expect(called, 3);
-          expect(Squadron.converter, isNot(converter));
-          expect(Squadron.converter, isNot(defaultConverter));
+          expect(squadron.converter, isNot(converter));
+          expect(squadron.converter, isNot(defaultConverter));
 
           // reset
           success = true;
-          Squadron.unregisterConverterChanged(key);
-          Squadron.converter = null;
+          squadron.unregisterConverterChanged(key);
+          squadron.converter = null;
           expect(success, isTrue);
           expect(called, 3);
-          expect(Squadron.converter, defaultConverter);
+          expect(squadron.converter, defaultConverter);
         } finally {
-          Squadron.unregisterConverterChanged(key);
-          Squadron.converter = defaultConverter;
+          squadron.unregisterConverterChanged(key);
+          squadron.converter = defaultConverter;
         }
       });
 
       tc.test('- Converter listeners', () {
-        final defaultConverter = Squadron.converter;
+        final defaultConverter = squadron.converter;
 
         final converter = NumConverter();
 
@@ -127,41 +127,41 @@ void execute(TestContext tc) {
         void check1() => called1++;
         void check2() => called2++;
 
-        final key1 = Squadron.onConverterChanged(check1);
-        final key2 = Squadron.onConverterChanged(check2);
+        final key1 = squadron.onConverterChanged(check1);
+        final key2 = squadron.onConverterChanged(check2);
         try {
           // update
-          Squadron.converter = converter;
+          squadron.converter = converter;
           expect(called1, 1);
           expect(called2, 1);
 
           // no change
-          Squadron.converter = converter;
+          squadron.converter = converter;
           expect(called1, 1);
           expect(called2, 1);
 
           // restore
-          Squadron.converter = defaultConverter;
+          squadron.converter = defaultConverter;
           expect(called1, 2);
           expect(called2, 2);
 
           // unregister
-          Squadron.unregisterConverterChanged(key1);
+          squadron.unregisterConverterChanged(key1);
 
           // update again
-          Squadron.converter = CastConverter();
+          squadron.converter = CastConverter();
           expect(called1, 2);
           expect(called2, 3);
 
-          Squadron.unregisterConverterChanged(key1);
-          Squadron.unregisterConverterChanged(key2);
-          Squadron.converter = null;
+          squadron.unregisterConverterChanged(key1);
+          squadron.unregisterConverterChanged(key2);
+          squadron.converter = null;
           expect(called1, 2);
           expect(called2, 3);
         } finally {
-          Squadron.unregisterConverterChanged(key1);
-          Squadron.unregisterConverterChanged(key2);
-          Squadron.converter = defaultConverter;
+          squadron.unregisterConverterChanged(key1);
+          squadron.unregisterConverterChanged(key2);
+          squadron.converter = defaultConverter;
         }
       });
     });
@@ -212,15 +212,15 @@ final _isInfinite = anyOf(double.infinity, double.negativeInfinity);
 int _asInt(dynamic x) => x as int;
 
 void _unexpectedSuccessIfNonJs(String message, [dynamic res]) {
-  if (!Squadron.platformType.isJs) {
+  if (!squadron.platformType.isJs) {
     throw unexpectedSuccess(
-        'Unexpected success on ${Squadron.platformType.label}: $message', res);
+        'Unexpected success on ${squadron.platformType.label}: $message', res);
   }
 }
 
 void _unexpectedFailureIfJs(String message, [dynamic ex]) {
-  if (Squadron.platformType.isJs) {
+  if (squadron.platformType.isJs) {
     throw unexpectedFailure(
-        'Unexpected failure on ${Squadron.platformType.label}: $message', ex);
+        'Unexpected failure on ${squadron.platformType.label}: $message', ex);
   }
 }

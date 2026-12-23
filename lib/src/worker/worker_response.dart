@@ -76,7 +76,7 @@ extension type WorkerResponse._(List data) implements WorkerMessage {
       ]);
 
   /// Flag indicating the end of the [Stream]ing operation.
-  bool get endOfStream => data[_$endOfStream];
+  bool get endOfStream => data[_$endOfStream] ?? false;
 
   /// The [WorkerResponse] exception, if any.
   SquadronException? get error => data[_$error];

@@ -21,7 +21,7 @@ import '../../xplat/_forward_stream_controller.dart';
 import '../../xplat/_result_stream.dart';
 import '../../xplat/disconnected_channel.dart';
 import '_typedefs.dart';
-import 'entry_point.dart';
+import 'in_proc_entry_point.dart';
 
 part '_channel_forward.dart';
 part '_channel_impl.dart';
@@ -155,8 +155,8 @@ void terminateChannel(Channel channel, TaskTerminatedException ex) {
     channel._thread?.kill(priority: Isolate.immediate);
     final pendingConnections = channel._activeConnections;
     for (var c in pendingConnections) {
-      c.subscription?.cancel();
       c.safeAddError(ex);
+      c.subscription?.cancel();
       c.close();
     }
   }

@@ -19,15 +19,8 @@ const platformType = SquadronPlatformType.vm;
 
 const channelType = WorkerChannelType.inProc;
 
-final osType = switch (Platform.operatingSystem) {
-  'windows' => SquadronOSType.windows,
-  'linux' => SquadronOSType.linux,
-  'fuchsia' => SquadronOSType.fuchsia,
-  'macos' => SquadronOSType.macos,
-  'android' => SquadronOSType.android,
-  'ios' => SquadronOSType.ios,
-  _ => SquadronOSType.unknown
-};
+final osType =
+    SquadronOSType.tryParse(Platform.operatingSystem) ?? SquadronOSType.unknown;
 
 @internal
 bool isSameInstance(Object a, Object b) => identical(a, b);

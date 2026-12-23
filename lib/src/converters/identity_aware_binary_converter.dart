@@ -2,59 +2,16 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import '../squadron_singleton.dart';
+import '../utils.dart';
 import 'serialization_context.dart';
 
 class IdentityAwareBinaryConverter {
   IdentityAwareBinaryConverter()
-      : _context = SerializationContext(Squadron.identical);
+      : _context = SerializationContext(squadron.identical);
 
   final SerializationContext _context;
 
   void clearContext() => _context.clearContext();
-
-  // ULEB128 encode
-  static void _writeUleb128(BytesBuilder builder, int value) {
-    while (true) {
-      int byte = value & 0x7F;
-      value >>= 7;
-      if (value == 0) {
-        builder.addByte(byte);
-        break;
-      } else {
-        builder.addByte(byte | 0x80);
-      }
-    }
-  }
-
-  // ULEB128 decode
-  static int _readUleb128(Uint8List bytes, _ReaderOffset offset) {
-    int result = 0;
-    int shift = 0;
-    int bytesRead = 0;
-    while (true) {
-      if (offset.value >= bytes.length) {
-        throw FormatException(
-            'Unexpected end of binary data while reading ULEB128');
-      }
-      int byte = bytes[offset.value++];
-      bytesRead++;
-      if (bytesRead > 9) {
-        throw FormatException('ULEB128 integer too large or corrupt stream');
-      }
-      result |= (byte & 0x7F) << shift;
-      if ((byte & 0x80) == 0) {
-        break;
-      }
-      shift += 7;
-    }
-    return result;
-  }
-
-  // ZigZag encoding for signed integers
-  static int _encodeZigZag(int value) =>
-      (value >= 0) ? (value * 2) : (-value * 2) - 1;
-  static int _decodeZigZag(int value) =>
-      ((value & 1) == 0) ? (value ~/ 2) : -((value + 1) ~/ 2);
 
   Uint8List serialize(dynamic value) {
     _context.clearContext();
@@ -140,90 +97,167 @@ class IdentityAwareBinaryConverter {
     final offset = _ReaderOffset(0);
     final decodedCollections = <Object>[];
 
-    dynamic readValue() {
+    late final dynamic Function() readValue;
+    readValue = () {
       if (offset.value >= bytes.length) {
         throw FormatException('Unexpected end of binary data');
       }
       final tag = bytes[offset.value++];
-      switch (tag) {
-        case Tags.$null:
-          return null;
-        case Tags.$true:
-          return true;
-        case Tags.$false:
-          return false;
-        case Tags.$int:
-          return _decodeZigZag(_readUleb128(bytes, offset));
-        case Tags.$double:
-          if (offset.value + 8 > bytes.length) {
-            throw FormatException('Unexpected end of binary data for double');
-          }
-          final bd =
-              ByteData.sublistView(bytes, offset.value, offset.value + 8);
-          offset.value += 8;
-          return bd.getFloat64(0, Endian.little);
-        case Tags.$string:
-          final length = _readUleb128(bytes, offset);
-          if (offset.value + length > bytes.length) {
-            throw FormatException('Unexpected end of binary data for string');
-          }
-          final strBytes = bytes.sublist(offset.value, offset.value + length);
-          offset.value += length;
-          return utf8.decode(strBytes);
-        case Tags.$typedData:
-          final kindCode = bytes[offset.value++];
-          final lengthInBytes = _readUleb128(bytes, offset);
-          if (offset.value + lengthInBytes > bytes.length) {
-            throw FormatException(
-                'Unexpected end of binary data for TypedData');
-          }
-          final rawBytes =
-              bytes.sublist(offset.value, offset.value + lengthInBytes);
-          offset.value += lengthInBytes;
-
-          final typedData = _createTypedData(kindCode, rawBytes);
-          decodedCollections.add(typedData);
-          return typedData;
-        case Tags.$map:
-          final length = _readUleb128(bytes, offset);
-          final map = <dynamic, dynamic>{};
-          decodedCollections.add(map);
-          for (int i = 0; i < length; i++) {
-            final key = readValue();
-            final val = readValue();
-            map[key] = val;
-          }
-          return map;
-        case Tags.$set:
-          final length = _readUleb128(bytes, offset);
-          final set = <dynamic>{};
-          decodedCollections.add(set);
-          for (int i = 0; i < length; i++) {
-            set.add(readValue());
-          }
-          return set;
-        case Tags.$list:
-          final length = _readUleb128(bytes, offset);
-          final list = <dynamic>[];
-          decodedCollections.add(list);
-          for (int i = 0; i < length; i++) {
-            list.add(readValue());
-          }
-          return list;
-        case Tags.$ref:
-          final refIndex = _readUleb128(bytes, offset);
-          if (refIndex >= decodedCollections.length) {
-            throw FormatException(
-                'Invalid collection reference index: $refIndex');
-          }
-          return decodedCollections[refIndex];
-        default:
-          throw FormatException(
-              'Unknown binary type tag: 0x${tag.toRadixString(16)}');
-      }
-    }
+      return switch (tag) {
+        Tags.$null => null,
+        Tags.$true => true,
+        Tags.$false => false,
+        Tags.$int => _decodeZigZag(_readUleb128(bytes, offset)),
+        Tags.$double => _readDouble(bytes, offset),
+        Tags.$string => _readString(bytes, offset),
+        Tags.$typedData => _readTypedData(bytes, offset, decodedCollections),
+        Tags.$map => _readMap(bytes, offset, readValue, decodedCollections),
+        Tags.$set => _readSet(bytes, offset, readValue, decodedCollections),
+        Tags.$list => _readList(bytes, offset, readValue, decodedCollections),
+        Tags.$ref => _readRef(bytes, offset, decodedCollections),
+        _ => throw FormatException('Unknown binary type tag: ${tag.hex}'),
+      };
+    };
 
     return readValue();
+  }
+
+  // ZigZag encoding for signed integers
+  static int _encodeZigZag(int value) =>
+      (value >= 0) ? (value * 2) : (-value * 2) - 1;
+  static int _decodeZigZag(int value) =>
+      ((value & 1) == 0) ? (value ~/ 2) : -((value + 1) ~/ 2);
+
+  // ULEB128 encode
+  static void _writeUleb128(BytesBuilder builder, int value) {
+    while (true) {
+      final byte = value & 0x7F;
+      value >>= 7;
+      if (value == 0) {
+        builder.addByte(byte);
+        break;
+      } else {
+        builder.addByte(byte | 0x80);
+      }
+    }
+  }
+
+  // ULEB128 decode
+  static int _readUleb128(Uint8List bytes, _ReaderOffset offset) {
+    var result = 0, shift = 0, bytesRead = 0;
+    while (true) {
+      if (offset.value >= bytes.length) {
+        throw FormatException(
+            'Unexpected end of binary data while reading ULEB128');
+      }
+      final byte = bytes[offset.value++];
+      bytesRead++;
+      if (bytesRead > 9) {
+        throw FormatException('ULEB128 integer too large or corrupt stream');
+      }
+      result |= (byte & 0x7F) << shift;
+      if ((byte & 0x80) == 0) {
+        break;
+      }
+      shift += 7;
+    }
+    return result;
+  }
+
+  static dynamic _readRef(
+    Uint8List bytes,
+    _ReaderOffset offset,
+    List<Object> decodedCollections,
+  ) {
+    final refIndex = _readUleb128(bytes, offset);
+    if (refIndex >= decodedCollections.length) {
+      throw FormatException('Invalid collection reference index: $refIndex');
+    }
+    return decodedCollections[refIndex];
+  }
+
+  static List _readList(
+    Uint8List bytes,
+    _ReaderOffset offset,
+    dynamic Function() readValue,
+    List<Object> decodedCollections,
+  ) {
+    final length = _readUleb128(bytes, offset);
+    final list = <dynamic>[];
+    decodedCollections.add(list);
+    for (int i = 0; i < length; i++) {
+      list.add(readValue());
+    }
+    return list;
+  }
+
+  static Set _readSet(
+    Uint8List bytes,
+    _ReaderOffset offset,
+    dynamic Function() readValue,
+    List<Object> decodedCollections,
+  ) {
+    final length = _readUleb128(bytes, offset);
+    final set = <dynamic>{};
+    decodedCollections.add(set);
+    for (int i = 0; i < length; i++) {
+      set.add(readValue());
+    }
+    return set;
+  }
+
+  static Map _readMap(
+    Uint8List bytes,
+    _ReaderOffset offset,
+    dynamic Function() readValue,
+    List<Object> decodedCollections,
+  ) {
+    final length = _readUleb128(bytes, offset);
+    final map = <dynamic, dynamic>{};
+    decodedCollections.add(map);
+    for (int i = 0; i < length; i++) {
+      final key = readValue();
+      final val = readValue();
+      map[key] = val;
+    }
+    return map;
+  }
+
+  static TypedData _readTypedData(
+    Uint8List bytes,
+    _ReaderOffset offset,
+    List<Object> decodedCollections,
+  ) {
+    final kindCode = bytes[offset.value++];
+    final lengthInBytes = _readUleb128(bytes, offset);
+    if (offset.value + lengthInBytes > bytes.length) {
+      throw FormatException('Unexpected end of binary data for TypedData');
+    }
+    final rawBytes = bytes.sublist(offset.value, offset.value + lengthInBytes);
+    offset.value += lengthInBytes;
+
+    final typedData = _createTypedData(kindCode, rawBytes);
+    decodedCollections.add(typedData);
+    return typedData;
+  }
+
+  static String _readString(Uint8List bytes, _ReaderOffset offset) {
+    final length = _readUleb128(bytes, offset);
+    if (offset.value + length > bytes.length) {
+      throw FormatException('Unexpected end of binary data for string');
+    }
+    final strBytes = bytes.sublist(offset.value, offset.value + length);
+    offset.value += length;
+    return utf8.decode(strBytes);
+  }
+
+  static double _readDouble(Uint8List bytes, _ReaderOffset offset) {
+    if (offset.value + 8 > bytes.length) {
+      throw FormatException('Unexpected end of binary data for double');
+    }
+    final bd = ByteData.sublistView(bytes, offset.value, offset.value + 8);
+    offset.value += 8;
+    return bd.getFloat64(0, Endian.little);
   }
 }
 
@@ -264,65 +298,36 @@ enum TypedDataKind {
   final int code;
 }
 
-TypedDataKind _getTypedDataKind(TypedData val) {
-  switch (val) {
-    case Int8List():
-      return TypedDataKind.int8;
-    case Uint8ClampedList():
-      return TypedDataKind.uint8Clamped;
-    case Uint8List():
-      return TypedDataKind.uint8;
-    case Int16List():
-      return TypedDataKind.int16;
-    case Uint16List():
-      return TypedDataKind.uint16;
-    case Int32List():
-      return TypedDataKind.int32;
-    case Uint32List():
-      return TypedDataKind.uint32;
-    case Int64List():
-      return TypedDataKind.int64;
-    case Uint64List():
-      return TypedDataKind.uint64;
-    case Float32List():
-      return TypedDataKind.float32;
-    case Float64List():
-      return TypedDataKind.float64;
-    case ByteData():
-      return TypedDataKind.byteData;
-    default:
-      throw UnsupportedError('Unsupported typed data: ${val.runtimeType}');
-  }
-}
+TypedDataKind _getTypedDataKind(TypedData val) => switch (val) {
+      Int8List() => TypedDataKind.int8,
+      Uint8ClampedList() => TypedDataKind.uint8Clamped,
+      Uint8List() => TypedDataKind.uint8,
+      Int16List() => TypedDataKind.int16,
+      Uint16List() => TypedDataKind.uint16,
+      Int32List() => TypedDataKind.int32,
+      Uint32List() => TypedDataKind.uint32,
+      Int64List() => TypedDataKind.int64,
+      Uint64List() => TypedDataKind.uint64,
+      Float32List() => TypedDataKind.float32,
+      Float64List() => TypedDataKind.float64,
+      ByteData() => TypedDataKind.byteData,
+      _ => throw UnsupportedError('Unsupported TypedData: ${val.runtimeType}'),
+    };
 
-TypedData _createTypedData(int kindCode, Uint8List rawBytes) {
-  switch (kindCode) {
-    case 0x01:
-      return rawBytes;
-    case 0x02:
-      return Int8List.sublistView(rawBytes);
-    case 0x03:
-      return Uint8ClampedList.sublistView(rawBytes);
-    case 0x04:
-      return Int16List.sublistView(rawBytes);
-    case 0x05:
-      return Uint16List.sublistView(rawBytes);
-    case 0x06:
-      return Int32List.sublistView(rawBytes);
-    case 0x07:
-      return Uint32List.sublistView(rawBytes);
-    case 0x08:
-      return Int64List.sublistView(rawBytes);
-    case 0x09:
-      return Uint64List.sublistView(rawBytes);
-    case 0x0A:
-      return Float32List.sublistView(rawBytes);
-    case 0x0B:
-      return Float64List.sublistView(rawBytes);
-    case 0x0C:
-      return ByteData.sublistView(rawBytes);
-    default:
-      throw FormatException(
-          'Unknown TypedData kind code: 0x${kindCode.toRadixString(16)}');
-  }
-}
+TypedData _createTypedData(int kindCode, Uint8List rawBytes) =>
+    switch (kindCode) {
+      0x01 => rawBytes,
+      0x02 => Int8List.sublistView(rawBytes),
+      0x03 => Uint8ClampedList.sublistView(rawBytes),
+      0x04 => Int16List.sublistView(rawBytes),
+      0x05 => Uint16List.sublistView(rawBytes),
+      0x06 => Int32List.sublistView(rawBytes),
+      0x07 => Uint32List.sublistView(rawBytes),
+      0x08 => Int64List.sublistView(rawBytes),
+      0x09 => Uint64List.sublistView(rawBytes),
+      0x0A => Float32List.sublistView(rawBytes),
+      0x0B => Float64List.sublistView(rawBytes),
+      0x0C => ByteData.sublistView(rawBytes),
+      _ =>
+        throw UnsupportedError('Unsupported TypedData kind: ${kindCode.hex}'),
+    };

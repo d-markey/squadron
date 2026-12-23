@@ -11,7 +11,7 @@ import 'package:web/web.dart' as web;
 
 import 'test_entry_points.dart';
 
-final platform = Squadron.platformType;
+final platform = squadron.platformType;
 String platformName = web.window.navigator.userAgent;
 
 final hasImageCodecs = globalContext

@@ -26,8 +26,8 @@ import '_event_buffer.dart';
 import '_patch.dart';
 import '_typedefs.dart';
 import '_uri_checker.dart';
-import 'entry_point.dart';
-import 'web_entry_point_uri.dart';
+import 'web_entry_point.dart';
+import '_web_entry_point_uri.dart';
 
 part '_channel_forward.dart';
 part '_channel_impl.dart';
@@ -62,7 +62,7 @@ Future<Channel> openChannel(
   final com = web.MessageChannel();
   final webEntryPoint = WebEntryPointUri.from(
     entryPoint,
-    addRandomHash: Squadron.disableBrowserCache,
+    addRandomHash: squadron.disableBrowserCache,
   );
   late web.Worker worker;
 

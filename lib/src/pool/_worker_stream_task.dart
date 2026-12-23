@@ -2,6 +2,7 @@ import 'dart:async';
 
 import '../_impl/xplat/_forward_stream_controller.dart';
 import '../exceptions/squadron_exception.dart';
+import '../exceptions/task_exception.dart';
 import '../stats/perf_counter.dart';
 import '../worker/worker.dart';
 import '_worker_task.dart';
@@ -50,8 +51,8 @@ final class WorkerStreamTask<T, W extends Worker> extends WorkerTask<T, W>
   }
 
   @override
-  void cancel([String? message]) {
-    super.cancel(message);
+  void cancel([TaskException? ex]) {
+    super.cancel(ex);
     if (!_worker.isCompleted) {
       // task canceled before it got scheduled
       _worker.complete(null);

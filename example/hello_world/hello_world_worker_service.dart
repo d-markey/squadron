@@ -11,11 +11,15 @@ import 'hello_world.dart';
 class HelloWorldWorkerService extends HelloWorld implements WorkerService {
   /// Command ID for [sayHello], used in the [operations] map.
   static const $sayHello = 1;
+  static const $sayHelloAll = 2;
 
   /// Map of commands.
   @override
   late final operations = OperationsMap({
     $sayHello: (WorkerRequest r) =>
         sayHello(r.args[0], delayInSec: r.args[1], echo: r.args[2]),
+    $sayHelloAll: (WorkerRequest r) => sayHelloAll(_toListOfStrings(r.args[0])),
   });
+
+  static final _toListOfStrings = squadron.converter.list<String>();
 }

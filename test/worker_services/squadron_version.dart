@@ -10,13 +10,13 @@ mixin SquadronVersion {
 mixin WorkerVersion on Worker implements SquadronVersion {
   @override
   Future<String> getVersion() => send(SquadronVersion.versionCommand)
-      .then(Squadron.converter.value<String>());
+      .then(squadron.converter.value<String>());
 }
 
 mixin LocalWorkerVersion on WorkerClient implements SquadronVersion {
   @override
   Future<String> getVersion() => send(SquadronVersion.versionCommand)
-      .then(Squadron.converter.value<String>());
+      .then(squadron.converter.value<String>());
 }
 
 mixin PoolVersion<W extends WorkerVersion> on WorkerPool<W>

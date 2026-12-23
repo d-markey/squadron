@@ -19,7 +19,7 @@ Future<void> bootstrap({required SquadronPlatformType workerPlatform}) async {
   window.setProperty('dartPrint'.toJS, htmlLogger.log.toJS);
 
   Log.writeln(
-      'Test Runner: ${Squadron.platformType.label} platform using Squadron $version',
+      'Test Runner: ${squadron.platformType.label} platform using Squadron $version',
       [Log.bold]);
 
   TestContext? $context;

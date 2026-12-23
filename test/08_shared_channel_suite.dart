@@ -17,11 +17,11 @@ void execute(TestContext tc) {
   tc.launch(() {
     tc.group('- SHARED CHANNEL', () {
       setUp(() {
-        Squadron.disableBrowserCache = true;
+        squadron.disableBrowserCache = true;
       });
 
       tearDown(() {
-        Squadron.disableBrowserCache = false;
+        squadron.disableBrowserCache = false;
       });
 
       tc.test(

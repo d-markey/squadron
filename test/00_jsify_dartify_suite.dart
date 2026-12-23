@@ -206,7 +206,7 @@ void execute(TestContext tc) {
       tc.group('- DARTIFY', () {
         tc.test('- int', () {
           final x = $dartify(1.toJS);
-          expect(x, Squadron.platformType.isWasm ? isA<double>() : isA<int>());
+          expect(x, squadron.platformType.isWasm ? isA<double>() : isA<int>());
           expect(x, 1);
         });
 
@@ -395,7 +395,7 @@ void execute(TestContext tc) {
           final u32 = buffer.asUint32List().toJS;
           $transferify([u8, u32].toJS, t);
 
-          if (Squadron.platformType.isWasm) {
+          if (squadron.platformType.isWasm) {
             // seems like the underlying buffer is different in Wasm
             expect(t.$length, 2);
             expect(t.$at(0).isA<JSArrayBuffer>(), isTrue);

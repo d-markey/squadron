@@ -12,6 +12,7 @@ import 'src/test_context.dart';
 import 'src/utils.dart';
 import 'test_concurrency.dart';
 import 'test_delay.dart';
+import 'test_exception.dart';
 import 'test_extensions.dart';
 import 'worker_services/test_service_worker.dart';
 
@@ -96,12 +97,12 @@ void execute(TestContext tc) {
                   final task2 = p.delayedTask(3);
 
                   // cancel task2
-                  p.cancel(task2, 'Immediate cancelation');
+                  p.cancel(task2, immediateCancelation);
                   try {
                     final value2 = await task2.value;
                     throw unexpectedSuccess('delayedTask()', value2);
                   } on CanceledException catch (ex) {
-                    expect(ex, reports('Immediate cancelation'));
+                    expect(ex, reports(immediateCancelation.message));
                   }
 
                   // task1 completes
@@ -115,12 +116,12 @@ void execute(TestContext tc) {
                   final task2 = p.delayedTask(3);
 
                   // cancel task2
-                  task2.cancel('Immediate cancelation');
+                  task2.cancel(immediateCancelation);
                   try {
                     final value2 = await task2.value;
                     throw unexpectedSuccess('delayedTask()', value2);
                   } on CanceledException catch (ex) {
-                    expect(ex, reports('Immediate cancelation'));
+                    expect(ex, reports(immediateCancelation.message));
                   }
 
                   // task1 completes
@@ -261,15 +262,15 @@ void execute(TestContext tc) {
                         onError: errors.add, onDone: done.complete);
                   }
 
-                  p.cancelAll('Immediate cancelation');
+                  p.cancelAll(immediateCancelation);
 
                   await Future.wait(futures);
 
                   expect(digits, isEmpty);
                   expect(errors, hasLength(count));
                   expect(errors, everyElement(isA<CanceledException>()));
-                  expect(
-                      errors, everyElement(reports('Immediate cancelation')));
+                  expect(errors,
+                      everyElement(reports(immediateCancelation.message)));
                 }));
 
         tc.test(
@@ -279,14 +280,14 @@ void execute(TestContext tc) {
 
                   final task = p.finiteTask(100);
                   task.stream.listen(digits.add, onError: errors.add);
-                  p.cancel(task, 'Immediate cancelation');
+                  p.cancel(task, immediateCancelation);
 
                   await TestDelay.pause(ticks: 1);
 
                   expect(digits, isEmpty);
                   expect(errors, hasLength(1));
                   expect(errors.first, isA<CanceledException>());
-                  expect(errors.first, reports('Immediate cancelation'));
+                  expect(errors.first, reports(immediateCancelation.message));
                 }));
 
         tc.test(
@@ -296,14 +297,14 @@ void execute(TestContext tc) {
 
                   final task = p.finiteTask(100);
                   task.stream.listen(digits.add, onError: errors.add);
-                  task.cancel('Immediate cancelation');
+                  task.cancel(immediateCancelation);
 
                   await TestDelay.pause(ticks: 1);
 
                   expect(digits, isEmpty);
                   expect(errors, hasLength(1));
                   expect(errors.first, isA<CanceledException>());
-                  expect(errors.first, reports('Immediate cancelation'));
+                  expect(errors.first, reports(immediateCancelation.message));
                 }));
 
         tc.test(

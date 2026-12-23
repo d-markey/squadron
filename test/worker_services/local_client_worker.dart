@@ -61,7 +61,7 @@ class LocalClientServiceImpl
     LocalClientService.checkIdsCommand: (req) => checkIds(),
     LocalClientService.checkExceptionCommand: (req) => checkException(),
     LocalClientService.checkSequenceCommand: (req) =>
-        checkSequence(Squadron.converter.value<int>()(req.args[0])),
+        checkSequence(squadron.converter.value<int>()(req.args[0])),
   });
 }
 
@@ -116,15 +116,15 @@ base class LocalClientWorker extends Worker
 
   @override
   Future<String> checkIds() => send(LocalClientService.checkIdsCommand)
-      .then(Squadron.converter.value<String>());
+      .then(squadron.converter.value<String>());
 
   @override
   Future<bool> checkException() =>
       send(LocalClientService.checkExceptionCommand)
-          .then(Squadron.converter.value<bool>());
+          .then(squadron.converter.value<bool>());
 
   @override
   Stream<Map<String, dynamic>> checkSequence(int count) =>
       stream(LocalClientService.checkSequenceCommand, args: [count])
-          .map(Squadron.converter.nmap<String, Object>());
+          .map(squadron.converter.nmap<String, Object>());
 }

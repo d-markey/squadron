@@ -165,31 +165,31 @@ base class ErrorWorker extends Worker
   @override
   Future<bool> ping([Object? data]) =>
       send(ErrorService.pingCommand, args: [data])
-          .then(Squadron.converter.value<bool>());
+          .then(squadron.converter.value<bool>());
 
   @override
   Future<int> throwException() => send(ErrorService.throwExceptionCommand)
-      .then(Squadron.converter.value<int>());
+      .then(squadron.converter.value<int>());
 
   @override
   Future<int> throwWorkerException() =>
       send(ErrorService.throwWorkerExceptionCommand)
-          .then(Squadron.converter.value<int>());
+          .then(squadron.converter.value<int>());
 
   @override
   Future<int> throwTaskTimeOutException() =>
       send(ErrorService.throwTaskTimeOutExceptionCommand)
-          .then(Squadron.converter.value<int>());
+          .then(squadron.converter.value<int>());
 
   @override
   Future<int> throwCanceledException() =>
       send(ErrorService.throwCanceledExceptionCommand)
-          .then(Squadron.converter.value<int>());
+          .then(squadron.converter.value<int>());
 
   @override
   Future<int> throwTestException() =>
       send(ErrorService.throwTestExceptionCommand)
-          .then(Squadron.converter.value<int>());
+          .then(squadron.converter.value<int>());
 
   @override
   Future<void> missing() => send(ErrorService.missingCommand);

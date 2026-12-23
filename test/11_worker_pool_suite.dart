@@ -28,11 +28,11 @@ void execute(TestContext tc) {
   tc.launch(() {
     tc.group('- SQUADRON WORKER - POOL', () {
       setUp(() {
-        Squadron.disableBrowserCache = true;
+        squadron.disableBrowserCache = true;
       });
 
       tearDown(() {
-        Squadron.disableBrowserCache = false;
+        squadron.disableBrowserCache = false;
       });
 
       tc.test('- Concurrency settings', () {
@@ -446,7 +446,7 @@ void execute(TestContext tc) {
                     p.cpu(ms: duration.inMilliseconds),
                   ];
                   await Future.wait(futures);
-                  unexpectedSuccess('cpu tasks weer not terminated');
+                  unexpectedSuccess('cpu tasks were not terminated');
                 } on TaskTerminatedException {
                   // expected
                 }

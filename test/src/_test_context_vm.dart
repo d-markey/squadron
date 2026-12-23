@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:squadron/squadron.dart';
 
+import '../test_ipc_entry_point.dart';
 import '../workers/vm/cache_worker.dart' as entrypoint_cache;
 import '../workers/vm/error_worker.dart' as entrypoint_error;
 import '../workers/vm/hello_world_worker.dart' as entrypoint_hello_world;
@@ -10,9 +11,9 @@ import '../workers/vm/issues_worker.dart' as entrypoint_issues;
 import '../workers/vm/local_client_worker.dart' as entrypoint_local_client;
 import '../workers/vm/log_worker.dart' as entrypoint_log;
 import '../workers/vm/not_a_worker.dart' as entrypoint_not_a_worker;
-import '../workers/vm/shared_mem_worker.dart' as entrypoint_shared_mem;
 import '../workers/vm/person_worker.dart' as entrypoint_person;
 import '../workers/vm/prime_worker.dart' as entrypoint_prime;
+import '../workers/vm/shared_mem_worker.dart' as entrypoint_shared_mem;
 import '../workers/vm/streaming_worker.dart' as entrypoint_streaming;
 import '../workers/vm/test_worker.dart' as entrypoint_test;
 import 'test_entry_points.dart';
@@ -36,7 +37,8 @@ extension TestEntryPointsExt on TestEntryPoints {
 
     notAWorker = entrypoint_not_a_worker.entryPoint;
     sharedMemory = entrypoint_shared_mem.entryPoint;
-    helloWorld = entrypoint_hello_world.entryPoint;
+    helloWorld =
+        await TestIpcEntryPoint.from(entrypoint_hello_world.entryPoint);
 
     cache = entrypoint_cache.entryPoint;
     installable = entrypoint_installable.entryPoint;

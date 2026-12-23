@@ -94,10 +94,10 @@ workers:
       - compiler: js
       - compiler: wasm
   # example IPC worker
-  - source: example/hello_world/hello_world.dart
+  - source: example/hello_world/hello_world_worker_vm_entrypoint.dart
     targets:
       - compiler: exe
-        output: example/process_worker/hello_world_worker_process_entrypoint.exe
+        output: example/process_worker/hello_world_worker_vm_entrypoint.exe
 
 outputs:
   - test:

@@ -1,13 +1,12 @@
 import 'dart:convert';
 
-import 'package:cancelation_token/cancelation_token.dart';
 import 'package:meta/meta.dart';
 
 import '_builtin_exceptions.dart';
-import 'squadron_error.dart';
 import 'squadron_exception.dart';
+import 'task_exception.dart';
 
-class TaskTerminatedException implements SquadronError, CanceledException {
+class TaskTerminatedException implements TaskException {
   TaskTerminatedException(this.message, [this.stackTrace]);
 
   @override

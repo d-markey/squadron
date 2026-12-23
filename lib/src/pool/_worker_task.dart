@@ -1,6 +1,8 @@
 import 'dart:async';
 
+import '../exceptions/squadron_exception.dart';
 import '../exceptions/task_canceled_exception.dart';
+import '../exceptions/task_exception.dart';
 import '../stats/perf_counter.dart';
 import '../utils.dart';
 import '../worker/worker.dart';
@@ -53,18 +55,18 @@ abstract base class WorkerTask<T, W extends Worker> implements Task<T> {
   @override
   Future<void> get done => _done.future;
 
-  TaskCanceledException? _canceledException;
-  TaskCanceledException? get canceledException => _canceledException;
+  SquadronException? _canceledException;
+  SquadronException? get canceledException => _canceledException;
 
   void throwIfCanceled() {
     if (_canceledException != null) throw _canceledException!;
   }
 
   @override
-  void cancel([String? message]) {
+  void cancel([TaskException? ex]) {
     if (_finished != null || _canceled != null) return;
     _canceled ??= _submitted.elapsedMicroseconds;
-    _canceledException ??= TaskCanceledException(message);
+    _canceledException ??= ex ?? TaskCanceledException('The task was canceled');
     if (_scheduled == null) {
       // task will not be scheduled, make sure it reports as errored
       _fail();

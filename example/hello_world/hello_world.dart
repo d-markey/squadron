@@ -29,4 +29,12 @@ class HelloWorld {
     }
     return 'Hello, $name from process ${current_process.pid.hex} [${current_process.pid}] / thread $threadId!';
   }
+
+  Stream<String> sayHelloAll(List<String> names) async* {
+    final sw = Stopwatch()..start();
+    for (var name in names) {
+      await Future.delayed(Duration(milliseconds: 500));
+      yield '[${sw.elapsed}] Hello, $name from process ${current_process.pid.hex} [${current_process.pid}] / thread $threadId!';
+    }
+  }
 }

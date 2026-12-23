@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:cancelation_token/cancelation_token.dart';
 
+import '../exceptions/task_exception.dart';
 import '../worker/worker.dart';
 import 'stream_task.dart';
 import 'value_task.dart';
@@ -35,5 +36,5 @@ abstract interface class Task<T> {
   /// next value and the task's [StreamTask.stream] will be closed. It should be noted that cancelation of
   /// running tasks will not be notified to platform workers. To give running tasks a chance to get notified
   /// of cancelation, a [CancelationToken] should be passed on to tasks at the time they are created.
-  void cancel([String? message]);
+  void cancel([TaskException? ex]);
 }

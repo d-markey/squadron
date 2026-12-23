@@ -81,9 +81,9 @@ base class InstallableWorker extends Worker
 
   @override
   Future<bool> isInstalled() => send(InstallableService.cmdIsInstalled)
-      .then(Squadron.converter.value<bool>());
+      .then(squadron.converter.value<bool>());
 
   @override
   Future<bool> isUninstalled() => send(InstallableService.cmdIsUninstalled)
-      .then(Squadron.converter.value<bool>());
+      .then(squadron.converter.value<bool>());
 }

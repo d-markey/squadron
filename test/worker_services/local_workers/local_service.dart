@@ -31,6 +31,6 @@ class LocalServiceImpl extends LocalService with SquadronVersion {
     LocalService.getIdCommand: (req) => getId(),
     LocalService.throwExceptionCommand: (req) => throwException(),
     LocalService.sequenceCommand: (req) =>
-        sequence(Squadron.converter.value<int>()(req.args[0])),
+        sequence(squadron.converter.value<int>()(req.args[0])),
   });
 }

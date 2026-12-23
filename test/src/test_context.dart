@@ -38,8 +38,8 @@ class TestContext {
   }) async {
     var init = [TestContext.init(RunMode.launch, '~')];
     if (mixedContext) {
-      final mixedTarget = _mixedTargets[Squadron.platformType];
-      if (mixedTarget != null && mixedTarget != Squadron.platformType) {
+      final mixedTarget = _mixedTargets[squadron.platformType];
+      if (mixedTarget != null && mixedTarget != squadron.platformType) {
         init.add(TestContext.init(RunMode.launch, '~', mixedTarget));
       }
     }
@@ -117,7 +117,8 @@ class TestContext {
   bool _skipTest(bool skip, TestResult result) =>
       skip || (onlyTests.isNotEmpty && !onlyTests.any(result.isMatch));
 
-  void test(String description, dynamic Function() body, {bool skip = false}) {
+  void test(String description, dynamic Function() body,
+      {bool skip = false, env.Timeout? timeout}) {
     final result = _enterTest(description);
     testResults.add(result);
     if (runMode == RunMode.discover) {
@@ -132,19 +133,28 @@ class TestContext {
           result.cancel();
           Error.throwWithStackTrace(TestCancelledException(), StackTrace.empty);
         } else {
-          final timeout = TestTimeout(Duration(seconds: 25));
-          await Future.any([
-            Future.value(body()),
-            timeout.completion,
-          ]).catchError((ex, st) {
-            result.fail(ex, st);
-            Error.throwWithStackTrace(ex, st);
-          }).whenComplete(() {
-            timeout.cancel();
-            result.pass();
-          });
+          if (timeout != null) {
+            await body().catchError((ex, st) {
+              result.fail(ex, st);
+              Error.throwWithStackTrace(ex, st);
+            }).whenComplete(() {
+              result.pass();
+            });
+          } else {
+            final tmout = TestTimeout(Duration(seconds: 26));
+            await Future.any([
+              Future.value(body()),
+              tmout.completion,
+            ]).catchError((ex, st) {
+              result.fail(ex, st);
+              Error.throwWithStackTrace(ex, st);
+            }).whenComplete(() {
+              tmout.cancel();
+              result.pass();
+            });
+          }
         }
-      });
+      }, timeout: timeout);
     }
     _leave(result);
   }

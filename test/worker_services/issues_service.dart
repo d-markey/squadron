@@ -37,7 +37,7 @@ class IssuesService with SquadronVersion implements WorkerService {
   late final operations = OperationsMap({
     SquadronVersion.versionCommand: (r) => getVersion(),
     cmdIssue_8: (r) => issue_8(
-          Squadron.converter.list<int>()(r.args[0]),
+          squadron.converter.list<int>()(r.args[0]),
         ),
     cmdIssue_23: (r) {
       final converter = ContextAwareConverter();

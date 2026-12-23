@@ -116,7 +116,7 @@ class TestService with SquadronVersion implements WorkerService {
           {required bool marshalIn, required bool marshalOut}) =>
       a + b;
 
-  FutureOr<SquadronPlatformType> getPlatformType() => Squadron.platformType;
+  FutureOr<SquadronPlatformType> getPlatformType() => squadron.platformType;
 
   Future<Map<BigInt, String>> map(Map<String, BigInt> input) async =>
       input.map((k, v) => MapEntry(v, k));
@@ -184,8 +184,8 @@ class TestService with SquadronVersion implements WorkerService {
           : toFraction(res);
     },
     platformTypeCommand: (r) => getPlatformType().toString(),
-    mapCommand: (r) => map(Squadron.converter.map<String, BigInt>()(r.args[0])),
-    setCommand: (r) => set(Squadron.converter.set<BigInt>()(r.args[0])),
+    mapCommand: (r) => map(squadron.converter.map<String, BigInt>()(r.args[0])),
+    setCommand: (r) => set(squadron.converter.set<BigInt>()(r.args[0])),
     checkBufferCommand: (r) => checkBuffers(r.args[0], r.args[1]),
     checkFractionCommand: (r) {
       final marshaler = MarshalingContext();

@@ -11,7 +11,7 @@ void main(List<String> args) async {
   print(
       'Program running in process ${current_process.pid.hex} / main thread $threadId');
 
-  final entrypoint = args.contains('ipc') ? ipcEntryPoint : vmEntryPoint;
+  final entrypoint = args.contains('ipc') ? ipcEntryPoint : inProcEntryPoint;
 
   void $printWorkerProcessId(PlatformThread workerThread) {
     if (workerThread is IpcPlatformThread) {
@@ -35,15 +35,23 @@ void main(List<String> args) async {
     return;
   }
 
+  final names = const ['Mia', 'Bob', 'Eva', 'Ada', 'Max', 'Joy', 'Ray', 'Ben'];
+
   try {
     final tasks = <Future<void>>[];
-    for (var name in ['Mia', 'Bob', 'Eva', 'Ada', 'Max', 'Joy', 'Ray', 'Ben']) {
+    for (var name in names) {
       tasks.add(worker
           .sayHello(name, delayInSec: 2)
           .then((m) => print('    --> $m')));
     }
 
+    print('PARALLEL CALLS');
     await Future.wait(tasks);
+
+    print('STREAMING CALL');
+    await for (var greet in worker.sayHelloAll(names)) {
+      print('    --> $greet');
+    }
 
     final stats = worker.stats.toList();
     print('${tasks.length} tasks handled by ${stats.length} workers.');

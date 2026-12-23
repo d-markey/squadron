@@ -7,7 +7,7 @@ abstract class TestDelay {
       : Duration(microseconds: 12875)*/
       ;
 
-  static final resolution = (Squadron.osType == SquadronOSType.windows)
+  static final resolution = (squadron.osType == SquadronOSType.windows)
       ? Duration(microseconds: 15625)
       : Duration(microseconds: 10000);
 

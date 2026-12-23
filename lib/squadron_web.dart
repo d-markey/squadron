@@ -1,1 +1,1 @@
-export 'src/_impl/web/web_entry_point_uri.dart';
+export 'src/_impl/web/_web_entry_point_uri.dart';

@@ -8,6 +8,7 @@ import '../concurrency_settings.dart';
 import '../exceptions/exception_manager.dart';
 import '../exceptions/squadron_error.dart';
 import '../exceptions/squadron_exception.dart';
+import '../exceptions/task_exception.dart';
 import '../exceptions/task_terminated_exception.dart';
 import '../exceptions/worker_exception.dart';
 import '../iworker.dart';
@@ -16,6 +17,7 @@ import '../stats/worker_stat.dart';
 import '../tokens/_squadron_cancelation_token_manager.dart';
 import '../tokens/cancelation_token_manager.dart';
 import '../typedefs.dart';
+import '../utils.dart';
 import '../worker/worker.dart';
 import '../worker_service.dart';
 import '_pool_worker.dart';
@@ -107,6 +109,8 @@ abstract class WorkerPool<W extends Worker>
   int _startingWorkers = 0;
 
   int _getProvisionNeeds(int workload) {
+    if (_stopped) return 0;
+
     final minWorkers = concurrencySettings.minWorkers;
     if (workload < minWorkers) {
       // at least minWorkers
@@ -122,31 +126,42 @@ abstract class WorkerPool<W extends Worker>
   }
 
   Future<void> _provisionWorkers(int workload) {
+    if (_stopped) return noopFuture;
+
     final tasks = <Future>[], errors = [];
     final maxParallel = concurrencySettings.maxParallel;
-    for (var i = 0; i < workload; i++) {
-      try {
-        final worker = _workerFactory(
-          exceptionManager,
-          _cancelationTokenManager,
-        );
-        worker.channelLogger = channelLogger;
 
-        final poolWorker = PoolWorker(worker, maxParallel);
+    for (var i = 0; i < workload; i++) {
+      PoolWorker<W> poolWorker;
+      try {
         _startingWorkers++;
-        tasks.add(poolWorker.worker.start().whenComplete(() {
-          _startingWorkers--;
-        }).then((_) {
+        poolWorker = PoolWorker(
+          _workerFactory(exceptionManager, _cancelationTokenManager),
+          maxParallel,
+        );
+        poolWorker.worker.channelLogger = channelLogger;
+      } catch (ex, st) {
+        tasks.add(noopFuture);
+        errors.add(SquadronException.from(ex, st));
+        _startingWorkers--;
+        continue;
+      }
+
+      tasks.add(poolWorker.worker.start().then((_) {
+        if (_stopped) {
+          // start succeeded, but the pool was stopped: dismiss worker
+          poolWorker.worker.terminate();
+        } else {
           // start succeeded: register worker
           _addWorkerAndNotify(poolWorker);
-        }).catchError((ex, st) {
-          // start failed, ensure the worker is stopped
-          poolWorker.worker.terminate();
-          errors.add(SquadronException.from(ex, st));
-        }));
-      } catch (ex, st) {
+        }
+      }, onError: (ex, st) {
+        // start failed, ensure the worker is stopped
+        poolWorker.worker.terminate();
         errors.add(SquadronException.from(ex, st));
-      }
+      }).whenComplete(() {
+        _startingWorkers--;
+      }));
     }
 
     return Future.wait(tasks).whenComplete(() {
@@ -156,13 +171,11 @@ abstract class WorkerPool<W extends Worker>
       if (errors.isNotEmpty) {
         if (errors.length < tasks.length) {
           // some tasks failed: warn
-          channelLogger?.e(() => 'Error while provisionning workers: $errors');
+          channelLogger?.e(() => 'Error while provisioning workers: $errors');
         } else {
           // all tasks failed: throw
-          throw errors.firstWhere((e) => e is SquadronError,
-                  orElse: () => null) ??
-              errors.firstWhere((e) => e is WorkerException,
-                  orElse: () => null) ??
+          throw errors.whereType<SquadronError>().firstOrNull ??
+              errors.whereType<WorkerException>().firstOrNull ??
               errors.first;
         }
       }
@@ -170,12 +183,12 @@ abstract class WorkerPool<W extends Worker>
   }
 
   /// Ensure at least [ConcurrencySettings.minWorkers] workers are started
-  /// (defaulting to 1 if [ConcurrencySettings.minWorkers] is zero).
+  /// (no workers will be started if [ConcurrencySettings.minWorkers] is zero).
   @override
   Future<void> start() {
     _stopped = false;
-    final needs = _getProvisionNeeds(_queue.isEmpty ? 0 : _queue.length);
-    return (needs > 0) ? _provisionWorkers(needs) : Future.value();
+    final needs = _getProvisionNeeds(_queue.length);
+    return (needs > 0) ? _provisionWorkers(needs) : noopFuture;
   }
 
   void _notify(WorkerStat stats, {required bool removed}) {
@@ -217,16 +230,16 @@ abstract class WorkerPool<W extends Worker>
   /// Returns the number of workers that have been stopped.
   @override
   int stop([bool Function(W worker)? predicate]) {
-    List<PoolWorker<W>> targets;
-    bool force = (predicate == null);
+    final targets = <PoolWorker<W>>[];
+    final force = (predicate == null);
     _workers.sort(PoolWorker.compareCapacity);
     if (force) {
       // kill workers while keeping enough workers alive to process pending tasks
-      targets = _workers.reversed.skip(_queue.length).toList();
+      targets.addAll(_workers.reversed.skip(_queue.length));
       _stopped = true;
     } else {
       // kill workers that are idle and satisfy the predicate
-      targets = _workers.where((w) => w.isIdle && predicate(w.worker)).toList();
+      targets.addAll(_workers.where((w) => w.isIdle && predicate(w.worker)));
     }
     var stopped = 0;
     for (var poolWorker in targets) {
@@ -237,7 +250,9 @@ abstract class WorkerPool<W extends Worker>
 
   @override
   void terminate([TaskTerminatedException? ex]) {
+    ex ??= TaskTerminatedException('Pool has been terminated');
     _stopped = true;
+    cancelAll(ex);
     for (var i = _workers.length - 1; i >= 0; i--) {
       final w = _workers[i];
       w.worker.terminate(ex);
@@ -289,9 +304,7 @@ abstract class WorkerPool<W extends Worker>
   Timer _timer = const _InactiveTimer();
 
   void _schedule() {
-    if (!_timer.isActive) {
-      _timer = Timer(Duration.zero, __schedule);
-    }
+    if (!_timer.isActive) _timer = Timer(Duration.zero, __schedule);
   }
 
   /// Schedule tasks.
@@ -318,12 +331,14 @@ abstract class WorkerPool<W extends Worker>
     final needs = _getProvisionNeeds(_queue.length);
     if (needs > 0) {
       _provisionWorkers(needs).then(
-        (_) => _dispatchTasks(),
+        _dispatchTasks,
         onError: (ex) {
-          channelLogger?.e(() => 'Provisionning workers failed with error $ex');
+          channelLogger?.e(() => 'Provisioning workers failed with error $ex');
           if (_workers.isEmpty) {
             while (_queue.isNotEmpty) {
-              _queue.removeFirst().cancel('Provisionning workers failed');
+              _queue.removeFirst().cancel(
+                    TaskTerminatedException('Provisioning workers failed'),
+                  );
             }
           } else {
             _schedule();
@@ -333,7 +348,7 @@ abstract class WorkerPool<W extends Worker>
     }
   }
 
-  void _dispatchTasks() {
+  void _dispatchTasks([dynamic _]) {
     _workers.sort(PoolWorker.compareCapacity);
     for (var idx = _workers.length - 1; idx >= 0; idx--) {
       final w = _workers[idx];
@@ -356,20 +371,20 @@ abstract class WorkerPool<W extends Worker>
 
   /// Task cancelation. If a specific [task] is provided, only this task will be canceled.
   /// Otherwise, all tasks registered with the [WorkerPool] are canceled.
-  void cancel(Task task, [String? message]) {
+  void cancel(Task task, [TaskException? ex]) {
     _executing.remove(task);
     _queue.removeWhere((t) => t == task);
-    task.cancel(message);
+    task.cancel(ex);
   }
 
   /// Task cancelation. If a specific [task] is provided, only this task will be canceled.
   /// Otherwise, all tasks registered with the [WorkerPool] are canceled.
-  void cancelAll([String? message]) {
+  void cancelAll([TaskException? ex]) {
     final toBeCanceled = _executing.followedBy(_queue).toList();
     _executing.clear();
     _queue.clear();
     for (var task in toBeCanceled) {
-      task.cancel(message);
+      task.cancel(ex);
     }
   }
 

@@ -13,8 +13,8 @@ typedef ProcessStart = Future<Process> Function(
 });
 
 class IpcEntryPoint extends worker.EntryPoint {
-  const IpcEntryPoint(this.process, {this.startProcess});
+  const IpcEntryPoint(this.program, {this.startProcess});
 
-  final String process;
+  final String program;
   final ProcessStart? startProcess;
 }

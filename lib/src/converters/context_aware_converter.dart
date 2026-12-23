@@ -7,11 +7,11 @@ import 'serialization_context.dart';
 
 class ContextAwareConverter extends Converter {
   ContextAwareConverter([Converter? converter])
-      : _converter = converter ?? Squadron.converter;
+      : _converter = converter ?? squadron.converter;
 
   final Converter _converter;
   // use Squadron.identical to handle JS objects
-  final _arguments = SerializationContext(Squadron.identical);
+  final _arguments = SerializationContext(squadron.identical);
 
   void clearContext() {
     _arguments.clearContext();

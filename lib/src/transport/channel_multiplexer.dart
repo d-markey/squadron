@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import '../converters/identity_aware_binary_converter.dart';
+import '../utils.dart';
 import 'stream_transport.dart';
 
 enum MessageType {
@@ -13,10 +14,10 @@ enum MessageType {
   const MessageType(this.value);
   final int value;
 
-  static MessageType fromValue(int val) =>
-      values.firstWhere((t) => t.value == val,
-          orElse: () => throw FormatException(
-              'Unknown message type: 0x${val.toRadixString(16)}'));
+  static MessageType fromValue(int val) => values.firstWhere(
+        (t) => t.value == val,
+        orElse: () => throw FormatException('Unknown message type: ${val.hex}'),
+      );
 }
 
 enum ControlSignal {
@@ -28,10 +29,11 @@ enum ControlSignal {
   const ControlSignal(this.value);
   final int value;
 
-  static ControlSignal fromValue(int val) =>
-      values.firstWhere((t) => t.value == val,
-          orElse: () => throw FormatException(
-              'Unknown control signal: 0x${val.toRadixString(16)}'));
+  static ControlSignal fromValue(int val) => values.firstWhere(
+        (t) => t.value == val,
+        orElse: () =>
+            throw FormatException('Unknown control signal: ${val.hex}'),
+      );
 }
 
 class MultiplexedMessage {
@@ -69,14 +71,12 @@ class ChannelMultiplexer {
   void _handleIncomingMessage(Uint8List frame) {
     try {
       if (frame.isEmpty) return;
-      int offset = 0;
+      var offset = 0;
 
       // Read ChannelID (ULEB128)
-      int channelId = 0;
-      int shift = 0;
-      int bytesRead = 0;
+      var channelId = 0, shift = 0, bytesRead = 0;
       while (offset < frame.length) {
-        int byte = frame[offset++];
+        final byte = frame[offset++];
         bytesRead++;
         if (bytesRead > 9) {
           throw FormatException('ULEB128 integer too large or corrupt stream');
@@ -109,7 +109,7 @@ class ChannelMultiplexer {
         dataBytes = Uint8List.sublistView(frame, offset);
       }
 
-      dynamic payload;
+      Object? payload;
       if (dataBytes.isNotEmpty) {
         payload = _converter.deserialize(dataBytes);
       }
@@ -155,7 +155,7 @@ class ChannelMultiplexer {
 
   static void _writeUleb128(BytesBuilder builder, int value) {
     while (true) {
-      int byte = value & 0x7F;
+      final byte = value & 0x7F;
       value >>= 7;
       if (value == 0) {
         builder.addByte(byte);

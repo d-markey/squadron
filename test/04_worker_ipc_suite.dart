@@ -5,7 +5,6 @@ library;
 
 import 'dart:async';
 
-import 'package:coverage/coverage.dart';
 import 'package:test/test.dart';
 
 import 'src/test_context.dart';
@@ -19,74 +18,57 @@ const testScript = '04_worker_ipc_suite.dart';
 void execute(TestContext tc) {
   tc.launch(() {
     tc.group('- WORKER IPC (PROCESS)', () {
-      Resolver? resolver;
-      final coverableLineCache = <String, Set<int>>{};
+      final testEntryPoint = tc.entryPoints.helloWorld as TestIpcEntryPoint;
+      HelloWorldWorker? service;
 
       setUpAll(() async {
-        resolver = await Resolver.create();
+        final worker = HelloWorldWorker(testEntryPoint);
+        await worker.start();
+        expect(worker.isConnected, isTrue);
+        service = worker;
       });
-      tearDownAll(() {
-        resolver = null;
+
+      tearDownAll(() async {
+        final worker = service;
+        if (worker != null) {
+          service = null;
+          try {
+            final lcovFuture = testEntryPoint.collectCoverage();
+            worker.stop();
+            expect(worker.isConnected, isFalse);
+            await lcovFuture;
+          } finally {
+            worker.terminate();
+          }
+        }
       });
 
       tc.test('- HelloWorldWorker with ipcDartEntryPoint', () async {
-        final testEntryPoint =
-            TestIpcEntryPoint.from(tc.entryPoints.helloWorld!);
-
-        final worker = HelloWorldWorker(testEntryPoint);
-        await worker.start();
-
-        expect(worker.isConnected, isTrue);
-
-        final greeting = await worker.sayHello('Squadron');
+        final greeting = await service!.sayHello('Squadron');
         expect(greeting, contains('Hello, Squadron from process'));
 
-        final defaultGreeting = await worker.sayHello(null);
+        final defaultGreeting = await service?.sayHello(null);
         expect(defaultGreeting, contains('Hello, World from process'));
-
-        Map<String, dynamic>? hitmap;
-        final hitmapFuture = testEntryPoint
-            .collectCoverage(coverableLineCache)
-            .then((hm) => hitmap = hm);
-
-        worker.stop();
-        expect(worker.isConnected, isFalse);
-
-        await hitmapFuture;
-        final hm = await HitMap.parseJson(hitmap!['coverage']);
-        print(hm.formatLcov(resolver!));
-        print('failed: ${resolver!.failed}');
-      });
+      }, timeout: Timeout.none);
 
       tc.test('- HelloWorldWorker delay option', () async {
-        final testEntryPoint =
-            TestIpcEntryPoint.from(tc.entryPoints.helloWorld!);
-
-        final worker = HelloWorldWorker(testEntryPoint);
-        await worker.start();
-
         final start = DateTime.now();
         final res =
-            await worker.sayHello('IPC Test', delayInSec: 1, echo: false);
+            await service!.sayHello('IPC Test', delayInSec: 1, echo: false);
         final elapsed = DateTime.now().difference(start);
 
         expect(res, contains('Hello, IPC Test from process'));
         expect(elapsed.inMilliseconds, greaterThanOrEqualTo(900));
+      }, timeout: Timeout.none);
 
-        Map<String, dynamic>? hitmap;
-        final hitmapFuture = testEntryPoint
-            .collectCoverage(coverableLineCache)
-            .then((hm) => hitmap = hm);
+      tc.test('- Streaming HelloWorldWorker with ipcDartEntryPoint', () async {
+        final streamValues = await service!
+            .sayHellos(const ['Alice', 'Bob', 'Charlie', 'Duke'])
+            .take(3)
+            .toList();
 
-        worker.stop();
-        expect(worker.isConnected, isFalse);
-
-        await hitmapFuture;
-        print('hitmap -> $hitmap');
-        final hm = await HitMap.parseJson(hitmap!['coverage']);
-        print('lcov -> ${hm.formatLcov(resolver!)}');
-        print('failed: ${resolver!.failed}');
-      });
+        expect(streamValues, hasLength(3));
+      }, timeout: Timeout.none);
     }, skip: !tc.runnerPlatform.isVm);
   });
 }

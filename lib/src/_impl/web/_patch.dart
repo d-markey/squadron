@@ -143,7 +143,7 @@ JSAny? _getJSValue(Object dart) => switch (dart) {
     };
 
 JSArray $jsify(WorkerMessage message, JSArray? transfer) {
-  final cache = HashMap<Object, JSAny>(equals: Squadron.identical);
+  final cache = HashMap<Object, JSAny>(equals: squadron.identical);
 
   final RegisterFunc $registerTransferable = (transfer == null)
       ? _noRegistration
@@ -277,7 +277,7 @@ Object? $dartify(JSAny? message) {
   if (dart != null) return dart;
 
   // slow path
-  final cache = HashMap<JSAny, Object>(equals: Squadron.identical);
+  final cache = HashMap<JSAny, Object>(equals: squadron.identical);
 
   late final ToDartFunc squadronDartify;
   squadronDartify = (js) {

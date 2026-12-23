@@ -4,32 +4,40 @@ import '_impl/xplat/_platform.dart'
     if (dart.library.js) '_impl/web/_platform.dart'
     if (dart.library.js_interop) '_impl/web/_platform.dart' as impl;
 import 'converters/converter.dart';
+import 'squadron_platform_type.dart';
+import 'worker/worker_channel_type.dart';
 
 String get threadId => impl.threadId;
 int get numberOfProcessors => impl.numberOfProcessors;
 
+final squadron = Squadron.$default;
+
 class Squadron {
   Squadron._();
 
+  static final Squadron $default = Squadron._();
+
+  static Squadron ambient = $default;
+
   /// Gets the current platform information.
-  static const platformType = impl.platformType;
-  static const channelType = impl.channelType;
-  static final osType = impl.osType;
+  SquadronPlatformType get platformType => impl.platformType;
+  WorkerChannelType get channelType => impl.channelType;
+  SquadronOSType get osType => impl.osType;
 
-  static bool disableBrowserCache = false;
+  bool disableBrowserCache = false;
 
-  static final identical = impl.isSameInstance;
-  static const _platformConverter = impl.platformConverter;
-  static Converter _converter = _platformConverter;
+  bool Function(Object, Object) get identical => impl.isSameInstance;
+
+  late Converter _converter = impl.platformConverter;
 
   /// Gets the current converter.
-  static Converter get converter => _converter;
+  Converter get converter => _converter;
 
   /// Sets the current converter. If [value] is `null`, the default converter
   /// will be restored. If the converter was updated, handlers registered with
   /// [onConverterChanged] will be notified of the change.
-  static set converter(Converter? value) {
-    value ??= _platformConverter;
+  set converter(Converter? value) {
+    value ??= impl.platformConverter;
     if (_converter != value) {
       _converter = value;
       for (var handler in _converterChangeHandlers.values) {
@@ -42,19 +50,19 @@ class Squadron {
     }
   }
 
-  static final _converterChangeHandlers = <Object, void Function()>{};
+  final _converterChangeHandlers = <Object, void Function()>{};
 
   /// Registers a callback that will be called whenever `converter` is changed.
   /// Returns an object that can be used to unregister the callback by passing
   /// it to [unregisterConverterChanged].
-  static Object onConverterChanged(void Function() handler) {
+  Object onConverterChanged(void Function() handler) {
     final key = Object();
     _converterChangeHandlers[key] = handler;
     return key;
   }
 
   /// Unregisters a callback that was registered with [onConverterChanged].
-  static void unregisterConverterChanged(Object key) {
+  void unregisterConverterChanged(Object key) {
     _converterChangeHandlers.remove(key);
   }
 }

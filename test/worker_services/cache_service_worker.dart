@@ -23,7 +23,7 @@ base class CacheWorker extends Worker with WorkerVersion implements Cache {
   @override
   Future<bool> containsKey(dynamic key) =>
       send(CacheService.containsCommand, args: [key])
-          .then(Squadron.converter.value<bool>());
+          .then(squadron.converter.value<bool>());
 
   @override
   Future<dynamic> set(dynamic key, dynamic value, {Duration? timeToLive}) {

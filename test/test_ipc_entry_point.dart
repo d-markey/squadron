@@ -4,10 +4,10 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:coverage/coverage.dart' as cov;
 import 'package:path/path.dart' as p;
 import 'package:squadron/squadron.dart';
-import 'package:squadron/src/_impl/native/ipc/entry_point.dart';
-import 'package:coverage/coverage.dart' as cov;
+import 'package:squadron/src/_impl/native/ipc/ipc_entry_point.dart';
 
 String get _projectRoot {
   var dir = Directory.current.absolute;
@@ -22,20 +22,29 @@ String get _projectRoot {
 }
 
 class TestIpcEntryPoint implements IpcEntryPoint {
-  TestIpcEntryPoint(this.dartScript);
+  TestIpcEntryPoint._(this.dartScript, this._resolver);
 
-  factory TestIpcEntryPoint.from(EntryPoint entryPoint) {
+  static Future<TestIpcEntryPoint> from(EntryPoint entryPoint) async {
     if (entryPoint is TestIpcEntryPoint) return entryPoint;
     if (entryPoint is! IpcEntryPoint) throw 'Not an IPC entry point';
-    return TestIpcEntryPoint(
-      p.normalize(p.join(_projectRoot, entryPoint.process)),
+    final resolver =
+        await cov.Resolver.create(packagePath: p.join(_projectRoot, 'lib'));
+    var prog = entryPoint.program;
+    if (prog.startsWith('~/') || prog.startsWith('~\\')) {
+      prog = p.join('test', prog.substring(2));
+    }
+    return TestIpcEntryPoint._(
+      p.normalize(p.join(_projectRoot, prog)),
+      resolver,
     );
   }
 
+  final cov.Resolver _resolver;
+  final _coverableLineCache = <String, Set<int>>{};
   final String dartScript;
 
   @override
-  String get process => dartScript;
+  String get program => dartScript;
 
   @override
   ProcessStart get startProcess => _startProcess;
@@ -65,7 +74,7 @@ class TestIpcEntryPoint implements IpcEntryPoint {
 
     print("COMMAND LINE: $executable $arguments");
 
-    FutureOr<Process> process = Process.start(
+    final processFuture = Process.start(
       executable,
       arguments,
       workingDirectory: workingDirectory,
@@ -88,22 +97,31 @@ class TestIpcEntryPoint implements IpcEntryPoint {
     // Clean up temp file
     await infoFile.delete();
 
-    return _TestProcess(await process);
+    return _TestProcess(await processFuture);
   }
 
-  Future<Map<String, dynamic>> collectCoverage(
-      Map<String, Set<int>> coverableLineCache) async {
+  Future<void> collectCoverage() async {
+    final lcovDir = Directory(p.join(_projectRoot, 'test', 'coverage'));
+    await lcovDir.create(recursive: true);
+
     final data = await cov.collect(
       _vmServiceUri!,
       true, // resume isolates after collection
       true, // wait for isolate to pause at exit
       false, // include stdlib
       null,
-      functionCoverage: true,
+      functionCoverage: false,
       branchCoverage: true,
-      coverableLineCache: coverableLineCache,
+      coverableLineCache: _coverableLineCache,
     );
-    return data;
+
+    final coverage = await cov.HitMap.parseJson(data['coverage'] ?? const {});
+    final lcov = coverage.formatLcov(_resolver);
+
+    final lcovFile = File(p.join(lcovDir.path,
+        'squadron.ipc.${DateTime.now().microsecondsSinceEpoch}.lcov'));
+    await lcovFile.writeAsString(lcov);
+    //print(lcov);
   }
 }
 

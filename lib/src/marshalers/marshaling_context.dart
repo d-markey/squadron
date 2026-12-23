@@ -13,7 +13,7 @@ import '../typedefs.dart';
 class MarshalingContext {
   MarshalingContext({bool contextAware = true})
       : _converter =
-            contextAware ? ContextAwareConverter() : Squadron.converter,
+            contextAware ? ContextAwareConverter() : squadron.converter,
         _objects = contextAware ? SerializationContext(identical) : null;
 
   /// [none] can be used as a context-unaware converter.
@@ -50,7 +50,7 @@ class MarshalingContext {
 
 /// Make MarshalingContext? a converter
 extension ConverterExt on MarshalingContext? {
-  Converter get converter => this?._converter ?? Squadron.converter;
+  Converter get converter => this?._converter ?? squadron.converter;
 
   Cast<T> value<T extends Object>() => converter.value<T>();
 

@@ -26,6 +26,10 @@ base class HelloWorldWorkerPool extends WorkerPool<HelloWorldWorker>
   Future<String> sayHello(String? name,
           {int delayInSec = 0, bool echo = false}) =>
       execute((w) => w.sayHello(name, delayInSec: delayInSec, echo: echo));
+
+  @override
+  Stream<String> sayHellos(List<String> names) =>
+      stream((w) => w.sayHellos(names));
 }
 
 base class HelloWorldWorker extends Worker
@@ -42,4 +46,9 @@ base class HelloWorldWorker extends Worker
           {int delayInSec = 0, bool echo = false}) =>
       send(HelloWorldService.sayHelloCommand, args: [name, delayInSec, echo])
           .then(HelloWorldService.$toString);
+
+  @override
+  Stream<String> sayHellos(List<String> names) =>
+      stream(HelloWorldService.sayHellosCommand, args: [names])
+          .map(HelloWorldService.$toString);
 }

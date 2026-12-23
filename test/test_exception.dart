@@ -1,5 +1,7 @@
 import 'package:squadron/squadron.dart';
 
+final immediateCancelation = TaskCanceledException('Immediate cancelation');
+
 class TestException extends WorkerException {
   TestException(super.message, [super.stackTrace, super.command]);
 

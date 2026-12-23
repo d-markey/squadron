@@ -15,15 +15,10 @@ enum SquadronPlatformType {
 
   static SquadronPlatformType? tryParse(String label) {
     label = label.toLowerCase();
-    if (label == js.label.toLowerCase()) return js;
-    if (label == wasm.label.toLowerCase()) return wasm;
-    if (label == vm.label.toLowerCase()) return vm;
-    if (label == unknown.label.toLowerCase()) return unknown;
-    return null;
+    return values
+        .where((v) => v.name == label || v.label.toLowerCase() == label)
+        .firstOrNull;
   }
-
-  @override
-  String toString() => label;
 }
 
 enum SquadronOSType {
@@ -34,5 +29,10 @@ enum SquadronOSType {
   macos,
   android,
   ios,
-  web
+  web;
+
+  static SquadronOSType? tryParse(String label) {
+    label = label.toLowerCase();
+    return values.where((v) => v.name == label).firstOrNull;
+  }
 }

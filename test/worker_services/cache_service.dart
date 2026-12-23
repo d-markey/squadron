@@ -26,7 +26,7 @@ class CacheClient with SquadronVersion implements Cache {
   @override
   Future<bool> containsKey(dynamic key) =>
       _remote.sendRequest(CacheService.containsCommand, [key]).then(
-          Squadron.converter.value<bool>());
+          squadron.converter.value<bool>());
 
   @override
   Future set(dynamic key, dynamic value, {Duration? timeToLive}) {
@@ -104,7 +104,7 @@ class CacheService with SquadronVersion implements Cache, WorkerService {
         timeToLive: (r.args[2] == null)
             ? null
             : Duration(
-                microseconds: Squadron.converter.value<int>()(r.args[2]))),
+                microseconds: squadron.converter.value<int>()(r.args[2]))),
     statsCommand: (r) => getCacheStats().serialize()
   });
 }

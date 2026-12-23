@@ -11,7 +11,7 @@ abstract class LoggingService implements WorkerService {
   @override
   late final OperationsMap operations = OperationsMap({
     LoggingService.logCommand: (req) =>
-        log(Squadron.converter.value<String>()(req.args[0]), req.args[1]),
+        log(squadron.converter.value<String>()(req.args[0]), req.args[1]),
   });
 }
 

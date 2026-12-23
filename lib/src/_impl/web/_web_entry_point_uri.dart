@@ -6,17 +6,7 @@ import 'package:web/web.dart' as web;
 import '../../exceptions/squadron_error.dart';
 import '_patch.dart';
 import '_platform.dart';
-import 'entry_point.dart';
-
-Uri _mapUri(String url) {
-  if (url.startsWith('~')) {
-    final root = getRootUrl();
-    if (root != null) {
-      url = '$root${url.substring(1)}';
-    }
-  }
-  return Uri.parse(url).normalizePath();
-}
+import 'web_entry_point.dart';
 
 class WebEntryPointUri with Releasable {
   WebEntryPointUri._(this.uri, {required bool revoke}) : _revoke = revoke;
@@ -32,18 +22,26 @@ class WebEntryPointUri with Releasable {
     super.release();
   }
 
-  factory WebEntryPointUri.from(WebEntryPoint workerEntrypoint,
+  factory WebEntryPointUri.from(WebEntryPoint entrypoint,
       {bool addRandomHash = false}) {
-    final uri = _mapUri(workerEntrypoint.url);
+    var url = entrypoint.url;
+    if (url.startsWith('~')) {
+      final root = getRootUrl();
+      if (root != null) {
+        url = '$root${url.substring(1)}';
+      }
+    }
+    final uri = Uri.parse(url).normalizePath();
+    url = uri.toString();
+
     if (uri.isScheme('data') || uri.isScheme('javascript')) {
       // data/JavaScript URI, eg. inline JavaScript
-      return WebEntryPointUri._(uri.toString(), revoke: false);
+      return WebEntryPointUri._(url, revoke: false);
     }
 
     final fileName =
         uri.pathSegments.lastOrNull?.toString().toLowerCase() ?? '';
 
-    var url = uri.toString();
     if (fileName.endsWith('.js')) {
       // a JavaScript worker
       if (addRandomHash) url = _addRandomHash(url);
@@ -70,7 +68,7 @@ class WebEntryPointUri with Releasable {
 const workerUri=new URL("${url.replaceAll('"', '\\"')}",self.location.origin).href;
 let newRt=false;
 try{
-  let d2w_rt; let worker;
+  let d2w_rt;let worker;
   try{
     const wasm=fetch(workerUri);
     const rtUri=workerUri.replaceAll('.unopt','').replaceAll('.wasm','.mjs');
@@ -89,7 +87,6 @@ try{
   }
   try{
     await (newRt?worker.invokeMain():d2w_rt.invoke(worker));
-    //console.log(`Succesfully loaded and invoked \${workerUri}`);
   }catch(exception){
     console.error(`Exception while invoking wasm module \${workerUri}: \${exception}`);
     throw new Error(exception.message??'Unknown error when invoking worker module');

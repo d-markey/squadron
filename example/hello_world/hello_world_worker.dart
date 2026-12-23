@@ -28,4 +28,10 @@ class HelloWorldWorker extends Worker implements HelloWorld {
           {int delayInSec = 0, bool echo = false}) =>
       send(HelloWorldWorkerService.$sayHello, args: [name, delayInSec, echo])
           .then((res) => res.toString());
+
+  /// Forward call to the service running in the worker thread.
+  @override
+  Stream<String> sayHelloAll(List<String> names) =>
+      stream(HelloWorldWorkerService.$sayHelloAll, args: [names])
+          .map((res) => res.toString());
 }

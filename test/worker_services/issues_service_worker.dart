@@ -63,7 +63,7 @@ base class IssuesWorker extends Worker
   @override
   Stream<Map<String, int>> issue_8(List<int> nums) =>
       stream(IssuesService.cmdIssue_8, args: [nums])
-          .map(Squadron.converter.map<String, int>());
+          .map(squadron.converter.map<String, int>());
 
   @override
   Future<ByteBuffer?> issue_23(
@@ -85,5 +85,5 @@ base class IssuesWorker extends Worker
         fontData,
         titleFonts,
         dataFonts,
-      ]).then(Converter.allowNull(Squadron.converter.value<ByteBuffer>()));
+      ]).then(Converter.allowNull(squadron.converter.value<ByteBuffer>()));
 }

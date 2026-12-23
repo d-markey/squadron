@@ -1,40 +1,27 @@
 import '../squadron_platform_type.dart';
 
 enum WorkerChannelType {
-  unknown('Unknown'),
-  inProc('InProc'),
-  ipc('IPC'),
-  js('JavaScript'),
-  wasm('Web Assembly');
+  unknown('Unknown', SquadronPlatformType.unknown),
+  inProc('InProc', SquadronPlatformType.vm),
+  ipc('IPC', SquadronPlatformType.vm),
+  js('JavaScript', SquadronPlatformType.js),
+  wasm('Web Assembly', SquadronPlatformType.wasm);
 
-  const WorkerChannelType(this.label);
+  const WorkerChannelType(this.label, this.platform);
 
   final String label;
+  final SquadronPlatformType platform;
 
   bool get isInProc => this == inProc;
   bool get isIpc => this == ipc;
   bool get isJs => this == js;
   bool get isWasm => this == wasm;
 
-  bool get isVm => isInProc || isIpc;
-  bool get isWeb => isJs || isWasm;
-
-  SquadronPlatformType get platform => switch (this) {
-        inProc => SquadronPlatformType.vm,
-        ipc => SquadronPlatformType.vm,
-        js => SquadronPlatformType.js,
-        wasm => SquadronPlatformType.wasm,
-        unknown => SquadronPlatformType.unknown,
-      };
-
   static WorkerChannelType? tryParse(String label) {
     label = label.toLowerCase();
-    if (label == inProc.label.toLowerCase()) return inProc;
-    if (label == ipc.label.toLowerCase()) return ipc;
-    if (label == js.label.toLowerCase()) return js;
-    if (label == wasm.label.toLowerCase()) return wasm;
-    if (label == unknown.label.toLowerCase()) return unknown;
-    return null;
+    return values
+        .where((v) => v.name == label || v.label.toLowerCase() == label)
+        .firstOrNull;
   }
 
   @override

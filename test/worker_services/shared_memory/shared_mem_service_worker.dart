@@ -62,5 +62,5 @@ base class SharedMemWorker extends Worker
   FutureOr<bool> check(Object? handle) =>
       send(SharedMemoryService.checkCommand, args: [handle]).then(_toBool);
 
-  static final _toBool = Squadron.converter.value<bool>();
+  static final _toBool = squadron.converter.value<bool>();
 }

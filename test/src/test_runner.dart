@@ -22,7 +22,7 @@ Future<TestContext?> init({SquadronPlatformType? workerPlatform}) async {
   final context = await TestContext.init(
     RunMode.launch,
     '~/..',
-    workerPlatform ?? Squadron.platformType,
+    workerPlatform ?? squadron.platformType,
   );
 
   await displayVersions(context);
@@ -34,7 +34,7 @@ Future<Iterable<({String label, int tests})>> discover() async {
   final context = await TestContext.init(
     RunMode.discover,
     '~/..',
-    Squadron.platformType,
+    squadron.platformType,
   );
 
   for (var testSuite in testSuites) {
@@ -66,7 +66,7 @@ Future<void> displayVersions([TestContext? context]) async {
       await TestContext.init(
         RunMode.discover,
         '~/..',
-        Squadron.platformType,
+        squadron.platformType,
       );
 
   await Future.wait([

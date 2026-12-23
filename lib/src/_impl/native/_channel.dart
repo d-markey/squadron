@@ -10,10 +10,10 @@ import '../../worker/entry_point.dart';
 import '_typedefs.dart' as impl;
 import 'inproc/_channel.dart' as inproc;
 import 'inproc/_typedefs.dart';
-import 'inproc/entry_point.dart';
+import 'inproc/in_proc_entry_point.dart';
 import 'ipc/_channel.dart' as ipc;
 import 'ipc/_typedefs.dart';
-import 'ipc/entry_point.dart';
+import 'ipc/ipc_entry_point.dart';
 
 Future<Channel> openChannel(
   EntryPoint entryPoint,

@@ -35,10 +35,11 @@ class StreamingServiceWorker extends Worker
     implements StreamingService {
   StreamingServiceWorker(
     TestContext context, {
+    EntryPoint? entryPoint,
     super.threadHook,
     super.exceptionManager,
     super.cancelationTokenManager,
-  }) : super(context.entryPoints.streaming!);
+  }) : super(entryPoint ?? context.entryPoints.streaming!);
 
   @override
   List? getStartArgs() => null;
@@ -51,5 +52,5 @@ class StreamingServiceWorker extends Worker
   Stream<int> monitoredStream() =>
       stream(StreamingService.$monitoredStream).map(_toInt);
 
-  Cast<int> get _toInt => Squadron.converter.value<int>();
+  Cast<int> get _toInt => squadron.converter.value<int>();
 }

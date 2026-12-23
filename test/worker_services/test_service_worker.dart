@@ -232,22 +232,22 @@ base class TestWorker extends Worker with WorkerVersion implements TestService {
   @override
   Future<int> delayedLong(int n, [CancelationToken? token]) =>
       send(TestService.delayedCommand, args: [n], token: token)
-          .then(Squadron.converter.value<int>());
+          .then(squadron.converter.value<int>());
 
   @override
   Future<bool> ping([CancelationToken? token]) =>
       send(TestService.pingCommand, token: token)
-          .then(Squadron.converter.value<bool>());
+          .then(squadron.converter.value<bool>());
 
   @override
   Stream<int> finite(int count, [CancelationToken? token]) =>
       stream(TestService.finiteCommand, args: [count], token: token)
-          .map(Squadron.converter.value<int>());
+          .map(squadron.converter.value<int>());
 
   @override
   Stream<int> infinite([CancelationToken? token]) =>
       stream(TestService.infiniteCommand, token: token)
-          .map(Squadron.converter.value<int>());
+          .map(squadron.converter.value<int>());
 
   @override
   Future<void> cancelableInfiniteCpu(CancelationToken token) =>
@@ -256,12 +256,12 @@ base class TestWorker extends Worker with WorkerVersion implements TestService {
   @override
   Future<int> getPendingInfiniteWithErrors() =>
       send(TestService.getPendingInfiniteWithErrorsCommand)
-          .then(Squadron.converter.value<int>());
+          .then(squadron.converter.value<int>());
 
   @override
   Stream<int> infiniteWithErrors([CancelationToken? token]) =>
       stream(TestService.infiniteWithErrorsCommand, token: token)
-          .map(Squadron.converter.value<int>());
+          .map(squadron.converter.value<int>());
 
   @override
   Future<Fraction> fractionAdd(Fraction a, Fraction b,
@@ -281,24 +281,24 @@ base class TestWorker extends Worker with WorkerVersion implements TestService {
     final unmarshal = marshalOut
         ? (x) =>
             fractionMarshaler.unmarshal(marshaler.list<int>()(x), marshaler)
-        : Squadron.converter.value<Fraction>();
+        : squadron.converter.value<Fraction>();
     return unmarshal(res);
   }
 
   @override
   Future<Map<BigInt, String>> map(Map<String, BigInt> input) =>
       send(TestService.mapCommand, args: [input])
-          .then(Squadron.converter.map<BigInt, String>());
+          .then(squadron.converter.map<BigInt, String>());
 
   @override
   Future<Set<BigInt>> set(Set<BigInt> input) =>
       send(TestService.setCommand, args: [input])
-          .then(Squadron.converter.set<BigInt>());
+          .then(squadron.converter.set<BigInt>());
 
   @override
   Future<bool> checkBuffers(TypedData a, TypedData b) =>
       send(TestService.checkBufferCommand, args: [a, b])
-          .then(Squadron.converter.value<bool>());
+          .then(squadron.converter.value<bool>());
 
   @override
   Future<bool> checkFractions(Fraction a, Fraction b) {
@@ -310,12 +310,12 @@ base class TestWorker extends Worker with WorkerVersion implements TestService {
         marshaler.marshal(a, marshalingContext),
         marshaler.marshal(b, marshalingContext),
       ],
-    ).then(Squadron.converter.value<bool>());
+    ).then(squadron.converter.value<bool>());
   }
 
   @override
   Future<SquadronPlatformType> getPlatformType() =>
       send(TestService.platformTypeCommand).then(($) =>
           SquadronPlatformType.tryParse(
-              Squadron.converter.value<String>()($))!);
+              squadron.converter.value<String>()($))!);
 }

@@ -57,10 +57,10 @@ base class PrimeWorker extends Worker
 
   @override
   FutureOr<bool> isPrime(int n) => send(PrimeService.isPrimeCommand, args: [n])
-      .then(Squadron.converter.value<bool>());
+      .then(squadron.converter.value<bool>());
 
   @override
   Stream<int> getPrimes(int min, int max) =>
       stream(PrimeService.getPrimesCommand, args: [min, max])
-          .map(Squadron.converter.value<int>());
+          .map(squadron.converter.value<int>());
 }

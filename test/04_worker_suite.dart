@@ -24,29 +24,29 @@ void execute(TestContext tc) {
   tc.launch(() {
     tc.group('- SQUADRON PLATFORM TYPES', () {
       tc.test('- VM', () {
-        expect(Squadron.platformType.isVm, isTrue);
-        expect(Squadron.platformType.isJs, isFalse);
-        expect(Squadron.platformType.isWasm, isFalse);
-        expect(Squadron.platformType.isWeb, isFalse);
+        expect(squadron.platformType.isVm, isTrue);
+        expect(squadron.platformType.isJs, isFalse);
+        expect(squadron.platformType.isWasm, isFalse);
+        expect(squadron.platformType.isWeb, isFalse);
       }, skip: !tc.runnerPlatform.isVm);
 
       tc.test('- JS', () {
-        expect(Squadron.platformType.isVm, isFalse);
-        expect(Squadron.platformType.isJs, isTrue);
-        expect(Squadron.platformType.isWasm, isFalse);
-        expect(Squadron.platformType.isWeb, isTrue);
+        expect(squadron.platformType.isVm, isFalse);
+        expect(squadron.platformType.isJs, isTrue);
+        expect(squadron.platformType.isWasm, isFalse);
+        expect(squadron.platformType.isWeb, isTrue);
       }, skip: !tc.runnerPlatform.isJs);
 
       tc.test('- WASM', () {
-        expect(Squadron.platformType.isVm, isFalse);
-        expect(Squadron.platformType.isJs, isFalse);
-        expect(Squadron.platformType.isWasm, isTrue);
-        expect(Squadron.platformType.isWeb, isTrue);
+        expect(squadron.platformType.isVm, isFalse);
+        expect(squadron.platformType.isJs, isFalse);
+        expect(squadron.platformType.isWasm, isTrue);
+        expect(squadron.platformType.isWeb, isTrue);
       }, skip: !tc.runnerPlatform.isWasm);
 
       tc.test('- Web', () {
-        expect(Squadron.platformType.isVm, isFalse);
-        expect(Squadron.platformType.isWeb, isTrue);
+        expect(squadron.platformType.isVm, isFalse);
+        expect(squadron.platformType.isWeb, isTrue);
       }, skip: !tc.runnerPlatform.isWeb);
 
       tc.test('- Parsing', () {
@@ -61,56 +61,48 @@ void execute(TestContext tc) {
 
     tc.group('- SQUADRON CHANNEL TYPES', () {
       tc.test('- INPROC', () {
-        expect(Squadron.channelType.isInProc, isTrue);
-        expect(Squadron.channelType.isIpc, isFalse);
-        expect(Squadron.channelType.isJs, isFalse);
-        expect(Squadron.channelType.isWasm, isFalse);
+        expect(squadron.channelType.isInProc, isTrue);
+        expect(squadron.channelType.isIpc, isFalse);
+        expect(squadron.channelType.isJs, isFalse);
+        expect(squadron.channelType.isWasm, isFalse);
 
-        expect(Squadron.channelType.isVm, isTrue);
-        expect(Squadron.channelType.isJs, isFalse);
-        expect(Squadron.channelType.isWasm, isFalse);
-
-        expect(Squadron.channelType.platform.isVm, isTrue);
-        expect(Squadron.channelType.platform.isJs, isFalse);
-        expect(Squadron.channelType.platform.isWasm, isFalse);
+        expect(squadron.channelType.platform.isVm, isTrue);
+        expect(squadron.channelType.platform.isJs, isFalse);
+        expect(squadron.channelType.platform.isWasm, isFalse);
       }, skip: !tc.runnerPlatform.isVm);
 
       tc.test('- JS', () {
-        expect(Squadron.channelType.isInProc, isFalse);
-        expect(Squadron.channelType.isIpc, isFalse);
-        expect(Squadron.channelType.isJs, isTrue);
-        expect(Squadron.channelType.isWasm, isFalse);
+        expect(squadron.channelType.isInProc, isFalse);
+        expect(squadron.channelType.isIpc, isFalse);
+        expect(squadron.channelType.isJs, isTrue);
+        expect(squadron.channelType.isWasm, isFalse);
 
-        expect(Squadron.channelType.isVm, isFalse);
-        expect(Squadron.channelType.isJs, isTrue);
-        expect(Squadron.channelType.isWasm, isFalse);
-
-        expect(Squadron.channelType.platform.isVm, isFalse);
-        expect(Squadron.channelType.platform.isJs, isTrue);
-        expect(Squadron.channelType.platform.isWasm, isFalse);
+        expect(squadron.channelType.platform.isVm, isFalse);
+        expect(squadron.channelType.platform.isJs, isTrue);
+        expect(squadron.channelType.platform.isWasm, isFalse);
       }, skip: !tc.runnerPlatform.isJs);
 
       tc.test('- WASM', () {
-        expect(Squadron.channelType.isInProc, isFalse);
-        expect(Squadron.channelType.isIpc, isFalse);
-        expect(Squadron.channelType.isJs, isFalse);
-        expect(Squadron.channelType.isWasm, isTrue);
+        expect(squadron.channelType.isInProc, isFalse);
+        expect(squadron.channelType.isIpc, isFalse);
+        expect(squadron.channelType.isJs, isFalse);
+        expect(squadron.channelType.isWasm, isTrue);
 
-        expect(Squadron.channelType.isVm, isFalse);
-        expect(Squadron.channelType.isJs, isFalse);
-        expect(Squadron.channelType.isWasm, isTrue);
-
-        expect(Squadron.channelType.platform.isVm, isFalse);
-        expect(Squadron.channelType.platform.isJs, isFalse);
-        expect(Squadron.channelType.platform.isWasm, isTrue);
+        expect(squadron.channelType.platform.isVm, isFalse);
+        expect(squadron.channelType.platform.isJs, isFalse);
+        expect(squadron.channelType.platform.isWasm, isTrue);
       }, skip: !tc.runnerPlatform.isWasm);
 
       tc.test('- Web', () {
-        expect(Squadron.channelType.isVm, isFalse);
-        expect(Squadron.channelType.isWeb, isTrue);
+        expect(squadron.channelType.isInProc, isFalse);
+        expect(squadron.channelType.isIpc, isFalse);
+        expect(
+          squadron.channelType.isJs || squadron.channelType.isWasm,
+          isTrue,
+        );
 
-        expect(Squadron.channelType.platform.isVm, isFalse);
-        expect(Squadron.channelType.platform.isWeb, isTrue);
+        expect(squadron.channelType.platform.isVm, isFalse);
+        expect(squadron.channelType.platform.isWeb, isTrue);
       }, skip: !tc.runnerPlatform.isWeb);
     });
 
@@ -451,15 +443,15 @@ void execute(TestContext tc) {
           '- Platform type',
           () => TestWorker(tc).startAndRunTest((w) async {
                 // make sure platforms match with the test context
-                expect(Squadron.platformType, tc.runnerPlatform);
+                expect(squadron.platformType, tc.runnerPlatform);
                 final workerPlatform = await w.getPlatformType();
                 expect(workerPlatform, tc.workerPlatform);
                 if (BuildOptions.isJs) {
-                  expect(Squadron.platformType.isJs, isTrue);
+                  expect(squadron.platformType.isJs, isTrue);
                 } else if (BuildOptions.isWasm) {
-                  expect(Squadron.platformType.isWasm, isTrue);
+                  expect(squadron.platformType.isWasm, isTrue);
                 } else {
-                  expect(Squadron.platformType.isVm, isTrue);
+                  expect(squadron.platformType.isVm, isTrue);
                 }
               }));
 

@@ -32,4 +32,8 @@ class HelloWorldWorkerPool extends WorkerPool<HelloWorldWorker>
   Future<String> sayHello(String? name,
           {int delayInSec = 0, bool echo = false}) =>
       execute((w) => w.sayHello(name, delayInSec: delayInSec, echo: echo));
+
+  @override
+  Stream<String> sayHelloAll(List<String> names) =>
+      stream((w) => w.sayHelloAll(names));
 }

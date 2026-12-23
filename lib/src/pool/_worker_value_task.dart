@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import '../exceptions/squadron_exception.dart';
+import '../exceptions/task_exception.dart';
 import '../stats/perf_counter.dart';
 import '../worker/worker.dart';
 import '_worker_task.dart';
@@ -34,8 +35,8 @@ final class WorkerValueTask<T, W extends Worker> extends WorkerTask<T, W>
   }
 
   @override
-  void cancel([String? message]) {
-    super.cancel(message);
+  void cancel([TaskException? ex]) {
+    super.cancel(ex);
     _failure(canceledException!);
   }
 
