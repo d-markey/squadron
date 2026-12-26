@@ -23,6 +23,7 @@ export 'src/exceptions/squadron_error.dart' hide SquadronErrorImpl;
 export 'src/exceptions/squadron_exception.dart';
 export 'src/exceptions/squadron_timeout_exception.dart'
     hide SquadronTimeoutExceptionExt;
+export 'src/exceptions/task_exception.dart';
 export 'src/exceptions/task_canceled_exception.dart'
     hide TaskCanceledExceptionExt;
 export 'src/exceptions/task_terminated_exception.dart'
