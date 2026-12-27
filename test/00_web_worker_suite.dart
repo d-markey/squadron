@@ -7,8 +7,10 @@ import 'dart:async';
 import 'dart:js_interop';
 
 import 'package:squadron/squadron.dart';
-import 'package:squadron/squadron_web.dart';
-import 'package:squadron/src/exceptions/squadron_error.dart';
+import 'package:squadron/src/_impl/web/_web_entry_point_uri.dart'
+    show WebEntryPointUri;
+import 'package:squadron/src/exceptions/squadron_error.dart'
+    show SquadronErrorImpl;
 import 'package:test/test.dart';
 import 'package:web/web.dart' as web show Worker;
 import 'package:web/web.dart' hide Worker;

@@ -12,7 +12,10 @@ void main() async {
 
   $log('Program running in main thread $threadId');
 
-  final worker = HelloWorldWorker(inProcEntryPoint);
+  final worker = HelloWorldWorker(
+    inProcEntryPoint,
+    concurrencySettings: ConcurrencySettings.threeCpuThreads,
+  );
   await worker.start();
 
   // kill in 3.5 seconds

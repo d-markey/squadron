@@ -4,8 +4,12 @@ import 'dart:async';
 
 import 'package:cancelation_token/cancelation_token.dart';
 import 'package:squadron/squadron.dart';
-import 'package:squadron/src/_impl/xplat/_shared_memory_slots_base.dart';
-import 'package:squadron/src/tokens/_squadron_cancelation_token.dart';
+import 'package:squadron/src/_impl/xplat/_shared_memory_slots_base.dart'
+    show SharedMemorySlots;
+import 'package:squadron/src/_impl/xplat/_shared_memory_slots_rw.dart'
+    show ReadWriteSharedMemorySlots;
+import 'package:squadron/src/tokens/_squadron_cancelation_token.dart'
+    show SquadronCancelationToken;
 import 'package:test/test.dart';
 
 import 'src/test_context.dart';

@@ -8,6 +8,7 @@ import 'package:using/using.dart';
 import '../_impl/xplat/_forward_completer.dart';
 import '../_impl/xplat/_forward_stream_controller.dart';
 import '../channel.dart';
+import '../concurrency_settings.dart';
 import '../exceptions/exception_manager.dart';
 import '../exceptions/squadron_exception.dart';
 import '../exceptions/task_terminated_exception.dart';
@@ -16,7 +17,6 @@ import '../invoker.dart';
 import '../iworker.dart';
 import '../stats/worker_stat.dart';
 import '../tokens/_squadron_cancelation_token_manager.dart';
-import '../tokens/cancelation_token_manager.dart';
 import '../typedefs.dart';
 import '../worker/worker_request.dart';
 import '../worker_service.dart';
@@ -37,17 +37,14 @@ abstract class Worker
     this._entryPoint, {
     PlatformThreadHook? threadHook,
     ExceptionManager? exceptionManager,
-    int? maxParallel,
-    CancelationTokenManager? cancelationTokenManager,
+    ConcurrencySettings? concurrencySettings,
   })  : _threadHook = threadHook,
         exceptionManager = exceptionManager ?? ExceptionManager(),
-        _cancelationTokenManager =
-            (cancelationTokenManager as SquadronCancelationTokenManager?) ??
-                SquadronCancelationTokenManager(
-                    maxParallel: (maxParallel != null && maxParallel >= 1)
-                        ? maxParallel
-                        : 50) {
-    _semaphore = Semaphore(this.maxParallel, maxCount: maxParallel);
+        _cancelationTokenManager = SquadronCancelationTokenManager(
+          maxParallel: (concurrencySettings ?? ConcurrencySettings.oneCpuThread)
+              .maxParallel,
+        ) {
+    _semaphore = Semaphore(maxParallel, maxCount: maxParallel);
     _stats = _Stats(this);
   }
 
@@ -78,7 +75,7 @@ abstract class Worker
   final SquadronCancelationTokenManager _cancelationTokenManager;
 
   /// The [Worker]'s start arguments.
-  List? getStartArgs();
+  List? getStartArgs() => null;
 
   late final _Stats _stats;
 

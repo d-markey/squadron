@@ -5,8 +5,9 @@ import 'dart:js_interop_unsafe';
 import 'dart:typed_data';
 
 import 'package:squadron/squadron.dart';
-import 'package:squadron/squadron_web.dart';
-import 'package:squadron/src/_impl/web/_uri_checker.dart';
+import 'package:squadron/src/_impl/web/_uri_checker.dart' show UriChecker;
+import 'package:squadron/src/_impl/web/_web_entry_point_uri.dart'
+    show WebEntryPointUri;
 import 'package:web/web.dart' as web;
 
 import 'test_entry_points.dart';

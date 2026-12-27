@@ -10,62 +10,67 @@ base class ErrorWorkerPool extends WorkerPool<ErrorWorker>
     with PoolVersion<ErrorWorker>
     implements ErrorService {
   ErrorWorkerPool._(
-      super._workerFactory, ConcurrencySettings? concurrencySettings,
-      [ExceptionManager? exceptionManager])
-      : super(
-          concurrencySettings:
-              concurrencySettings ?? ConcurrencySettings.fourIoThreads,
+    super._workerFactory,
+    ConcurrencySettings concurrencySettings, [
+    ExceptionManager? exceptionManager,
+  ]) : super(
+          concurrencySettings: concurrencySettings,
           exceptionManager: exceptionManager,
         );
 
-  ErrorWorkerPool(TestContext context,
-      [ConcurrencySettings? concurrencySettings,
-      ExceptionManager? exceptionManager])
-      : this._(
-          (ExceptionManager exceptionManager,
-                  CancelationTokenManager cancelationTokenManager) =>
-              ErrorWorker(context,
-                  exceptionManager: exceptionManager,
-                  cancelationTokenManager: cancelationTokenManager),
-          concurrencySettings ?? ConcurrencySettings.fourIoThreads,
-          exceptionManager,
-        );
-
-  ErrorWorkerPool.throws(TestContext context,
-      [ConcurrencySettings? concurrencySettings,
-      ExceptionManager? exceptionManager])
-      : this._(
-          (ExceptionManager exceptionManager,
-                  CancelationTokenManager cancelationTokenManager) =>
-              ErrorWorker.throws(context,
-                  exceptionManager: exceptionManager,
-                  cancelationTokenManager: cancelationTokenManager),
+  ErrorWorkerPool(
+    TestContext context,
+    ConcurrencySettings concurrencySettings, [
+    ExceptionManager? exceptionManager,
+  ]) : this._(
+          (ExceptionManager exceptionManager, ConcurrencySettings cs) =>
+              ErrorWorker(
+            context,
+            exceptionManager: exceptionManager,
+            concurrencySettings: cs,
+          ),
           concurrencySettings,
           exceptionManager,
         );
 
-  ErrorWorkerPool.missingStartRequest(TestContext context,
-      [ConcurrencySettings? concurrencySettings,
-      ExceptionManager? exceptionManager])
+  ErrorWorkerPool.throws(
+      TestContext context, ConcurrencySettings concurrencySettings,
+      [ExceptionManager? exceptionManager])
       : this._(
-          (ExceptionManager exceptionManager,
-                  CancelationTokenManager cancelationTokenManager) =>
-              ErrorWorker.missingStartRequest(context,
-                  exceptionManager: exceptionManager,
-                  cancelationTokenManager: cancelationTokenManager),
+          (ExceptionManager exceptionManager, ConcurrencySettings cs) =>
+              ErrorWorker.throws(
+            context,
+            exceptionManager: exceptionManager,
+            concurrencySettings: cs,
+          ),
           concurrencySettings,
           exceptionManager,
         );
 
-  ErrorWorkerPool.invalid(TestContext context,
-      [ConcurrencySettings? concurrencySettings,
-      ExceptionManager? exceptionManager])
+  ErrorWorkerPool.missingStartRequest(
+      TestContext context, ConcurrencySettings concurrencySettings,
+      [ExceptionManager? exceptionManager])
       : this._(
-          (ExceptionManager exceptionManager,
-                  CancelationTokenManager cancelationTokenManager) =>
-              ErrorWorker.invalid(context,
-                  exceptionManager: exceptionManager,
-                  cancelationTokenManager: cancelationTokenManager),
+          (ExceptionManager exceptionManager, ConcurrencySettings cs) =>
+              ErrorWorker.missingStartRequest(
+            context,
+            exceptionManager: exceptionManager,
+            concurrencySettings: cs,
+          ),
+          concurrencySettings,
+          exceptionManager,
+        );
+
+  ErrorWorkerPool.invalid(
+      TestContext context, ConcurrencySettings concurrencySettings,
+      [ExceptionManager? exceptionManager])
+      : this._(
+          (ExceptionManager exceptionManager, ConcurrencySettings cs) =>
+              ErrorWorker.invalid(
+            context,
+            exceptionManager: exceptionManager,
+            concurrencySettings: cs,
+          ),
           concurrencySettings,
           exceptionManager,
         );
@@ -108,52 +113,74 @@ base class ErrorWorker extends Worker
     with WorkerVersion
     implements ErrorService {
   ErrorWorker._(
-      super.entryPoint,
-      this.args,
-      PlatformThreadHook? hook,
-      ExceptionManager? exceptionManager,
-      CancelationTokenManager? cancelationTokenManager)
-      : super(
-            threadHook: hook,
-            exceptionManager: exceptionManager,
-            cancelationTokenManager: cancelationTokenManager);
+    super.entryPoint,
+    List args,
+    PlatformThreadHook? hook,
+    ExceptionManager? exceptionManager,
+    ConcurrencySettings? concurrencySettings,
+  )   : _args = List.unmodifiable(args),
+        super(
+          threadHook: hook,
+          exceptionManager: exceptionManager,
+          concurrencySettings: concurrencySettings,
+        );
 
-  ErrorWorker(TestContext context,
-      {PlatformThreadHook? hook,
-      ExceptionManager? exceptionManager,
-      CancelationTokenManager? cancelationTokenManager})
-      : this._(context.entryPoints.errors!, [ErrorService.startupOk], hook,
-            exceptionManager, cancelationTokenManager);
+  ErrorWorker(
+    TestContext context, {
+    PlatformThreadHook? hook,
+    ExceptionManager? exceptionManager,
+    ConcurrencySettings? concurrencySettings,
+  }) : this._(
+          context.entryPoints.errors!,
+          [ErrorService.startupOk],
+          hook,
+          exceptionManager,
+          concurrencySettings,
+        );
 
-  ErrorWorker.throws(TestContext context,
-      {PlatformThreadHook? hook,
-      ExceptionManager? exceptionManager,
-      CancelationTokenManager? cancelationTokenManager})
-      : this._(context.entryPoints.errors!, [ErrorService.startupThrows], hook,
-            exceptionManager, cancelationTokenManager);
+  ErrorWorker.throws(
+    TestContext context, {
+    PlatformThreadHook? hook,
+    ExceptionManager? exceptionManager,
+    ConcurrencySettings? concurrencySettings,
+  }) : this._(
+          context.entryPoints.errors!,
+          [ErrorService.startupThrows],
+          hook,
+          exceptionManager,
+          concurrencySettings,
+        );
 
-  ErrorWorker.invalid(TestContext context,
-      {PlatformThreadHook? hook,
-      ExceptionManager? exceptionManager,
-      CancelationTokenManager? cancelationTokenManager})
-      : this._(context.entryPoints.errors!, [ErrorService.startupInvalid], hook,
-            exceptionManager, cancelationTokenManager);
+  ErrorWorker.invalid(
+    TestContext context, {
+    PlatformThreadHook? hook,
+    ExceptionManager? exceptionManager,
+    ConcurrencySettings? concurrencySettings,
+  }) : this._(
+          context.entryPoints.errors!,
+          [ErrorService.startupInvalid],
+          hook,
+          exceptionManager,
+          concurrencySettings,
+        );
 
-  ErrorWorker.missingStartRequest(TestContext context,
-      {PlatformThreadHook? hook,
-      ExceptionManager? exceptionManager,
-      CancelationTokenManager? cancelationTokenManager})
-      : this._(
-            context.entryPoints.missingStartRequest!,
-            [ErrorService.startupOk],
-            hook,
-            exceptionManager,
-            cancelationTokenManager);
+  ErrorWorker.missingStartRequest(
+    TestContext context, {
+    PlatformThreadHook? hook,
+    ExceptionManager? exceptionManager,
+    ConcurrencySettings? concurrencySettings,
+  }) : this._(
+          context.entryPoints.missingStartRequest!,
+          [ErrorService.startupOk],
+          hook,
+          exceptionManager,
+          concurrencySettings,
+        );
 
-  final List args;
+  final List _args;
 
   @override
-  List getStartArgs() => args;
+  List getStartArgs() => _args;
 
   @override
   Future<void> setLevel(int level) =>

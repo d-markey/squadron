@@ -8,17 +8,17 @@ import 'squadron_version.dart';
 base class HelloWorldWorkerPool extends WorkerPool<HelloWorldWorker>
     with PoolVersion<HelloWorldWorker>
     implements HelloWorldService {
-  HelloWorldWorkerPool(EntryPoint entryPoint,
-      [ConcurrencySettings? concurrencySettings,
-      ExceptionManager? exceptionManager])
-      : super(
-          (em, ctm) => HelloWorldWorker(
+  HelloWorldWorkerPool(
+    EntryPoint entryPoint,
+    ConcurrencySettings concurrencySettings, [
+    ExceptionManager? exceptionManager,
+  ]) : super(
+          (em, cs) => HelloWorldWorker(
             entryPoint,
             exceptionManager: em,
-            cancelationTokenManager: ctm,
+            concurrencySettings: cs,
           ),
-          concurrencySettings:
-              concurrencySettings ?? ConcurrencySettings.fourIoThreads,
+          concurrencySettings: concurrencySettings,
           exceptionManager: exceptionManager,
         );
 
@@ -35,11 +35,11 @@ base class HelloWorldWorkerPool extends WorkerPool<HelloWorldWorker>
 base class HelloWorldWorker extends Worker
     with WorkerVersion
     implements HelloWorldService {
-  HelloWorldWorker(super.entryPoint,
-      {super.exceptionManager, super.cancelationTokenManager});
-
-  @override
-  List<dynamic>? getStartArgs() => const [];
+  HelloWorldWorker(
+    super.entryPoint, {
+    super.exceptionManager,
+    super.concurrencySettings,
+  });
 
   @override
   Future<String> sayHello(String? name,

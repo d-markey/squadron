@@ -8,7 +8,6 @@ import 'dart:typed_data' as td;
 
 import 'package:squadron/squadron.dart';
 import 'package:squadron/src/_impl/web/_patch.dart';
-import 'package:squadron/src/worker/worker_message.dart';
 import 'package:test/test.dart';
 import 'package:web/web.dart';
 

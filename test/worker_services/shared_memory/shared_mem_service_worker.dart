@@ -16,15 +16,14 @@ base class SharedMemWorkerPool extends WorkerPool<SharedMemWorker>
     with PoolVersion<SharedMemWorker>
     implements SharedMemoryService {
   SharedMemWorkerPool(
-    TestContext context, [
-    ConcurrencySettings concurrencySettings =
-        ConcurrencySettings.threeCpuThreads,
+    TestContext context,
+    ConcurrencySettings concurrencySettings, [
     ExceptionManager? exceptionManager,
   ]) : super(
-          (exceptionManager, cancelationTokenManager) => SharedMemWorker(
+          (exceptionManager, cs) => SharedMemWorker(
             context,
             exceptionManager,
-            cancelationTokenManager,
+            cs,
           ),
           concurrencySettings: concurrencySettings,
           exceptionManager: exceptionManager,
@@ -43,15 +42,12 @@ base class SharedMemWorker extends Worker
   SharedMemWorker(
     TestContext context, [
     ExceptionManager? exceptionManager,
-    CancelationTokenManager? cancelationTokenManager,
+    ConcurrencySettings? concurrencySettings,
   ]) : super(
           context.entryPoints.sharedMemory!,
           exceptionManager: exceptionManager,
-          cancelationTokenManager: cancelationTokenManager,
+          concurrencySettings: concurrencySettings,
         );
-
-  @override
-  List? getStartArgs() => null;
 
   @override
   FutureOr<bool> flip(SharedMem? sm) =>

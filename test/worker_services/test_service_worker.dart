@@ -13,13 +13,12 @@ base class TestWorkerPool extends WorkerPool<TestWorker>
     with PoolVersion<TestWorker>
     implements TestService {
   TestWorkerPool._(
-    super._workerFactory,
-    ConcurrencySettings? concurrencySettings, [
-    ExceptionManager? exceptionManager,
-  ]) : super(
+    super._workerFactory, {
+    super.exceptionManager,
+    ConcurrencySettings? concurrencySettings,
+  }) : super(
           concurrencySettings:
-              concurrencySettings ?? ConcurrencySettings.fourIoThreads,
-          exceptionManager: exceptionManager,
+              concurrencySettings ?? ConcurrencySettings.oneIoThread,
         );
 
   TestWorkerPool(
@@ -27,56 +26,50 @@ base class TestWorkerPool extends WorkerPool<TestWorker>
     ConcurrencySettings? concurrencySettings,
     ExceptionManager? exceptionManager,
   ]) : this._(
-          (exceptionManager, cancelationTokenManager) => TestWorker(
+          (exceptionManager, concurrencySettings) => TestWorker(
             context,
             exceptionManager: exceptionManager,
-            cancelationTokenManager: cancelationTokenManager,
+            concurrencySettings: concurrencySettings,
           ),
-          concurrencySettings ?? ConcurrencySettings.fourIoThreads,
-          exceptionManager,
+          exceptionManager: exceptionManager,
+          concurrencySettings: concurrencySettings,
         );
 
   TestWorkerPool.throws(
     TestContext context, [
-    ConcurrencySettings? concurrencySettings,
     ExceptionManager? exceptionManager,
   ]) : this._(
-          (exceptionManager, cancelationTokenManager) => TestWorker.throws(
+          (exceptionManager, concurrencySettings) => TestWorker.throws(
             context,
             exceptionManager: exceptionManager,
-            cancelationTokenManager: cancelationTokenManager,
+            concurrencySettings: concurrencySettings,
           ),
-          concurrencySettings,
-          exceptionManager,
+          exceptionManager: exceptionManager,
         );
 
   TestWorkerPool.missingStartRequest(
     TestContext context, [
-    ConcurrencySettings? concurrencySettings,
     ExceptionManager? exceptionManager,
   ]) : this._(
-          (exceptionManager, cancelationTokenManager) =>
+          (exceptionManager, concurrencySettings) =>
               TestWorker.missingStartRequest(
             context,
             exceptionManager: exceptionManager,
-            cancelationTokenManager: cancelationTokenManager,
+            concurrencySettings: concurrencySettings,
           ),
-          concurrencySettings,
-          exceptionManager,
+          exceptionManager: exceptionManager,
         );
 
   TestWorkerPool.invalid(
     TestContext context, [
-    ConcurrencySettings? concurrencySettings,
     ExceptionManager? exceptionManager,
   ]) : this._(
-          (exceptionManager, cancelationTokenManager) => TestWorker.invalid(
+          (exceptionManager, concurrencySettings) => TestWorker.invalid(
             context,
             exceptionManager: exceptionManager,
-            cancelationTokenManager: cancelationTokenManager,
+            concurrencySettings: concurrencySettings,
           ),
-          concurrencySettings,
-          exceptionManager,
+          exceptionManager: exceptionManager,
         );
 
   @override
@@ -152,74 +145,64 @@ base class TestWorkerPool extends WorkerPool<TestWorker>
 }
 
 base class TestWorker extends Worker with WorkerVersion implements TestService {
-  TestWorker._(
-      super.entryPoint,
-      this.args,
-      PlatformThreadHook? hook,
-      ExceptionManager? exceptionManager,
-      CancelationTokenManager? cancelationTokenManager)
-      : super(
-          threadHook: hook,
-          exceptionManager: exceptionManager,
-          cancelationTokenManager: cancelationTokenManager,
-        );
+  TestWorker._(super.entryPoint, this._args,
+      {super.threadHook, super.exceptionManager, super.concurrencySettings})
+      : super();
 
-  TestWorker(
-    TestContext context, {
-    PlatformThreadHook? hook,
-    ExceptionManager? exceptionManager,
-    CancelationTokenManager? cancelationTokenManager,
-  }) : this._(
+  TestWorker(TestContext context,
+      {PlatformThreadHook? hook,
+      ExceptionManager? exceptionManager,
+      ConcurrencySettings? concurrencySettings})
+      : this._(
           context.entryPoints.test!,
           [TestService.startupOk],
-          hook,
-          exceptionManager,
-          cancelationTokenManager,
+          threadHook: hook,
+          exceptionManager: exceptionManager,
+          concurrencySettings:
+              concurrencySettings ?? ConcurrencySettings.oneIoThread,
         );
 
-  TestWorker.throws(
-    TestContext context, {
-    PlatformThreadHook? hook,
-    ExceptionManager? exceptionManager,
-    CancelationTokenManager? cancelationTokenManager,
-  }) : this._(
+  TestWorker.throws(TestContext context,
+      {PlatformThreadHook? hook,
+      ExceptionManager? exceptionManager,
+      required ConcurrencySettings concurrencySettings})
+      : this._(
           context.entryPoints.test!,
           [TestService.startupThrows],
-          hook,
-          exceptionManager,
-          cancelationTokenManager,
+          threadHook: hook,
+          exceptionManager: exceptionManager,
+          concurrencySettings: concurrencySettings,
         );
 
   TestWorker.invalid(
     TestContext context, {
     PlatformThreadHook? hook,
     ExceptionManager? exceptionManager,
-    CancelationTokenManager? cancelationTokenManager,
+    required ConcurrencySettings concurrencySettings,
   }) : this._(
           context.entryPoints.test!,
           [TestService.startupInvalid],
-          hook,
-          exceptionManager,
-          cancelationTokenManager,
+          threadHook: hook,
+          exceptionManager: exceptionManager,
+          concurrencySettings: concurrencySettings,
         );
 
-  TestWorker.missingStartRequest(
-    TestContext context, {
-    PlatformThreadHook? hook,
-    ExceptionManager? exceptionManager,
-    CancelationTokenManager? cancelationTokenManager,
-  }) : this._(
+  TestWorker.missingStartRequest(TestContext context,
+      {PlatformThreadHook? hook,
+      ExceptionManager? exceptionManager,
+      required ConcurrencySettings concurrencySettings})
+      : this._(
           context.entryPoints.missingStartRequest!,
           [TestService.startupOk],
-          hook,
-          exceptionManager,
-          cancelationTokenManager,
+          threadHook: hook,
+          exceptionManager: exceptionManager,
+          concurrencySettings: concurrencySettings,
         );
 
-  final List args;
+  final List _args;
 
   @override
-  List? getStartArgs() => args;
+  List? getStartArgs() => _args;
 
   @override
   Future<void> io({required int ms, CancelationToken? token}) =>

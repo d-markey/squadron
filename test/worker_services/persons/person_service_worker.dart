@@ -9,24 +9,22 @@ base class PersonWorkerPool extends WorkerPool<PersonWorker>
     with PoolVersion<PersonWorker>
     implements PersonService {
   PersonWorkerPool._(
-      super._workerFactory, ConcurrencySettings? concurrencySettings,
+      super._workerFactory, ConcurrencySettings concurrencySettings,
       [ExceptionManager? exceptionManager])
       : super(
-          concurrencySettings:
-              concurrencySettings ?? ConcurrencySettings.fourIoThreads,
+          concurrencySettings: concurrencySettings,
           exceptionManager: exceptionManager,
         );
 
-  PersonWorkerPool(TestContext context,
-      [ConcurrencySettings? concurrencySettings,
-      ExceptionManager? exceptionManager])
+  PersonWorkerPool(TestContext context, ConcurrencySettings concurrencySettings,
+      [ExceptionManager? exceptionManager])
       : this._(
-          (exceptionManager, cancelationTokenManager) => PersonWorker(
+          (exceptionManager, cs) => PersonWorker(
             context,
             exceptionManager: exceptionManager,
-            cancelationTokenManager: cancelationTokenManager,
+            concurrencySettings: cs,
           ),
-          concurrencySettings ?? ConcurrencySettings.fourIoThreads,
+          concurrencySettings,
           exceptionManager,
         );
 
@@ -39,29 +37,27 @@ base class PersonWorker extends Worker
     with WorkerVersion
     implements PersonService {
   PersonWorker._(
-    super.entryPoint,
-    PlatformThreadHook? hook,
-    ExceptionManager? exceptionManager,
-    CancelationTokenManager? cancelationTokenManager,
-  ) : super(
+      super.entryPoint,
+      PlatformThreadHook? hook,
+      ExceptionManager? exceptionManager,
+      ConcurrencySettings? concurrencySettings)
+      : super(
           threadHook: hook,
           exceptionManager: exceptionManager,
+          concurrencySettings: concurrencySettings,
         );
 
   PersonWorker(
     TestContext context, {
     PlatformThreadHook? hook,
     ExceptionManager? exceptionManager,
-    CancelationTokenManager? cancelationTokenManager,
+    ConcurrencySettings? concurrencySettings,
   }) : this._(
           context.entryPoints.person!,
           hook,
           exceptionManager,
-          cancelationTokenManager,
+          concurrencySettings,
         );
-
-  @override
-  List? getStartArgs() => null;
 
   @override
   Future<String> getKindType(Person person, Person other) async {

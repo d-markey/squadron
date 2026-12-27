@@ -10,16 +10,17 @@ class StreamingServiceWorkerPool extends WorkerPool<StreamingServiceWorker>
     with PoolVersion<StreamingServiceWorker>
     implements StreamingService {
   StreamingServiceWorkerPool(
-      TestContext context, ConcurrencySettings? concurrencySettings,
-      [ExceptionManager? exceptionManager])
-      : super(
-          (exceptionManager, cancelationTokenManager) => StreamingServiceWorker(
+    TestContext context,
+    ConcurrencySettings? concurrencySettings, [
+    ExceptionManager? exceptionManager,
+  ]) : super(
+          (exceptionManager, concurrencySettings) => StreamingServiceWorker(
             context,
             exceptionManager: exceptionManager,
-            cancelationTokenManager: cancelationTokenManager,
+            concurrencySettings: concurrencySettings,
           ),
           concurrencySettings:
-              concurrencySettings ?? ConcurrencySettings.fourIoThreads,
+              concurrencySettings ?? ConcurrencySettings.oneIoThread,
           exceptionManager: exceptionManager,
         );
 
@@ -38,11 +39,10 @@ class StreamingServiceWorker extends Worker
     EntryPoint? entryPoint,
     super.threadHook,
     super.exceptionManager,
-    super.cancelationTokenManager,
-  }) : super(entryPoint ?? context.entryPoints.streaming!);
-
-  @override
-  List? getStartArgs() => null;
+    ConcurrencySettings? concurrencySettings,
+  }) : super(entryPoint ?? context.entryPoints.streaming!,
+            concurrencySettings:
+                concurrencySettings ?? ConcurrencySettings.oneIoThread);
 
   @override
   Future<int> getMonitored() =>

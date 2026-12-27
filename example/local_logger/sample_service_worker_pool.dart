@@ -13,12 +13,12 @@ base class SampleWorkerPool extends WorkerPool<SampleWorker>
     PlatformThreadHook? threadHook,
     ConcurrencySettings concurrencySettings,
   ) : super(
-            (exceptionManager, cancelationTokenManager) => SampleWorker(
+            (exceptionManager, concurrencySettings) => SampleWorker(
                   entryPoint,
                   loggingServer,
                   threadHook: threadHook,
                   exceptionManager: exceptionManager,
-                  cancelationTokenManager: cancelationTokenManager,
+                  concurrencySettings: concurrencySettings,
                 ),
             concurrencySettings: concurrencySettings);
 
@@ -33,7 +33,9 @@ base class SampleWorkerPool extends WorkerPool<SampleWorker>
 
 base class SampleWorker extends Worker implements SampleService {
   SampleWorker(super.entryPoint, LocalWorker<LoggingService> loggingServer,
-      {super.threadHook, super.exceptionManager, super.cancelationTokenManager})
+      {super.threadHook,
+      super.exceptionManager,
+      super.concurrencySettings = ConcurrencySettings.oneCpuThread})
       : _channel = loggingServer.channel?.share();
 
   final Channel? _channel;

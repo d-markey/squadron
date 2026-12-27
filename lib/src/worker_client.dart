@@ -4,9 +4,9 @@ import 'package:cancelation_token/cancelation_token.dart';
 import 'package:using/using.dart';
 
 import 'channel.dart';
+import 'concurrency_settings.dart';
 import 'invoker.dart';
 import 'tokens/_squadron_cancelation_token_manager.dart';
-import 'tokens/cancelation_token_manager.dart';
 import 'typedefs.dart';
 import 'worker/worker_request.dart';
 import 'worker_service.dart';
@@ -17,10 +17,11 @@ import 'worker_service.dart';
 class WorkerClient with Releasable implements WorkerService, Invoker {
   /// Create a client for a [Worker]. The [channel] passed to this client must have been obtained
   /// from the target [Worker].
-  WorkerClient(this.channel, {CancelationTokenManager? cancelationTokenManager})
-      : _cancelationTokenManager =
-            (cancelationTokenManager as SquadronCancelationTokenManager?) ??
-                SquadronCancelationTokenManager();
+  WorkerClient(this.channel, {ConcurrencySettings? concurrencySettings})
+      : _cancelationTokenManager = SquadronCancelationTokenManager(
+            maxParallel:
+                (concurrencySettings ?? ConcurrencySettings.oneCpuThread)
+                    .maxParallel);
 
   /// The [Channel] to communicate with the [Worker].
   final Channel channel;

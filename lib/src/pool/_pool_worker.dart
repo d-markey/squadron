@@ -6,12 +6,11 @@ import 'worker_pool.dart';
 /// Class representing a [Worker] from a [WorkerPool].
 class PoolWorker<W extends Worker> {
   /// Constructs a new [PoolWorker].
-  PoolWorker(this.worker, this._maxWorkload) : _capacity = _maxWorkload;
+  PoolWorker(this.worker) : _capacity = worker.maxParallel;
 
   /// The [Worker] associated to this [PoolWorker].
   final W worker;
 
-  final int _maxWorkload;
   int? _lastStart;
   int _capacity;
 
@@ -21,7 +20,7 @@ class PoolWorker<W extends Worker> {
   int get capacity => _capacity;
 
   /// Whether this [PoolWorker] is stopped or idle.
-  bool get isIdle => worker.isStopped || _capacity == _maxWorkload;
+  bool get isIdle => worker.isStopped || _capacity == worker.maxParallel;
 
   /// Whether this [PoolWorker] is stopped.
   bool get isStopped => worker.isStopped;
@@ -32,7 +31,7 @@ class PoolWorker<W extends Worker> {
     _capacity--;
     return task.run(worker).whenComplete(() {
       _capacity++;
-      if (_capacity == _maxWorkload) {
+      if (_capacity == worker.maxParallel) {
         _lastStart = null;
       }
     });

@@ -6,8 +6,8 @@ import 'dart:io';
 
 import 'package:coverage/coverage.dart' as cov;
 import 'package:path/path.dart' as p;
+import 'package:squadron/squadron_ipc.dart';
 import 'package:squadron/squadron.dart';
-import 'package:squadron/src/_impl/native/ipc/ipc_entry_point.dart';
 
 String get _projectRoot {
   var dir = Directory.current.absolute;
@@ -71,8 +71,6 @@ class TestIpcEntryPoint implements IpcEntryPoint {
     arguments.insert(idx, '--write-service-info=${infoFile.path}');
     arguments.insert(idx, '--pause-isolates-on-exit');
     arguments.insert(idx, '--verbosity=error');
-
-    print("COMMAND LINE: $executable $arguments");
 
     final processFuture = Process.start(
       executable,

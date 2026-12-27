@@ -1,3 +1,7 @@
+import 'dart:math' as math;
+
+import 'squadron_singleton.dart';
+
 /// Concurrency settings governing parallelization of workers in a [WorkerPool].
 class ConcurrencySettings {
   const ConcurrencySettings(
@@ -24,6 +28,20 @@ class ConcurrencySettings {
 
   /// Maximum number of running tasks.
   int get maxConcurrency => maxWorkers * maxParallel;
+
+  /// 4 tasks per worker with at most ([numberOfProcessors] - 1) workers.
+  static final defaultIoThreads = ConcurrencySettings(
+    minWorkers: 0,
+    maxWorkers: math.max(numberOfProcessors - 1, 1),
+    maxParallel: 4,
+  );
+
+  /// 1 task per worker with at most ([numberOfProcessors] - 1) workers.
+  static final defaultCpuThreads = ConcurrencySettings(
+    minWorkers: 0,
+    maxWorkers: math.max(numberOfProcessors - 1, 1),
+    maxParallel: 1,
+  );
 
   /// 50 tasks per worker with at most 1 worker.
   static const oneIoThread =

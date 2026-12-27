@@ -31,9 +31,6 @@ class ClockWorker extends Worker implements Clock {
   ClockWorker(super.entryPoint, {super.threadHook, super.exceptionManager});
 
   @override
-  List? getStartArgs() => null;
-
-  @override
   Stream<int> infiniteClock({int periodInMs = 1000}) => stream(
         ClockWorkerService.$clockId,
         args: [periodInMs],

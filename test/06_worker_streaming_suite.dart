@@ -7,6 +7,7 @@ import 'package:test/test.dart';
 
 import 'src/test_context.dart';
 import 'src/utils.dart';
+import 'test_concurrency.dart';
 import 'test_delay.dart';
 import 'test_exception.dart';
 import 'test_extensions.dart';
@@ -22,7 +23,8 @@ void execute(TestContext tc) {
     tc.group('- SQUADRON WORKER - STREAMING', () {
       tc.test(
           '- With cancelOnError = false',
-          () => TestWorker(tc).startAndRunTest((w) async {
+          () => TestWorker(tc, concurrencySettings: oneIo)
+                  .startAndRunTest((w) async {
                 final done = Completer();
                 final numbers = <int>[];
                 final errors = <SquadronException>[];
@@ -59,7 +61,8 @@ void execute(TestContext tc) {
 
       tc.test(
           '- With cancelOnError = true',
-          () => TestWorker(tc).startAndRunTest((w) async {
+          () => TestWorker(tc, concurrencySettings: oneIo)
+                  .startAndRunTest((w) async {
                 final numbers = <int>[];
 
                 var pending = await w.getPendingInfiniteWithErrors();
@@ -90,7 +93,8 @@ void execute(TestContext tc) {
 
       tc.test(
           '- With "await for"',
-          () => TestWorker(tc).startAndRunTest((w) async {
+          () => TestWorker(tc, concurrencySettings: oneIo)
+                  .startAndRunTest((w) async {
                 final numbers = <int>[];
 
                 try {
@@ -111,7 +115,8 @@ void execute(TestContext tc) {
 
       tc.test(
           '- Throwing in "await for"',
-          () => TestWorker(tc).startAndRunTest((w) async {
+          () => TestWorker(tc, concurrencySettings: oneIo)
+                  .startAndRunTest((w) async {
                 final numbers = <int>[];
 
                 try {
@@ -137,7 +142,8 @@ void execute(TestContext tc) {
 
       tc.test(
           '- Pause & resume',
-          () => TestWorker(tc).startAndRunTest((w) async {
+          () => TestWorker(tc, concurrencySettings: oneIo)
+                  .startAndRunTest((w) async {
                 var pending = await w.getPendingInfiniteWithErrors();
                 expect(pending, isZero);
 
@@ -210,7 +216,8 @@ void execute(TestContext tc) {
 
       tc.test(
           '- Immediate cancelation',
-          () => TestWorker(tc).startAndRunTest((w) async {
+          () => TestWorker(tc, concurrencySettings: oneIo)
+                  .startAndRunTest((w) async {
                 var pending = await w.getPendingInfiniteWithErrors();
                 expect(pending, isZero);
 
@@ -242,7 +249,8 @@ void execute(TestContext tc) {
 
       tc.test(
           '- Subscription cancelation',
-          () => StreamingServiceWorker(tc).startAndRunTest((w) async {
+          () => StreamingServiceWorker(tc, concurrencySettings: oneIo)
+                  .startAndRunTest((w) async {
                 expect(await w.getMonitored(), 0);
 
                 var nb1 = 0;

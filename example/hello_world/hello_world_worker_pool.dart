@@ -16,14 +16,14 @@ class HelloWorldWorkerPool extends WorkerPool<HelloWorldWorker>
   HelloWorldWorkerPool(
     EntryPoint entryPoint, {
     PlatformThreadHook? threadHook,
-    super.concurrencySettings,
+    required super.concurrencySettings,
     super.exceptionManager,
   }) : super(
           (exceptionManager, cancelationTokenManager) => HelloWorldWorker(
             entryPoint,
             threadHook: threadHook,
             exceptionManager: exceptionManager,
-            cancelationTokenManager: cancelationTokenManager,
+            concurrencySettings: concurrencySettings,
           ),
         );
 

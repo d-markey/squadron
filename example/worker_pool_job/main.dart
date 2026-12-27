@@ -6,8 +6,8 @@ import 'vm.dart' as vm;
 
 void main() async {
   final pool = JobWorkerPool(
-    (em, ctm) => JobWorker(vm.entryPoint,
-        exceptionManager: em, cancelationTokenManager: ctm),
+    (em, cs) =>
+        JobWorker(vm.entryPoint, exceptionManager: em, concurrencySettings: cs),
     concurrencySettings: ConcurrencySettings(
       minWorkers: 2,
       maxWorkers: 2,
@@ -15,6 +15,7 @@ void main() async {
     ),
   );
 
+  Duration? firstSync, firstAsync;
   try {
     await pool.start().then((_) => report(null, 'pool initialization'));
 
@@ -22,18 +23,24 @@ void main() async {
       '\n'
       '======= Starting multi-steps jobs (non-captured workers) =======\n'
       '\n'
-      'Executing multi-steps jobs via the pool will block jobs in high-contention scenarios (more jobs than workers).\n',
+      'Executing multi-steps jobs via the pool will block jobs in high-contention scenarios (more jobs than workers). '
+      'Job results come in late. Workers must be stateless.\n',
     );
 
     // Run 5 multi-steps jobs in parallel
     sw.reset();
     await Future.wait(
-      List.generate(5, (i) async {
+      List.generate(pool.maxConcurrency * 2, (i) async {
         // each step will require scheduling from Squadron
-        final r1 = await pool.step1(i).then((x) => report(x, 'step 1', i));
-        final r2 = await pool.step2(i).then((x) => report(x, 'step 2', i));
-        final r3 = await pool.step3(i).then((x) => report(x, 'step 3', i));
-        print('Job #$i results: ${[r1, r2, r3]}');
+        // full jobs complete later
+        // each step is executed on some worker from the pool, with no guarantee
+        // that a full job is handled by the same worker
+        final results = <String>[];
+        results.add(await pool.step1(i).then((x) => report(x, 'step 1', i)));
+        results.add(await pool.step2(i).then((x) => report(x, 'step 2', i)));
+        results.add(
+            await pool.step3(i).then((x) => report(x, 'step 3 - done', i)));
+        firstSync ??= sw.elapsed;
       }),
     );
 
@@ -41,23 +48,33 @@ void main() async {
       '\n'
       '======= Starting multi-steps jobs (captured workers) =======\n'
       '\n'
-      'Capturing workers eliminates additional scheduling from Squadron, allowing multi-steps jobs to complete earlier.\n',
+      'Capturing workers eliminates additional scheduling from Squadron, allowing multi-steps jobs to complete earlier. '
+      'Job results come in sooner. When maxParallel = 1, workers may be stateful.\n',
     );
 
     // Run 5 multi-steps jobs in parallel
     sw.reset();
     await Future.wait(
-      List.generate(5, (i) {
-        return pool.execute((w) async {
+      List.generate(pool.maxConcurrency * 2, (i) async {
+        final results = <String>[];
+        await pool.execute((w) async {
           // the captured worker will handle the job steps sequentially
           // steps will execute without requiring additional scheduling from Squadron
-          final r1 = await w.step1(i).then((x) => report(x, 'step 1', i));
-          final r2 = await w.step2(i).then((x) => report(x, 'step 2', i));
-          final r3 = await w.step3(i).then((x) => report(x, 'step 3', i));
-          print('Job #$i results: ${[r1, r2, r3]}');
+          // full jobs complete sooner
+          // in this scenario and provided the pool is setup with maxParallel = 1,
+          // workers may be stateful with state stored in the worker's memory space,
+          // saving on marshaling costs
+          results.add(await w.step1(i).then((x) => report(x, 'step 1', i)));
+          results.add(await w.step2(i).then((x) => report(x, 'step 2', i)));
+          results
+              .add(await w.step3(i).then((x) => report(x, 'step 3 - done', i)));
         });
+        firstAsync ??= sw.elapsed;
       }),
     );
+
+    print('NO CAPTURE --> first result at $firstSync');
+    print('   CAPTURE --> first result at $firstAsync');
   } finally {
     pool.stop();
   }

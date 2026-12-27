@@ -7,20 +7,18 @@ import 'squadron_version.dart';
 base class InstallableWorkerPool extends WorkerPool<InstallableWorker>
     with PoolVersion<InstallableWorker>
     implements InstallableService {
-  InstallableWorkerPool(TestContext context,
-      {bool throwOnInstall = false,
-      bool throwOnUninstall = false,
-      ConcurrencySettings? concurrencySettings})
-      : super(
-            (exceptionManager, cancelationTokenManager) => InstallableWorker._(
-                  context,
-                  throwOnInstall: throwOnInstall,
-                  throwOnUninstall: throwOnUninstall,
-                  exceptionManager: exceptionManager,
-                  cancelationTokenManager: cancelationTokenManager,
-                ),
-            concurrencySettings:
-                concurrencySettings ?? ConcurrencySettings.threeCpuThreads);
+  InstallableWorkerPool(
+    TestContext context, {
+    bool throwOnInstall = false,
+    bool throwOnUninstall = false,
+    required super.concurrencySettings,
+  }) : super((exceptionManager, cs) => InstallableWorker._(
+              context,
+              throwOnInstall: throwOnInstall,
+              throwOnUninstall: throwOnUninstall,
+              exceptionManager: exceptionManager,
+              concurrencySettings: cs,
+            ));
 
   @override
   void install() {
@@ -47,16 +45,19 @@ base class InstallableWorker extends Worker
     bool throwOnInstall = false,
     bool throwOnUninstall = false,
     super.exceptionManager,
-    super.cancelationTokenManager,
-  })  : args = [
+    super.concurrencySettings,
+  })  : _args = List.unmodifiable([
           throwOnInstall,
           throwOnUninstall,
-        ],
+        ]),
         super(
           context.entryPoints.installable!,
         );
 
-  InstallableWorker(TestContext context) : this._(context);
+  InstallableWorker(
+    TestContext context, {
+    ConcurrencySettings? concurrencySettings,
+  }) : this._(context, concurrencySettings: concurrencySettings);
 
   InstallableWorker.throwOnInstall(TestContext context)
       : this._(context, throwOnInstall: true);
@@ -64,10 +65,10 @@ base class InstallableWorker extends Worker
   InstallableWorker.throwOnUninstall(TestContext context)
       : this._(context, throwOnUninstall: true);
 
-  final List args;
+  final List _args;
 
   @override
-  List getStartArgs() => args;
+  List getStartArgs() => _args;
 
   @override
   void install() {

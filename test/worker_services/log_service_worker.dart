@@ -9,12 +9,16 @@ import 'squadron_version.dart';
 base class LogWorkerPool extends WorkerPool<LogWorker>
     with PoolVersion<LogWorker>
     implements LogService {
-  LogWorkerPool(TestContext context)
-      : super((exceptionManager, cancelationTokenManager) => LogWorker(
-              context,
-              exceptionManager: exceptionManager,
-              cancelationTokenManager: cancelationTokenManager,
-            ));
+  LogWorkerPool(TestContext context, [ConcurrencySettings? concurrencySettings])
+      : super(
+          (exceptionManager, concurrencySettings) => LogWorker(
+            context,
+            exceptionManager: exceptionManager,
+            concurrencySettings: concurrencySettings,
+          ),
+          concurrencySettings:
+              concurrencySettings ?? ConcurrencySettings.oneCpuThread,
+        );
 
   @override
   Future<void> setLevel(int level) => execute((w) => w.setLevel(level));
@@ -27,11 +31,8 @@ base class LogWorker extends Worker with WorkerVersion implements LogService {
   LogWorker(
     TestContext context, {
     super.exceptionManager,
-    super.cancelationTokenManager,
+    super.concurrencySettings,
   }) : super(context.entryPoints.log!);
-
-  @override
-  List? getStartArgs() => null;
 
   @override
   Future<void> setLevel(int level) =>

@@ -14,8 +14,6 @@ import '../exceptions/worker_exception.dart';
 import '../iworker.dart';
 import '../stats/perf_counter.dart';
 import '../stats/worker_stat.dart';
-import '../tokens/_squadron_cancelation_token_manager.dart';
-import '../tokens/cancelation_token_manager.dart';
 import '../typedefs.dart';
 import '../utils.dart';
 import '../worker/worker.dart';
@@ -28,8 +26,8 @@ import 'stream_task.dart';
 import 'task.dart';
 import 'value_task.dart';
 
-typedef WorkerFactory<W> = W Function(ExceptionManager exceptionManager,
-    CancelationTokenManager cancelationTokenManager);
+typedef WorkerFactory<W> = W Function(
+    ExceptionManager exceptionManager, ConcurrencySettings concurrencySettings);
 
 /// Worker pool responsible for instantiating, starting and stopping workers running in parallel.
 /// A [WorkerPool] is also responsible for creating and assigning [WorkerTask]s to [Worker]s.
@@ -45,13 +43,9 @@ abstract class WorkerPool<W extends Worker>
   /// controls how many tasks can be posted to each individual worker in the pool.
   WorkerPool(
     this._workerFactory, {
-    ConcurrencySettings? concurrencySettings,
+    required this.concurrencySettings,
     ExceptionManager? exceptionManager,
-  })  : concurrencySettings =
-            concurrencySettings ?? const ConcurrencySettings(),
-        exceptionManager = exceptionManager ?? ExceptionManager(),
-        _cancelationTokenManager = SquadronCancelationTokenManager(
-            maxParallel: concurrencySettings?.maxParallel ?? 50);
+  }) : exceptionManager = exceptionManager ?? ExceptionManager();
 
   @override
   void release() {
@@ -66,8 +60,6 @@ abstract class WorkerPool<W extends Worker>
 
   @override
   final ExceptionManager exceptionManager;
-
-  final SquadronCancelationTokenManager _cancelationTokenManager;
 
   /// Concurrency settings.
   final ConcurrencySettings concurrencySettings;
@@ -129,15 +121,13 @@ abstract class WorkerPool<W extends Worker>
     if (_stopped) return noopFuture;
 
     final tasks = <Future>[], errors = [];
-    final maxParallel = concurrencySettings.maxParallel;
 
     for (var i = 0; i < workload; i++) {
       PoolWorker<W> poolWorker;
       try {
         _startingWorkers++;
         poolWorker = PoolWorker(
-          _workerFactory(exceptionManager, _cancelationTokenManager),
-          maxParallel,
+          _workerFactory(exceptionManager, concurrencySettings),
         );
         poolWorker.worker.channelLogger = channelLogger;
       } catch (ex, st) {

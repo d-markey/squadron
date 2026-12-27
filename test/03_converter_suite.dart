@@ -4,9 +4,12 @@ import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:squadron/squadron.dart';
-import 'package:squadron/src/converters/identity_aware_binary_converter.dart';
-import 'package:squadron/src/converters/lazy_in_place_list.dart';
-import 'package:squadron/src/converters/lazy_in_place_map.dart';
+import 'package:squadron/src/converters/identity_aware_binary_converter.dart'
+    show IdentityAwareBinaryConverter;
+import 'package:squadron/src/converters/lazy_in_place_list.dart'
+    show LazyInPlaceList;
+import 'package:squadron/src/converters/lazy_in_place_map.dart'
+    show LazyInPlaceMap;
 import 'package:test/test.dart';
 
 import 'src/test_context.dart';

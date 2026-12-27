@@ -7,19 +7,19 @@ import 'job.dart';
 class JobService implements Job, WorkerService {
   @override
   Future<String> step1(int id) async {
-    await Future.delayed(const Duration(milliseconds: 100)); // Simulate work
+    await Future.delayed(const Duration(milliseconds: 150)); // Simulate IO work
     return 'Step 1 completed for job #$id';
   }
 
   @override
   Future<String> step2(int id) async {
-    await Future.delayed(const Duration(milliseconds: 100)); // Simulate work
+    await Future.delayed(const Duration(milliseconds: 150)); // Simulate IO work
     return 'Step 2 completed for job #$id';
   }
 
   @override
   Future<String> step3(int id) async {
-    await Future.delayed(const Duration(milliseconds: 100)); // Simulate work
+    await Future.delayed(const Duration(milliseconds: 150)); // Simulate IO work
     return 'Step 3 completed for job #$id';
   }
 

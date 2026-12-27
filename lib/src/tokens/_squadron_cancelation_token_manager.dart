@@ -9,11 +9,9 @@ import 'cancelation_token_manager.dart';
 /// Caller-side cancellation token manager (runs on main thread).
 @internal
 class SquadronCancelationTokenManager implements CancelationTokenManager {
-  SquadronCancelationTokenManager({this.maxParallel = 50})
+  SquadronCancelationTokenManager({required this.maxParallel})
       : assert(maxParallel > 0),
-        _slots = createSharedMemorySlots(
-          capacity: maxParallel > 0 ? maxParallel * 2 : 100,
-        );
+        _slots = createSharedMemorySlots(capacity: maxParallel * 2 + 1);
 
   /// Maximum concurrency setting governing token capacity.
   final int maxParallel;

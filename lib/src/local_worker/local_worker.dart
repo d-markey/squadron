@@ -2,12 +2,17 @@ import 'dart:async';
 
 import 'package:using/using.dart';
 
-import '../../squadron.dart';
 import '../_impl/xplat/_local_worker.dart'
     if (dart.library.io) '../_impl/native/inproc/_local_worker.dart'
     if (dart.library.html) '../_impl/web/_local_worker.dart'
     if (dart.library.js) '../_impl/web/_local_worker.dart'
     if (dart.library.js_interop) '../_impl/web/_local_worker.dart' as impl;
+import '../channel.dart';
+import '../exceptions/exception_manager.dart';
+import '../exceptions/task_terminated_exception.dart';
+import '../iworker.dart';
+import '../typedefs.dart';
+import '../worker_service.dart';
 
 /// Base local worker class.
 ///

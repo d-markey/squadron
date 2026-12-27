@@ -16,11 +16,8 @@ class HelloWorldWorker extends Worker implements HelloWorld {
     super.entryPoint, {
     super.threadHook,
     super.exceptionManager,
-    super.cancelationTokenManager,
+    required super.concurrencySettings,
   });
-
-  @override
-  List? getStartArgs() => null;
 
   /// Forward call to the service running in the worker thread.
   @override

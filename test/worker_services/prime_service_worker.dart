@@ -17,11 +17,11 @@ base class PrimeWorkerPool extends WorkerPool<PrimeWorker>
         ConcurrencySettings.threeCpuThreads,
     ExceptionManager? exceptionManager,
   ]) : super(
-          (exceptionManager, cancelationTokenManager) => PrimeWorker(
+          (exceptionManager, concurrencySettings) => PrimeWorker(
             context,
             cache,
             exceptionManager,
-            cancelationTokenManager,
+            concurrencySettings,
           ),
           concurrencySettings: concurrencySettings,
           exceptionManager: exceptionManager,
@@ -43,11 +43,11 @@ base class PrimeWorker extends Worker
     TestContext context,
     this.cache, [
     ExceptionManager? exceptionManager,
-    CancelationTokenManager? cancelationTokenManager,
+    ConcurrencySettings? concurrencySettings,
   ]) : super(
           context.entryPoints.prime!,
           exceptionManager: exceptionManager,
-          cancelationTokenManager: cancelationTokenManager,
+          concurrencySettings: concurrencySettings,
         );
 
   final CacheWorker? cache;

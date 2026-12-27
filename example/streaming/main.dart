@@ -12,7 +12,7 @@ void main() async {
     final sub = clock.infiniteClock(periodInMs: 500).listen((n) {
       print('[$threadId] Received $n from worker');
     });
-    Future.delayed(Duration(seconds: 3), () {
+    await Future.delayed(Duration(seconds: 3), () {
       print('[$threadId] Canceling subscription');
       sub.cancel();
     });

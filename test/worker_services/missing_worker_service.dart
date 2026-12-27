@@ -3,15 +3,22 @@ import 'package:squadron/squadron.dart';
 import '../src/test_context.dart';
 
 base class MissingWorker extends Worker {
-  MissingWorker._(super.entryPoint, [PlatformThreadHook? hook])
-      : super(threadHook: hook);
-
-  MissingWorker(TestContext context, [PlatformThreadHook? hook])
-      : this._(
-          context.entryPoints.missingWorker!,
-          hook,
+  MissingWorker._(
+    super.entryPoint,
+    PlatformThreadHook? hook,
+    ConcurrencySettings? concurrencySettings,
+  ) : super(
+          threadHook: hook,
+          concurrencySettings: concurrencySettings,
         );
 
-  @override
-  List? getStartArgs() => null;
+  MissingWorker(
+    TestContext context, [
+    PlatformThreadHook? hook,
+    ConcurrencySettings? concurrencySettings,
+  ]) : this._(
+          context.entryPoints.missingWorker!,
+          hook,
+          concurrencySettings,
+        );
 }

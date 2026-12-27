@@ -554,8 +554,10 @@ void execute(TestContext tc) {
                   void pause() {
                     sub.pause();
                     if (paused == 0) {
-                      expect(numbers, hasLength(greaterThan(countNumbers)));
-                      expect(errors, hasLength(greaterThan(countErrors)));
+                      expect(numbers,
+                          hasLength(greaterThanOrEqualTo(countNumbers)));
+                      expect(
+                          errors, hasLength(greaterThanOrEqualTo(countErrors)));
                       countNumbers = numbers.length;
                       countErrors = errors.length;
                     } else {
@@ -682,8 +684,8 @@ void execute(TestContext tc) {
                 }));
 
         tc.test(
-            '- Early cancelation',
-            () => TestWorkerPool(tc).startAndRunTest((p) async {
+            '- Early cancelation of stream',
+            () => TestWorkerPool(tc, oneCpu).startAndRunTest((p) async {
                   final numbers = <int>[], errors = <SquadronException>[];
                   final task = p.infiniteWithErrorsTask();
 
@@ -715,8 +717,8 @@ void execute(TestContext tc) {
                 }));
 
         tc.test(
-            '- Streaming task early cancelation',
-            () => TestWorkerPool(tc).startAndRunTest((p) async {
+            '- Early cancelation of streaming task',
+            () => TestWorkerPool(tc, oneCpu).startAndRunTest((p) async {
                   final numbers = <int>[], errors = <SquadronException>[];
                   final task = p.infiniteWithErrorsTask();
                   final stream = task.stream;

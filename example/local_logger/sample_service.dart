@@ -19,25 +19,29 @@ class SampleServiceImpl implements SampleService, WorkerService {
   }
 
   final LoggingClient _logger;
+  final _sw = Stopwatch()..start();
+  var _id = 0;
 
   @override
   Future<void> io({required int milliseconds}) async {
-    // io() is asynchronous
-    _logger.log(threadId, '[${DateTime.now()}] start io($milliseconds)...');
+    final idx = ++_id;
+    // log() is asynchronous
+    _logger.log(threadId, '#$idx [${_sw.elapsed}] start io($milliseconds)...');
     // the first call to log() will execute while awaiting the delayed future
     await Future.delayed(Duration(milliseconds: milliseconds));
-    _logger.log(threadId, '[${DateTime.now()}] done  io($milliseconds)...');
+    _logger.log(threadId, '#$idx [${_sw.elapsed}] done  io($milliseconds)...');
     // the second call to log() will execute after returning from this method
   }
 
   @override
   void cpu({required int milliseconds}) {
+    final idx = ++_id;
     // cpu() is synchronous, log() is asynchronous
-    _logger.log(threadId, '[${DateTime.now()}] start cpu($milliseconds)...');
+    _logger.log(threadId, '#$idx [${_sw.elapsed}] start cpu($milliseconds)...');
     // the first call to log() cannot execute while the sync loop executes
     final sw = Stopwatch()..start();
     while (sw.elapsedMilliseconds < milliseconds) {/* cpu */}
-    _logger.log(threadId, '[${DateTime.now()}] done  cpu($milliseconds)...');
+    _logger.log(threadId, '#$idx [${_sw.elapsed}] done  cpu($milliseconds)...');
     // the first and second call to log() will execute after returning from this method
   }
 

@@ -8,7 +8,7 @@ import 'job_worker.dart';
 class JobWorkerPool extends WorkerPool<JobWorker> implements Job {
   JobWorkerPool(
     super.workerFactory, {
-    super.concurrencySettings,
+    required super.concurrencySettings,
   });
 
   @override

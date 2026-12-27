@@ -10,11 +10,8 @@ class JobWorker extends Worker implements Job {
     super.entryPoint, {
     super.threadHook,
     super.exceptionManager,
-    super.cancelationTokenManager,
+    super.concurrencySettings,
   });
-
-  @override
-  List? getStartArgs() => null;
 
   @override
   Future<String> step1(int id) =>

@@ -49,8 +49,10 @@ void main() async {
         'sync version completed in ${Duration(microseconds: syncElapsed)}');
     loggingService.log(threadId, '');
 
+    await loggingService.flush();
+
     ///////////// POOL /////////////
-    loggingService.log(threadId, '///////////// POOL /////////////');
+    await loggingService.log(threadId, '///////////// POOL /////////////');
 
     // create the pool
     final concurrencySettings =
@@ -97,6 +99,8 @@ void main() async {
     loggingService.log(threadId,
         'async version completed in ${Duration(microseconds: asyncElapsed)}');
     loggingService.log(threadId, '');
+
+    await loggingService.flush();
 
     // shutdown pool
     loggingService.log(threadId, 'waiting for monitor to stop workers...');

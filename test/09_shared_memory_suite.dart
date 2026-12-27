@@ -2,8 +2,12 @@
 
 import 'dart:async';
 
-import 'package:squadron/src/_impl/xplat/_shared_memory_slots_ro.dart';
-import 'package:squadron/src/_impl/xplat/_shared_memory_slots_rw.dart';
+import 'package:squadron/src/_impl/xplat/_shared_memory_slots_base.dart'
+    show SharedMemorySlots;
+import 'package:squadron/src/_impl/xplat/_shared_memory_slots_ro.dart'
+    show createSharedMemorySlotsFromHandle;
+import 'package:squadron/src/_impl/xplat/_shared_memory_slots_rw.dart'
+    show createSharedMemorySlots;
 import 'package:test/test.dart';
 
 import 'src/test_context.dart';

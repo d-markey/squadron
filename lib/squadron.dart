@@ -1,5 +1,4 @@
 export 'src/_impl/native/inproc/in_proc_entry_point.dart' show InProcEntryPoint;
-export 'src/_impl/native/ipc/ipc_entry_point.dart' show IpcEntryPoint;
 export 'src/_impl/web/web_entry_point.dart' show WebEntryPoint;
 export 'src/_impl/xplat/disconnected_channel.dart';
 export 'src/annotations/squadron_method.dart';
@@ -55,6 +54,7 @@ export 'src/worker/entry_point.dart';
 export 'src/worker/worker.dart';
 export 'src/worker/worker_channel.dart';
 export 'src/worker/worker_channel_type.dart';
+export 'src/worker/worker_message.dart' hide StreamId;
 export 'src/worker/worker_request.dart' hide CancelationTokenExt;
 export 'src/worker/worker_response.dart' hide LogEventSerializationExt;
 export 'src/worker_client.dart';
