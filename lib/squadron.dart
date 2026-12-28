@@ -45,7 +45,6 @@ export 'src/squadron_singleton.dart';
 export 'src/stats/perf_counter.dart' hide PerfCounterImpl;
 export 'src/stats/perf_counter_snapshot.dart';
 export 'src/stats/worker_stat.dart' hide WorkerStatImpl;
-export 'src/tokens/cancelation_token_manager.dart';
 export 'src/transport/channel_multiplexer.dart';
 export 'src/transport/stream_transport.dart';
 export 'src/typedefs.dart';

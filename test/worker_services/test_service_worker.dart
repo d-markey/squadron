@@ -5,6 +5,7 @@ import 'package:cancelation_token/cancelation_token.dart';
 import 'package:squadron/squadron.dart';
 
 import '../src/test_context.dart';
+import '../test_concurrency.dart';
 import 'fraction.dart';
 import 'squadron_version.dart';
 import 'test_service.dart';
@@ -45,6 +46,7 @@ base class TestWorkerPool extends WorkerPool<TestWorker>
             concurrencySettings: concurrencySettings,
           ),
           exceptionManager: exceptionManager,
+          concurrencySettings: small,
         );
 
   TestWorkerPool.missingStartRequest(
@@ -58,6 +60,7 @@ base class TestWorkerPool extends WorkerPool<TestWorker>
             concurrencySettings: concurrencySettings,
           ),
           exceptionManager: exceptionManager,
+          concurrencySettings: small,
         );
 
   TestWorkerPool.invalid(
@@ -70,6 +73,7 @@ base class TestWorkerPool extends WorkerPool<TestWorker>
             concurrencySettings: concurrencySettings,
           ),
           exceptionManager: exceptionManager,
+          concurrencySettings: small,
         );
 
   @override
@@ -145,9 +149,10 @@ base class TestWorkerPool extends WorkerPool<TestWorker>
 }
 
 base class TestWorker extends Worker with WorkerVersion implements TestService {
-  TestWorker._(super.entryPoint, this._args,
+  TestWorker._(super.entryPoint, List args,
       {super.threadHook, super.exceptionManager, super.concurrencySettings})
-      : super();
+      : _args = List.unmodifiable(args),
+        super();
 
   TestWorker(TestContext context,
       {PlatformThreadHook? hook,
