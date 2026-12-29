@@ -26,7 +26,7 @@ class Squadron {
 
   bool disableBrowserCache = false;
 
-  bool Function(Object, Object) get identical => impl.isSameInstance;
+  bool Function(Object, Object) identical = impl.isSameInstance;
 
   late Converter _converter = impl.platformConverter;
 

@@ -36,8 +36,11 @@ void execute(TestContext tc) {
       });
 
       tc.test('- Concurrency settings', () {
-        final p = TestWorkerPool(tc, medium);
-        expect(identical(p.concurrencySettings, medium), isTrue);
+        final def = ConcurrencySettings.defaultCpuThreads;
+        expect(def.maxWorkers, greaterThanOrEqualTo(1));
+
+        final p = TestWorkerPool(tc, def);
+        expect(identical(p.concurrencySettings, def), isTrue);
       });
 
       tc.test('- Exception Manager', () {
@@ -75,7 +78,7 @@ void execute(TestContext tc) {
                   running += (removed ? -1 : 1);
                 }
 
-                p.registerWorkerPoolListener($listener);
+                final listenerToken = p.registerWorkerPoolListener($listener);
                 expect(running, isZero);
 
                 await p.start();
@@ -125,6 +128,15 @@ void execute(TestContext tc) {
                   expect(p.size, p.minWorkers);
                 } finally {
                   timer.cancel();
+                  expect(p.unregisterWorkerPoolListener(token: listenerToken),
+                      isTrue);
+                  expect(p.unregisterWorkerPoolListener(listener: $listener),
+                      isFalse);
+                  p.registerWorkerPoolListener($listener);
+                  expect(p.unregisterWorkerPoolListener(token: listenerToken),
+                      isFalse);
+                  expect(p.unregisterWorkerPoolListener(listener: $listener),
+                      isTrue);
                 }
               }));
 

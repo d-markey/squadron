@@ -89,13 +89,17 @@ abstract class WorkerPool<W extends Worker>
   }
 
   /// Unregisters a callback.
-  void unregisterWorkerPoolListener(
+  bool unregisterWorkerPoolListener(
       {Function(WorkerStat, bool)? listener, Object? token}) {
+    var res = false;
     if (token != null) {
-      _workerPoolListeners.remove(token);
+      res = _workerPoolListeners.remove(token) != null;
     } else if (listener != null) {
-      _workerPoolListeners.removeWhere((key, value) => value == listener);
+      _workerPoolListeners.removeWhere(
+        (key, value) => (value == listener) ? (res = true) : false,
+      );
     }
+    return res;
   }
 
   int _startingWorkers = 0;

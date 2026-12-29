@@ -32,7 +32,7 @@ class ConcurrencySettings {
   /// 4 tasks per worker with at most ([numberOfProcessors] - 1) workers.
   static final defaultIoThreads = ConcurrencySettings(
     minWorkers: 0,
-    maxWorkers: math.max(numberOfProcessors - 1, 1),
+    maxWorkers: math.max(numberOfProcessors, 1),
     maxParallel: 4,
   );
 

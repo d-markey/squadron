@@ -35,6 +35,16 @@ void execute(TestContext tc) {
               }));
 
       tc.test(
+          '- Standalone cache worker - shared channel',
+          () => CacheWorker(tc).startAndRunTest((cache) async {
+                final shared = cache.getSharedChannel();
+                expect(shared, isNotNull);
+                final future = shared!.close();
+                expect(squadron.identical(shared.closed, future), isTrue);
+                await future;
+              }));
+
+      tc.test(
           '- Prime worker + cache worker',
           () => CacheWorker(tc).startAndRunTest((cache) async {
                 var cacheStats = await cache.getCacheStats();

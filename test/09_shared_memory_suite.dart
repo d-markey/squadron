@@ -23,6 +23,11 @@ const testScript = '09_shared_memory_suite.dart';
 void execute(TestContext tc) {
   tc.launch(() {
     tc.group('- SHARED MEMORY SLOTS', () {
+      tc.test('- Slot allocation -- force fallback', () async {
+        final slots = createSharedMemorySlots(capacity: -1);
+        expect(slots, equals(SharedMemorySlots.fallback));
+      });
+
       tc.test('- Slot allocation and release (RW main thread)', () async {
         final slots = createSharedMemorySlots(capacity: 5);
 
@@ -76,6 +81,42 @@ void execute(TestContext tc) {
           // Release slot (memory retains -1 until reallocated)
           slots.releaseSlot(slot);
           expect(slots.isCanceled(slot, 1), isTrue); // Old gen check
+
+          slots.dispose();
+        }
+      });
+
+      tc.test('- Out-of-bounds slots', () async {
+        final slots = createSharedMemorySlots(capacity: 10);
+        if (slots.isSupported) {
+          // use all slots
+          final usedSlots = <int>[];
+          for (var i = 0; i < slots.capacity; i++) {
+            final slot = slots.allocateSlot();
+            usedSlots.add(slot);
+            expect(slots.getValue(slot), 1);
+            slots.setCanceled(slot, 1);
+            expect(slots.getValue(slot), -1);
+          }
+          for (var slot in usedSlots) {
+            slots.releaseSlot(slot);
+          }
+
+          // try to use invalid slots
+          var invalidSlot = -1;
+          expect(slots.getValue(invalidSlot), equals(0));
+          slots.setCanceled(invalidSlot, 1);
+          expect(slots.getValue(invalidSlot), equals(0));
+
+          invalidSlot = 10;
+          expect(slots.getValue(invalidSlot), equals(0));
+          slots.setCanceled(invalidSlot, 1);
+          expect(slots.getValue(invalidSlot), equals(0));
+
+          // ensure valid slots were not impacted
+          for (var slot = 0; slot < slots.capacity; slot++) {
+            expect(slots.getValue(slot), -1);
+          }
 
           slots.dispose();
         }
